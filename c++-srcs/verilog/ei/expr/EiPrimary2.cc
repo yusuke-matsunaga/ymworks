@@ -164,6 +164,13 @@ EiAuxPrimary::decompile() const
   return mObj->name();
 }
 
+// @brief プライマリの種類を返す．
+VlPrimaryType
+EiAuxPrimary::primary_type() const
+{
+  return VlPrimaryType::DECL;
+}
+
 // @brief 宣言要素もしくは配列型宣言要素への参照を返す．
 const VlDeclBase*
 EiAuxPrimary::decl_base() const

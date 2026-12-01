@@ -54,6 +54,7 @@ VlDumperImpl::put(
     put("PrimaryType", expr->primary_type());
     switch ( expr->primary_type() ) {
     case VlPrimaryType::NONE:
+      throw std::logic_error{"expr->primary_type() == VlPrimaryType::NONE"};
       break;
     case VlPrimaryType::DECL:
       put("Decl", expr->decl_obj()->name());
