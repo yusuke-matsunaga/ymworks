@@ -106,11 +106,11 @@ VlDumperImpl::put(
   }
 #endif
 
-  for ( int i = 0; i < module->port_num(); ++ i ) {
-    put("Port", module->port(i));
+  for ( auto port: module->port_list() ) {
+    put("Port", port);
   }
-  for ( int i = 0; i < module->io_num(); ++ i ) {
-    put("IODecl", module->io(i));
+  for ( auto io: module->io_list() ) {
+    put("IODecl", io);
   }
 
   put_scope_sub(mgr, module);

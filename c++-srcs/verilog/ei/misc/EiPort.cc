@@ -30,12 +30,12 @@ EiPort::EiPort(
     mHighConn{nullptr},
     mLowConn{low_conn}
 {
-  mChunk = (index << 1);
+  mChunk = (index << 3);
   switch ( dir ) {
   case VpiDir::Input:       mChunk |= 0; break;
-  case VpiDir::Output:      mChunk |= 1; break;
-  case VpiDir::Inout:       mChunk |= 2; break;
-  case VpiDir::MixedIO:     mChunk |= 3; break;
+  case VpiDir::Output:      mChunk |= 2; break;
+  case VpiDir::Inout:       mChunk |= 4; break;
+  case VpiDir::MixedIO:     mChunk |= 6; break;
   case VpiDir::NoDirection: mChunk |= 0; break;
   }
 }

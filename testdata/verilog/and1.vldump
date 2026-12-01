@@ -49,9 +49,9 @@
   <Port type = "Port">
     <Module type = "string">.and1</Module>
     <ConnByName type = "bool">false</ConnByName>
-    <Direction type = "vpiDirection">Output</Direction>
+    <Direction type = "vpiDirection">Input</Direction>
     <ExplicitName type = "bool">true</ExplicitName>
-    <PortIndex type = "SizeType">0</PortIndex>
+    <PortIndex type = "SizeType">1</PortIndex>
     <Name type = "string">b</Name>
     <Size type = "SizeType">1</Size>
     <HighConn type = "null-pointer"></HighConn>
@@ -82,10 +82,10 @@
   </Port>
   <Port type = "Port">
     <Module type = "string">.and1</Module>
-    <ConnByName type = "bool">true</ConnByName>
-    <Direction type = "vpiDirection">Inout</Direction>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
     <ExplicitName type = "bool">true</ExplicitName>
-    <PortIndex type = "SizeType">0</PortIndex>
+    <PortIndex type = "SizeType">2</PortIndex>
     <Name type = "string">o</Name>
     <Size type = "SizeType">1</Size>
     <HighConn type = "null-pointer"></HighConn>
@@ -124,6 +124,14 @@
   </IODecl>
   <IODecl type = "Input">
     <Name type = "string">b</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.and1</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
     <Signed type = "bool">false</Signed>
     <Size type = "SizeType">1</Size>
     <Module type = "string">.and1</Module>

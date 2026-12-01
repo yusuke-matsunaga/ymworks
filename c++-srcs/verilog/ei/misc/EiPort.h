@@ -116,10 +116,10 @@ private:
   // 親のモジュール
   const VlModule* mModule;
 
-  // ポート番号+向き+conn_by_name の情報をパックした変数
-  //    0: conn_by_name フラグ
-  //  1-2: 向き(NoDirectionは使わない)
-  // 3-63: インデックス
+  // ポート番号 + 向き + conn_by_name の情報をパックした変数
+  //     0: conn_by_name フラグ
+  //  1- 2: 向き(NoDirectionは使わない)
+  //  3-63: インデックス
   std::uint64_t mChunk{0};
 
   // 上位の接続先
