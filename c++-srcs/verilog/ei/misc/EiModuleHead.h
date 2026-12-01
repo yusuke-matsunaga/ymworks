@@ -65,14 +65,6 @@ public:
   std::string
   def_name() const;
 
-  /// @brief ポート数を返す．
-  SizeType
-  port_num() const;
-
-  /// @brief 入出力宣言数を返す．
-  SizeType
-  io_num() const;
-
   /// @brief cell instance のチェック
   /// @return cell instance の場合に true を返す．
   bool

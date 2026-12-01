@@ -109,20 +109,6 @@ EiModuleHead::def_name() const
   return mAstModule.name();
 }
 
-// @brief ポート数を返す．
-SizeType
-EiModuleHead::port_num() const
-{
-  return mAstModule.port_list().size();
-}
-
-// @brief 入出力宣言数を返す．
-SizeType
-EiModuleHead::io_num() const
-{
-  return mAstModule.iohead_list().size();
-}
-
 // @brief cell instance のチェック
 bool
 EiModuleHead::is_cell_instance() const
@@ -350,7 +336,7 @@ EiModuleBase::cell() const
 SizeType
 EiModuleBase::port_num() const
 {
-  return head().port_num();
+  return mPortList.size();
 }
 
 // @brief ポートの取得
@@ -381,7 +367,7 @@ EiModuleBase::port_list() const
 SizeType
 EiModuleBase::io_num() const
 {
-  return head().io_num();
+  return mIODeclList.size();
 }
 
 // @brief 入出力の取得
