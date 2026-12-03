@@ -122,7 +122,11 @@ EiPrimArray::parent_scope() const
 std::string
 EiPrimArray::name() const
 {
-  return mAstInst.name();
+  auto _str = mAstInst.name();
+  if ( _str == nullptr ) {
+    return {};
+  }
+  return std::string{_str};
 }
 
 // @brief primitive type を返す．
@@ -510,7 +514,11 @@ EiPrimElem::ast_inst() const
 std::string
 EiPrimitive::name() const
 {
-  return mAstInst.name();
+  auto _str = mAstInst.name();
+  if ( _str == nullptr ) {
+    return {};
+  }
+  return std::string{_str};
 }
 
 // @brief ヘッダを得る．
