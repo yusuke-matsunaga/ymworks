@@ -270,8 +270,8 @@ ItemGen::instantiate_cellinst(
   if ( ast_range.is_valid() ) {
     // 配列
     auto range = evaluate_range(parent, ast_range);
-    auto prim_array = elb_mgr().new_PrimitiveArray(prim_head, ast_inst,
-						   ast_range, range);
+    auto prim_array = elb_mgr().new_CellPrimitiveArray(prim_head, cell, ast_inst,
+						       ast_range, range);
 
     // attribute instance の生成
     auto attr_list = attribute_list(ast_head);
@@ -281,7 +281,7 @@ ItemGen::instantiate_cellinst(
   }
   else {
     // 単一の要素
-    auto primitive = elb_mgr().new_Primitive(prim_head, ast_inst);
+    auto primitive = elb_mgr().new_CellPrimitive(prim_head, cell, ast_inst);
 
     // attribute instance の生成
     auto attr_list = attribute_list(ast_head);

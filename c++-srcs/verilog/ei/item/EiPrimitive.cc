@@ -69,6 +69,8 @@ ElbMgr::new_CellPrimitive(
 {
   auto prim = new EiPrimitive(head, cell, ast_inst);
   reg_obj(prim);
+  mObjDict.add(prim);
+  mTagDict.add_primitive(prim);
   return prim;
 }
 
@@ -84,6 +86,7 @@ ElbMgr::new_CellPrimitiveArray(
 {
   auto prim = new EiPrimArray(head, cell, ast_inst, ast_range, range);
   reg_obj(prim);
+  mTagDict.add_primarray(prim);
   return prim;
 }
 

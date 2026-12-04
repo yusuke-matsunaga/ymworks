@@ -141,98 +141,98 @@ CiPin::is_internal() const
 SizeType
 CiPin::input_id() const
 {
-  throw std::logic_error{"not an input pin"};
+  throw std::logic_error{"CiPin::input_id(): not an input pin"};
 }
 
 // @brief 負荷容量を返す．
 ClibCapacitance
 CiPin::capacitance() const
 {
-  throw std::logic_error{"not an input pin"};
+  throw std::logic_error{"CiPin::capacitance(): not an input pin"};
 }
 
 // @brief 立ち上がり時の負荷容量を返す．
 ClibCapacitance
 CiPin::rise_capacitance() const
 {
-  throw std::logic_error{"not an input pin"};
+  throw std::logic_error{"CiPin::rise_capacitance(): not an input pin"};
 }
 
 // @brief 立ち下がり時の負荷容量を返す．
 ClibCapacitance
 CiPin::fall_capacitance() const
 {
-  throw std::logic_error{"not an input pin"};
+  throw std::logic_error{"CiPin::fall_capacitance(): not an input pin"};
 }
 
 // @brief 出力ピン番号を返す．
 SizeType
 CiPin::output_id() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::output_id(): not an output pin"};
 }
 
 // @brief 最大ファンアウト容量を返す．
 ClibCapacitance
 CiPin::max_fanout() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::max_fanout(): not an output pin"};
 }
 
 // @brief 最小ファンアウト容量を返す．
 ClibCapacitance
 CiPin::min_fanout() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::min_fanout(): not an output pin"};
 }
 
 // @brief 最大負荷容量を返す．
 ClibCapacitance
 CiPin::max_capacitance() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::max_capacitance(): not an output pin"};
 }
 
 // @brief 最小負荷容量を返す．
 ClibCapacitance
 CiPin::min_capacitance() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::min_capacitance(): not an output pin"};
 }
 
 // @brief 最大遷移時間を返す．
 ClibTime
 CiPin::max_transition() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::max_transition(): not an output pin"};
 }
 
 // @brief 最小遷移時間を返す．
 ClibTime
 CiPin::min_transition() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::min_transition(): not an output pin"};
 }
 
 // @brief 論理式を返す．
 Expr
 CiPin::function() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::function(): not an output pin"};
 }
 
 // @brief tristate 条件式を返す．
 Expr
 CiPin::tristate() const
 {
-  throw std::logic_error{"not an output pin"};
+  throw std::logic_error{"CiPin::tristate(): not an output pin"};
 }
 
 // @brief 内部ピン番号を返す．
 SizeType
 CiPin::internal_id() const
 {
-  throw std::logic_error{"not an internal pin"};
+  throw std::logic_error{"CiPin::internal_id(): not an internal pin"};
 }
 
 // @brief 内容をシリアライズする．

@@ -19,22 +19,13 @@ BEGIN_NAMESPACE_YM_VERILOG
 void
 ElaboratorTest::check(
   const std::string& src_filename,
-  const std::string& ref_filename
+  const std::string& ref_filename,
+  const ClibCellLibrary& cell_library
 )
 {
-  // ファイルを読み込む．
-  auto r = vlmgr.read_file(src_filename);
-  ASSERT_TRUE( r );
-
-  // 実体化する．
-  auto nerr = vlmgr.elaborate();
-  ASSERT_TRUE( nerr == 0 );
-
   // 内容をダンプする．
   std::ostringstream buf;
-  VlDumper dumper(buf);
-  dumper.disable_nullptr_suppress_mode();
-  dumper(vlmgr);
+  dump(src_filename, cell_library, buf);
 
   // ダンプ結果が期待値と等しいか調べる．
   auto data = buf.str();
@@ -43,6 +34,27 @@ ElaboratorTest::check(
   auto ref_data = std::string((std::istreambuf_iterator<char>(ref_fs)),
 			      std::istreambuf_iterator<char>());
   EXPECT_EQ( ref_data, data );
+}
+
+void
+ElaboratorTest::dump(
+  const std::string& src_filename,
+  const ClibCellLibrary& cell_library,
+  std::ostream& s
+)
+{
+  // ファイルを読み込む．
+  auto r = vlmgr.read_file(src_filename);
+  ASSERT_TRUE( r );
+
+  // 実体化する．
+  auto nerr = vlmgr.elaborate(cell_library);
+  ASSERT_TRUE( nerr == 0 );
+
+  // 内容をダンプする．
+  VlDumper dumper(s);
+  dumper.disable_nullptr_suppress_mode();
+  dumper(vlmgr);
 }
 
 END_NAMESPACE_YM_VERILOG

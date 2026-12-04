@@ -370,6 +370,7 @@ VlDumperImpl::put(
   case VpiPrimType::Pulldown: mStream << "vpiPulldownPrim"; break;
   case VpiPrimType::Seq:      mStream << "vpiSeqPrim"; break;
   case VpiPrimType::Comb:     mStream << "vpiCombPrim"; break;
+  case VpiPrimType::Cell:     mStream << "Cell"; break;
   default: mStream << "illegal value: " << static_cast<int>(prim_type);
   }
 }

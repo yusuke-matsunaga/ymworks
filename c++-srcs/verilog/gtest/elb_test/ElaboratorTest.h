@@ -37,8 +37,25 @@ public:
 
   void
   check(
+    const std::string& src_filename,         ///< [in] Verilog-HDL のファイル名
+    const std::string& ref_filename,         ///< [in] VlDumper の結果の参照ファイル
+    const ClibCellLibrary& cell_library = {} ///< [in] セルライブラリ
+  );
+
+  void
+  dump(
     const std::string& src_filename, ///< [in] Verilog-HDL のファイル名
-    const std::string& ref_filename  ///< [in] VlDumper の結果の参照ファイル
+    std::ostream& s                  ///< [in] 出力ストリーム
+  )
+  {
+    dump(src_filename, {}, s);
+  }
+
+  void
+  dump(
+    const std::string& src_filename,     ///< [in] Verilog-HDL のファイル名
+    const ClibCellLibrary& cell_library, ///< [in] セルライブラリ
+    std::ostream& s                      ///< [in] 出力ストリーム
   );
 
 

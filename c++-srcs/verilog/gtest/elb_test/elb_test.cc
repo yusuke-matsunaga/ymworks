@@ -38,4 +38,28 @@ TEST_F(ElaboratorTest, elb_and2)
   check(src_filename, ref_filename);
 }
 
+TEST_F(ElaboratorTest, elb_inst1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "inst1.v";
+  auto ref_filename = data_dir / "inst1.vldump";
+  auto data_dir2 = std::filesystem::path{DATA_DIR} / "clib";
+  auto clib_filename = data_dir2 / "HIT018.typ.snp";
+  auto library = ClibCellLibrary::read_liberty(clib_filename);
+
+  check(src_filename, ref_filename, library);
+}
+
+TEST_F(ElaboratorTest, elb_inst2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "inst2.v";
+  auto ref_filename = data_dir / "inst2.vldump";
+  auto data_dir2 = std::filesystem::path{DATA_DIR} / "clib";
+  auto clib_filename = data_dir2 / "HIT018.typ.snp";
+  auto library = ClibCellLibrary::read_liberty(clib_filename);
+
+  dump(src_filename, library, std::cout);
+}
+
 END_NAMESPACE_YM_VERILOG
