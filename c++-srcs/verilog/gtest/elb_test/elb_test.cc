@@ -38,6 +38,150 @@ TEST_F(ElaboratorTest, elb_and2)
   check(src_filename, ref_filename);
 }
 
+TEST_F(ElaboratorTest, elb_and1v)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "and1v.v";
+  auto ref_filename = data_dir / "and1v.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_and1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_and1.v";
+  auto ref_filename = data_dir / "prim_and1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_and2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_and2.v";
+  auto ref_filename = data_dir / "prim_and2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_buf1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_buf1.v";
+  auto ref_filename = data_dir / "prim_buf1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_buf2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_buf2.v";
+  auto ref_filename = data_dir / "prim_buf2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_nand1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_nand1.v";
+  auto ref_filename = data_dir / "prim_nand1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_nand2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_nand2.v";
+  auto ref_filename = data_dir / "prim_nand2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_nor1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_nor1.v";
+  auto ref_filename = data_dir / "prim_nor1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_nor2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_nor2.v";
+  auto ref_filename = data_dir / "prim_nor2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_not1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_not1.v";
+  auto ref_filename = data_dir / "prim_not1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_not2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_not2.v";
+  auto ref_filename = data_dir / "prim_not2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_or1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_or1.v";
+  auto ref_filename = data_dir / "prim_or1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_or2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_or2.v";
+  auto ref_filename = data_dir / "prim_or2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_xor1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_xor1.v";
+  auto ref_filename = data_dir / "prim_xor1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_primarray_and1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "primarray_and1.v";
+  auto ref_filename = data_dir / "primarray_and1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_prim_xor2)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "prim_xor2.v";
+  auto ref_filename = data_dir / "prim_xor2.vldump";
+
+  check(src_filename, ref_filename);
+}
+
 TEST_F(ElaboratorTest, elb_inst1)
 {
   auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
@@ -59,7 +203,19 @@ TEST_F(ElaboratorTest, elb_inst2)
   auto clib_filename = data_dir2 / "HIT018.typ.snp";
   auto library = ClibCellLibrary::read_liberty(clib_filename);
 
-  dump(src_filename, library, std::cout);
+  check(src_filename, ref_filename, library);
+}
+
+TEST_F(ElaboratorTest, elb_instarray1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "instarray1.v";
+  auto ref_filename = data_dir / "instarray1.vldump";
+  auto data_dir2 = std::filesystem::path{DATA_DIR} / "clib";
+  auto clib_filename = data_dir2 / "HIT018.typ.snp";
+  auto library = ClibCellLibrary::read_liberty(clib_filename);
+
+  check(src_filename, ref_filename, library);
 }
 
 END_NAMESPACE_YM_VERILOG

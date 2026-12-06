@@ -85,7 +85,7 @@ public:
   ptr() const
   {
     if ( is_invalid() ) {
-      throw std::logic_error{"invalid data"};
+      throw std::logic_error{"ClibLibraryPtr::ptr(): invalid data"};
     }
     return mPtr;
   }

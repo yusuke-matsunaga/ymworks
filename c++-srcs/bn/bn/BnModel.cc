@@ -324,7 +324,7 @@ const ModelImpl&
 BnModel::_model_impl() const
 {
   if ( mPtr == nullptr ) {
-    throw std::logic_error{"invalid data"};
+    throw std::logic_error{"BnModel::_model_impl(): invalid data"};
   }
   return *mPtr;
 }
@@ -334,7 +334,7 @@ ModelImpl&
 BnModel::_model_impl()
 {
   if ( mPtr == nullptr ) {
-    throw std::logic_error{"invalid data"};
+    throw std::logic_error{"BnModel::_model_impl(): invalid data"};
   }
   return *mPtr;
 }

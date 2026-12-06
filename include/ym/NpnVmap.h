@@ -62,7 +62,7 @@ public:
   var() const
   {
     if ( is_invalid() ) {
-      throw std::invalid_argument{"invalid data"};
+      throw std::invalid_argument{"NpnVmap::var(): invalid data"};
     }
     return mPosPol >> 1;
   }

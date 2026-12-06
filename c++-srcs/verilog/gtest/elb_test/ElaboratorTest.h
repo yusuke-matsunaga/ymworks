@@ -58,6 +58,27 @@ public:
     std::ostream& s                      ///< [in] 出力ストリーム
   );
 
+  void
+  dump(
+    const std::string& src_filename, ///< [in] Verilog-HDL のファイル名
+    const std::string& dst_filename  ///< [in] VlDumper の結果の出力ファイル
+  )
+  {
+    dump(src_filename, {}, dst_filename);
+  }
+
+  void
+  dump(
+    const std::string& src_filename,     ///< [in] Verilog-HDL のファイル名
+    const ClibCellLibrary& cell_library, ///< [in] セルライブラリ
+    const std::string& dst_filename      ///< [in] VlDumper の結果の出力ファイル
+  )
+  {
+    std::ofstream ofs{dst_filename};
+    ASSERT_TRUE( ofs );
+    dump(src_filename, cell_library, ofs);
+  }
+
 
 public:
   //////////////////////////////////////////////////////////////////////

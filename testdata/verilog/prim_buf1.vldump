@@ -1,0 +1,270 @@
+<MODULE type = "Module">
+  <DefName type = "string">prim_buf1</DefName>
+  <FullName type = "string">.prim_buf1</FullName>
+  <Array type = "bool">false</Array>
+  <TopModule type = "bool">true</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.prim_buf1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">a</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">a</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.prim_buf1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">o1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.prim_buf1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">a</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.prim_buf1.a</FullName>
+    <decl_id type = "SizeType">0</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <Scope type = "string">.prim_buf1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.prim_buf1.o1</FullName>
+    <decl_id type = "SizeType">1</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <Scope type = "string">.prim_buf1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.prim_buf1.o2</FullName>
+    <decl_id type = "SizeType">2</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.prim_buf1</Module>
+    <Scope type = "string">.prim_buf1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Primitive type = "Gate">
+    <FullName type = "string">.prim_buf1.<anonymous></FullName>
+    <DefName type = "string">buf</DefName>
+    <PrimType type = "vpiPrimiType">vpiBufPrim</PrimType>
+    <Module type = "string">.prim_buf1</Module>
+    <Scope type = "string">.prim_buf1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <port_num type = "SizeType">3</port_num>
+    <PrimTerm type = "PrimTerm">
+      <Primitive type = "string">.prim_buf1.<anonymous></Primitive>
+      <TermIndex type = "SizeType">0</TermIndex>
+      <Direction type = "vpiDirection">Output</Direction>
+      <Expr type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">o1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Expr>
+    </PrimTerm>
+    <PrimTerm type = "PrimTerm">
+      <Primitive type = "string">.prim_buf1.<anonymous></Primitive>
+      <TermIndex type = "SizeType">1</TermIndex>
+      <Direction type = "vpiDirection">Output</Direction>
+      <Expr type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">o2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Expr>
+    </PrimTerm>
+    <PrimTerm type = "PrimTerm">
+      <Primitive type = "string">.prim_buf1.<anonymous></Primitive>
+      <TermIndex type = "SizeType">2</TermIndex>
+      <Direction type = "vpiDirection">Input</Direction>
+      <Expr type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">a</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Expr>
+    </PrimTerm>
+  </Primitive>
+</MODULE>

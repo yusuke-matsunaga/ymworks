@@ -28,9 +28,10 @@ VlDumperImpl::put(
 {
   const char* nm = nullptr;
   switch ( primarray->type() ) {
-  case VpiObjType::GateArray:   nm = "GateArray"; break;
-  case VpiObjType::SwitchArray: nm = "SwitchArray"; break;
-  case VpiObjType::UdpArray:    nm = "UdpArray"; break;
+  case VpiObjType::GateArray:      nm = "GateArray"; break;
+  case VpiObjType::SwitchArray:    nm = "SwitchArray"; break;
+  case VpiObjType::UdpArray:       nm = "UdpArray"; break;
+  case VpiObjType::PrimitiveArray: nm = "PrimitiveArray"; break;
   default: ASSERT_NOT_REACHED;
   }
   VlDumpHeader x(this, label, nm);
