@@ -862,144 +862,183 @@ AstDumper::put(
 
   switch ( expr.type() ) {
   case AstExpr::Opr:
-    if ( expr.op_type() == VpiOpType::Null ) {
-      // '(' expression ')' なので無視
-      return put(label, expr.operand0());
-    }
-    {
-      AstHeader x(*this, label, "Opr");
-
-      put("mFileRegion", expr.file_region());
-#if 0
-      put("mAttrInst", expr.attr_top());
-#endif
-
-      put("mOprType", expr.op_type());
-      switch ( expr.op_type() ) {
-      case VpiOpType::Minus:
-      case VpiOpType::Plus:
-      case VpiOpType::Not:
-      case VpiOpType::BitNeg:
-      case VpiOpType::UnaryAnd:
-      case VpiOpType::UnaryNand:
-      case VpiOpType::UnaryOr:
-      case VpiOpType::UnaryNor:
-      case VpiOpType::UnaryXor:
-      case VpiOpType::UnaryXNor:
-      case VpiOpType::Null:
-	put("mOperand0", expr.operand0());
-	break;
-
-      case VpiOpType::Sub:
-      case VpiOpType::Div:
-      case VpiOpType::Mod:
-      case VpiOpType::Eq:
-      case VpiOpType::Neq:
-      case VpiOpType::CaseEq:
-      case VpiOpType::CaseNeq:
-      case VpiOpType::Gt:
-      case VpiOpType::Ge:
-      case VpiOpType::Lt:
-      case VpiOpType::Le:
-      case VpiOpType::LShift:
-      case VpiOpType::RShift:
-      case VpiOpType::Add:
-      case VpiOpType::Mult:
-      case VpiOpType::LogAnd:
-      case VpiOpType::LogOr:
-      case VpiOpType::BitAnd:
-      case VpiOpType::BitOr:
-      case VpiOpType::BitXor:
-      case VpiOpType::BitXNor:
-      case VpiOpType::EventOr:
-      case VpiOpType::Posedge:
-      case VpiOpType::Negedge:
-      case VpiOpType::ArithLShift:
-      case VpiOpType::ArithRShift:
-      case VpiOpType::Power:
-	put("mOperand0", expr.operand0());
-	put("mOperand1", expr.operand1());
-	break;
-
-      case VpiOpType::Condition:
-      case VpiOpType::MinTypMax:
-	put("mOperand0", expr.operand0());
-	put("mOperand1", expr.operand1());
-	put("mOperand2", expr.operand2());
-	break;
-
-      case VpiOpType::Concat:
-      case VpiOpType::MultiConcat:
-      case VpiOpType::List:
-	for ( auto expr1: expr.operand_list() ) {
-	  put("mOperand",  expr1);
-	}
-	break;
-      }
-    }
+    put_opr(label, expr);
     break;
 
   case AstExpr::Const:
-    {
-      AstHeader x(*this, label, "Constant");
-
-      put("mFileRegion", expr.file_region());
-      put("mConstType", expr.const_type());
-      put("mConstBitVector", expr.const_bitvect());
-      put("mConstStr", expr.const_str());
-      put("mConstReal", expr.const_real());
-    }
+    put_const(label, expr);
     break;
 
   case AstExpr::FuncCall:
-  case AstExpr::SysFuncCall:
-    {
-      const char* nm = nullptr;
-      if ( expr.type() == AstExpr::FuncCall ) {
-	nm = "FuncCall";
-      }
-      else {
-	nm = "SysFuncCall";
-      }
-      AstHeader x(*this, label, nm);
+    put_funccall(label, "FuncCall", expr);
+    break;
 
-      put("mFileRegion", expr.file_region());
-#if 0
-      put("mAttrInst", expr.attr_top());
-#endif
-      put(expr.namebranch_list());
-      put("mName", expr.name());
-      for ( auto opr: expr.operand_list() ) {
-	if ( opr.is_valid() ) {
-	  put("mOperand", opr);
-	}
-	else {
-	  put("mOperand", "null");
-	}
-      }
-    }
+  case AstExpr::SysFuncCall:
+    put_funccall(label, "SysFuncCall", expr);
     break;
 
   case AstExpr::Primary:
-    {
-      AstHeader x(*this, label, "Primary");
-
-      put("mFileRegion", expr.file_region());
-      put(expr.namebranch_list());
-      put("mName", expr.name());
-      for ( auto index: expr.index_list() ) {
-	put("mIndex", index);
-      }
-      auto part = expr.part();
-      if ( part.is_valid() ) {
-	put("mRangeMode", part.mode());
-	put("mLeftRange", part.left());
-	put("mRightRange", part.right());
-      }
-    }
+    put_primary(label, expr);
     break;
 
-  default: ASSERT_NOT_REACHED; break;
+  default:
+    ASSERT_NOT_REACHED;
+    break;
+  }
+}
+
+// @brief OP型の式の出力
+void
+AstDumper::put_opr(
+  const char* label,
+  const AstExpr& expr
+)
+{
+  if ( expr.op_type() == VpiOpType::Null ) {
+    // '(' expression ')' なので無視
+    return put(label, expr.operand0());
+  }
+
+  AstHeader x(*this, label, "Opr");
+
+  put("mFileRegion", expr.file_region());
+#if 0
+  put("mAttrInst", expr.attr_top());
+#endif
+
+  put("mOprType", expr.op_type());
+  switch ( expr.op_type() ) {
+  case VpiOpType::Minus:
+  case VpiOpType::Plus:
+  case VpiOpType::Not:
+  case VpiOpType::BitNeg:
+  case VpiOpType::UnaryAnd:
+  case VpiOpType::UnaryNand:
+  case VpiOpType::UnaryOr:
+  case VpiOpType::UnaryNor:
+  case VpiOpType::UnaryXor:
+  case VpiOpType::UnaryXNor:
+  case VpiOpType::Null:
+    put("mOperand0", expr.operand0());
+    break;
+
+  case VpiOpType::Sub:
+  case VpiOpType::Div:
+  case VpiOpType::Mod:
+  case VpiOpType::Eq:
+  case VpiOpType::Neq:
+  case VpiOpType::CaseEq:
+  case VpiOpType::CaseNeq:
+  case VpiOpType::Gt:
+  case VpiOpType::Ge:
+  case VpiOpType::Lt:
+  case VpiOpType::Le:
+  case VpiOpType::LShift:
+  case VpiOpType::RShift:
+  case VpiOpType::Add:
+  case VpiOpType::Mult:
+  case VpiOpType::LogAnd:
+  case VpiOpType::LogOr:
+  case VpiOpType::BitAnd:
+  case VpiOpType::BitOr:
+  case VpiOpType::BitXor:
+  case VpiOpType::BitXNor:
+  case VpiOpType::EventOr:
+  case VpiOpType::Posedge:
+  case VpiOpType::Negedge:
+  case VpiOpType::ArithLShift:
+  case VpiOpType::ArithRShift:
+  case VpiOpType::Power:
+    put("mOperand0", expr.operand0());
+    put("mOperand1", expr.operand1());
+    break;
+
+  case VpiOpType::Condition:
+  case VpiOpType::MinTypMax:
+    put("mOperand0", expr.operand0());
+    put("mOperand1", expr.operand1());
+    put("mOperand2", expr.operand2());
+    break;
+
+  case VpiOpType::Concat:
+  case VpiOpType::MultiConcat:
+  case VpiOpType::List:
+    for ( auto expr1: expr.operand_list() ) {
+      put("mOperand",  expr1);
+    }
+    break;
+  }
+}
+
+// @brief 定数型の式の出力
+void
+AstDumper::put_const(
+  const char* label,
+  const AstExpr& expr
+)
+{
+  AstHeader x(*this, label, "Constant");
+
+  put("mFileRegion", expr.file_region());
+  auto const_type = expr.const_type();
+  put("mConstType", const_type);
+  if ( const_type == VpiConstType::Real ) {
+    put("mConstReal", expr.const_real());
+  }
+  else if ( const_type == VpiConstType::String ) {
+    put("mConstStr", expr.const_str());
+  }
+  else {
+    put("mConstBitVector", expr.const_bitvect());
+  }
+}
+
+// @brief 関数呼び出し型の式の出力
+void
+AstDumper::put_funccall(
+  const char* label,
+  const char* nm,
+  const AstExpr& expr
+)
+{
+  AstHeader x(*this, label, nm);
+
+  put("mFileRegion", expr.file_region());
+#if 0
+  put("mAttrInst", expr.attr_top());
+#endif
+  put(expr.namebranch_list());
+  put("mName", expr.name());
+  for ( auto opr: expr.operand_list() ) {
+    if ( opr.is_valid() ) {
+      put("mOperand", opr);
+    }
+    else {
+      put("mOperand", "null");
+    }
+  }
+}
+
+// @brief プライマリ型の式の出力
+void
+AstDumper::put_primary(
+  const char* label,
+  const AstExpr& expr
+)
+{
+  AstHeader x(*this, label, "Primary");
+
+  put("mFileRegion", expr.file_region());
+  put(expr.namebranch_list());
+  put("mName", expr.name());
+  for ( auto index: expr.index_list() ) {
+    put("mIndex", index);
+  }
+  auto part = expr.part();
+  if ( part.is_valid() ) {
+    put("mRangeMode", part.mode());
+    put("mLeftRange", part.left());
+    put("mRightRange", part.right());
   }
 }
 

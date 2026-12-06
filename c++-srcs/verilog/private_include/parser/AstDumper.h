@@ -99,6 +99,35 @@ public:
     const AstExpr& expr ///< [in] 式
   );
 
+  /// @brief OP型の式の出力
+  void
+  put_opr(
+    const char* label,  ///< [in] ラベル
+    const AstExpr& expr ///< [in] 式
+  );
+
+  /// @brief 定数型の式の出力
+  void
+  put_const(
+    const char* label,  ///< [in] ラベル
+    const AstExpr& expr ///< [in] 式
+  );
+
+  /// @brief 関数呼び出し型の式の出力
+  void
+  put_funccall(
+    const char* label,  ///< [in] ラベル
+    const char* nm,     ///< [in] 型名(FuncCall か SysFuncCall)
+    const AstExpr& expr ///< [in] 式
+  );
+
+  /// @brief プライマリ型の式の出力
+  void
+  put_primary(
+    const char* label,  ///< [in] ラベル
+    const AstExpr& expr ///< [in] 式
+  );
+
 
 public:
 
@@ -267,8 +296,8 @@ private:
   /// @brief 定数型の出力
   void
   put(
-    const char* label,      ///< [in] ラベル
-    VpiConstType const_type ///< [in] 定数型
+    const char* label,
+    VpiConstType const_type
   );
 
   /// @brief strength の出力
