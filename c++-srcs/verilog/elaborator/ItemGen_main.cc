@@ -85,7 +85,7 @@ ItemGen::phase1_item(
 
   case AstItem::GateInst:
     // 今すぐには処理できないのでキューに積む．
-    add_phase2stub(gateheader_stub(parent, ast_item));
+    add_phase2stub(primheader_stub(parent, ast_item));
     break;
 
   case AstItem::MuInst:

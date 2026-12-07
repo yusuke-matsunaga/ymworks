@@ -32,17 +32,6 @@ public:
     init_port(ast_inst.port_list().size());
   }
 
-  /// @brief コンストラクタ
-  EiPrimitive(
-    ElbPrimHead* head,      ///< [in] ヘッダ
-    const ClibCell& cell,   ///< [in] セル
-    const AstInst& ast_inst ///< [in] インスタンス定義
-  ) : mHead{head},
-      mAstInst{ast_inst}
-  {
-    init_port(ast_inst.port_list().size(), cell);
-  }
-
   /// @brief デストラクタ
   ~EiPrimitive() = default;
 

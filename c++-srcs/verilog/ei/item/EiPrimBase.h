@@ -129,13 +129,6 @@ protected:
     SizeType port_num ///< [in] ポート数
   );
 
-  /// @brief ポート配列を初期化する．
-  void
-  init_port(
-    SizeType port_num,   ///< [in] ポート数
-    const ClibCell& cell ///< [in] セル
-  );
-
 
 private:
   //////////////////////////////////////////////////////////////////////

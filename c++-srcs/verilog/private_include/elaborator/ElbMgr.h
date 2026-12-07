@@ -677,24 +677,6 @@ public:
     const RangeVal& range      ///< [in] 範囲の値
   );
 
-  /// @brief セルプリミティブインスタンスを生成する．
-  ElbPrimitive*
-  new_CellPrimitive(
-    ElbPrimHead* head,      ///< [in] ヘッダ
-    const ClibCell& cell,   ///< [in] セル
-    const AstInst& ast_inst ///< [in] インスタンス定義
-  );
-
-  /// @brief セルプリミティブ配列インスタンスを生成する．
-  ElbPrimArray*
-  new_CellPrimitiveArray(
-    ElbPrimHead* head,         ///< [in] ヘッダ
-    const ClibCell& cell,      ///< [in] セル
-    const AstInst& ast_inst,   ///< [in] インスタンス定義
-    const AstRange& ast_range, ///< [in] パース木の範囲定義
-    const RangeVal& range      ///< [in] 範囲の値
-  );
-
   /// @brief function を生成する．
   ElbTaskFunc*
   new_Function(

@@ -77,6 +77,12 @@ private:
     const AstItem& ast_item ///< [in] 要素定義
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // continuous assignment 関係
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief continuous assignment のスタブを作る．
   ElbStub*
   cont_assign_stub(
@@ -108,6 +114,12 @@ private:
     ElbCaHead* ca_head                   ///< [in] ヘッダ
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // process 関係
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief process のスタブを作る．
   ElbStub*
   process_stub(
@@ -130,6 +142,12 @@ private:
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] パース木の定義
   );
+
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // task/function 関係
+  //////////////////////////////////////////////////////////////////////
 
   /// @brief task/function の生成を行う．
   void
@@ -182,6 +200,12 @@ private:
     const AstItem& ast_item ///< [in] パース木の関数定義
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // module/UDP instance のヘッダ
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief module/Udp instance の生成を行う
   void
   phase1_muheader(
@@ -222,6 +246,12 @@ private:
     const ClibCell& cell     ///< [in] セル
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // module array instance 関係
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief phase1_module_array() 用のスタブを作る．
   ElbStub*
   make_module_array_stub(
@@ -252,21 +282,6 @@ private:
     const AstInst& ast_inst      ///< [in] インスタンス定義
   );
 
-  /// @brief gate instance のスタブを作る．
-  ElbStub*
-  gateheader_stub(
-    const VlScope* parent,  ///< [in] 親のスコープ
-    const AstItem& ast_item ///< [in] 要素定義
-  )
-  {
-    return make_stub<ItemGen,
-		     const VlScope*,
-		     AstItem,
-		     const VlScope*,
-		     const AstItem&>(this,
-				     &ItemGen::instantiate_gateheader,
-				     parent, ast_item);
-  }
 
   /// @brief link_module_array() 用のスタブを作る．
   ElbStub*
@@ -321,6 +336,12 @@ private:
 				     module, ast_module, ast_inst);
   }
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // module instance 関係
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief module instance の入出力端子の接続を行う．
   void
   link_module(
@@ -354,20 +375,42 @@ private:
     const VlExpr* lhs        ///< [in] 左辺式
   );
 
-  /// @brief gate instance ヘッダの生成を行う
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // primitive instance 関係
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief primitive instance のスタブを作る．
+  ElbStub*
+  primheader_stub(
+    const VlScope* parent,  ///< [in] 親のスコープ
+    const AstItem& ast_item ///< [in] 要素定義
+  )
+  {
+    return make_stub<ItemGen,
+		     const VlScope*,
+		     AstItem,
+		     const VlScope*,
+		     const AstItem&>(this,
+				     &ItemGen::instantiate_primheader,
+				     parent, ast_item);
+  }
+
+
+  /// @brief primitive instance ヘッダの生成を行う
   void
-  instantiate_gateheader(
+  instantiate_primheader(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_head ///< [in] ヘッダ
   );
 
-  /// @brief gate instance の生成を行う．
+  /// @brief primitive instance のチェックを行う．
   void
-  instantiate_gateinst(
+  check_priminst(
     const VlScope* parent,   ///< [in] 親のスコープ
-    const AstItem& ast_head, ///< [in] パース木のヘッダ定義
     const AstInst& ast_inst, ///< [in] パース木のインスタンス定義
-    ElbPrimHead* prim_head   ///< [in] ヘッダ
+    VpiPrimType prim_type    ///< [in] プリミティブタイプ
   );
 
   /// @brief instantiate_udpheader() 用のスタブを作る．
@@ -396,13 +439,11 @@ private:
     const VlUdpDefn* udpdefn ///< [in] UDP
   );
 
-  /// @brief UDP instance の生成を行う
+  /// @brief UDP instance のチェックを行う．
   void
-  instantiate_udpinst(
+  check_udpinst(
     const VlScope* parent,   ///< [in] 親のスコープ
-    const AstItem& ast_head, ///< [in] パース木のヘッダ定義
     const AstInst& ast_inst, ///< [in] パース木のインスタンス定義
-    ElbPrimHead* prim_head,  ///< [in] ヘッダ
     const VlUdpDefn* udpdefn ///< [in] UDP
   );
 
@@ -432,15 +473,28 @@ private:
     const ClibCell& cell     ///< [in] セル
   );
 
-  /// @brief セル instance の生成を行う
+  /// @brief セル instance のチェックを行う．
   void
-  instantiate_cellinst(
+  check_cellinst(
+    const VlScope* parent,   ///< [in] 親のスコープ
+    const AstInst& ast_inst, ///< [in] パース木のインスタンス定義
+    const ClibCell& cell     ///< [in] セル
+  );
+
+  /// @brief instance 生成の共通処理
+  void
+  instantiate_inst(
     const VlScope* parent,   ///< [in] 親のスコープ
     const AstItem& ast_head, ///< [in] パース木のヘッダ定義
     const AstInst& ast_inst, ///< [in] パース木のインスタンス定義
-    ElbPrimHead* prim_head,  ///< [in] ヘッダ
-    const ClibCell& cell     ///< [in] セル
+    ElbPrimHead* prim_head   ///< [in] ヘッダ
   );
+
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // link_XXX_delay()
+  //////////////////////////////////////////////////////////////////////
 
   /// @brief link_gate_delay() 用のスタブを作る．
   ElbStub*
@@ -486,6 +540,12 @@ private:
     const AstItem& ast_head ///< [in] パース木のインスタンス定義ヘッダ
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // primitive array の接続を行う．
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief link_prim_array() 用のスタブを作る．
   ElbStub*
   make_prim_array_stub(
@@ -506,6 +566,14 @@ private:
   link_prim_array(
     ElbPrimArray* prim_array, ///< [in] プリミティブ配列
     const AstInst& ast_inst   ///< [in] インスタンス定義
+  );
+
+  /// @brief cell array instance で使われている式の名前解決を行う．
+  void
+  link_cell_array(
+    ElbPrimArray* prim_array, ///< [in] プリミティブ配列
+    const AstInst& ast_inst,  ///< [in]インスタンス定義
+    const ClibCell& cell     ///< [in] セル
   );
 
   /// @brief プリミティブ配列のポートの結合を行う．
@@ -532,6 +600,12 @@ private:
     const AstExpr& ast_expr   ///< [in] 結合する式
   );
 
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // primitive の接続を行う．
+  //////////////////////////////////////////////////////////////////////
+
   /// @brief link_primitive 用のスタブを作る．
   ElbStub*
   make_primitive_stub(
@@ -552,6 +626,14 @@ private:
   link_primitive(
     ElbPrimitive* primitive, ///< [in] プリミティブ配列
     const AstInst& ast_inst  ///< [in] インスタンス定義
+  );
+
+  /// @brief cell instance で使われている式の名前解決を行う．
+  void
+  link_cell(
+    ElbPrimitive* primitive, ///< [in] プリミティブ
+    const AstInst& ast_inst, ///< [in] インスタンス定義
+    const ClibCell& cell     ///< [in] セル
   );
 
   /// @brief プリミティブのポートの結合を行う．
@@ -578,57 +660,11 @@ private:
     const AstExpr& ast_expr  ///< [in] 結合する式
   );
 
-  /// @brief link_cell_array() 用のスタブを作る．
-  ElbStub*
-  make_cell_array_stub(
-    ElbPrimArray* prim_array, ///< [in] プリミティブ配列
-    const AstInst& ast_inst   ///< [in]インスタンス定義
-  )
-  {
-    return make_stub<ItemGen,
-		     ElbPrimArray*,
-		     AstInst,
-		     ElbPrimArray*,
-		     const AstInst&>(this, &ItemGen::link_cell_array,
-				     prim_array, ast_inst);
-  }
 
-  /// @brief cell array instance で使われている式の名前解決を行う．
-  void
-  link_cell_array(
-    ElbPrimArray* prim_array, ///< [in] プリミティブ配列
-    const AstInst& ast_inst   ///< [in]インスタンス定義
-  );
-
-  /// @brief セル配列の入力ポートの結合を行う．
-  void
-  link_cell_array_input_port(
-    ElbPrimArray* prim_array, ///< [in] プリミティブ配列
-    SizeType index,           ///< [in] ポート番号
-    const AstExpr& ast_expr   ///< [in] 結合する式
-  );
-
-  /// @brief link_cell() 用のスタブを作る．
-  ElbStub*
-  make_cell_stub(
-    ElbPrimitive* primitive, ///< [in] プリミティブ
-    const AstInst& ast_inst   ///< [in]インスタンス定義
-  )
-  {
-    return make_stub<ItemGen,
-		     ElbPrimitive*,
-		     AstInst,
-		     ElbPrimitive*,
-		     const AstInst&>(this, &ItemGen::link_cell,
-				     primitive, ast_inst);
-  }
-
-  /// @brief cell instance で使われている式の名前解決を行う．
-  void
-  link_cell(
-    ElbPrimitive* primitive, ///< [in] プリミティブ
-    const AstInst& ast_inst  ///< [in] インスタンス定義
-  );
+private:
+  //////////////////////////////////////////////////////////////////////
+  // generate 関係
+  //////////////////////////////////////////////////////////////////////
 
   /// @brief phase1_generate のスタブを作る．
   ElbStub*

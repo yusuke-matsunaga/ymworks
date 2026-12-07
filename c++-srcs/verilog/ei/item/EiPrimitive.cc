@@ -59,37 +59,6 @@ ElbMgr::new_PrimitiveArray(
   return prim;
 }
 
-// @brief セルプリミティブインスタンスを生成する．
-ElbPrimitive*
-ElbMgr::new_CellPrimitive(
-  ElbPrimHead* head,
-  const ClibCell& cell,
-  const AstInst& ast_inst
-)
-{
-  auto prim = new EiPrimitive(head, cell, ast_inst);
-  reg_obj(prim);
-  mObjDict.add(prim);
-  mTagDict.add_primitive(prim);
-  return prim;
-}
-
-// @brief セルプリミティブ配列インスタンスを生成する．
-ElbPrimArray*
-ElbMgr::new_CellPrimitiveArray(
-  ElbPrimHead* head,
-  const ClibCell& cell,
-  const AstInst& ast_inst,
-  const AstRange& ast_range,
-  const RangeVal& range
-)
-{
-  auto prim = new EiPrimArray(head, cell, ast_inst, ast_range, range);
-  reg_obj(prim);
-  mTagDict.add_primarray(prim);
-  return prim;
-}
-
 
 //////////////////////////////////////////////////////////////////////
 // クラス EiPrimArray
@@ -392,52 +361,48 @@ EiPrimBase::init_port(
 {
   mPortArray = std::vector<EiPrimTerm>(port_num);
 
-  SizeType output_num;
-  SizeType inout_num;
-  SizeType input_num;
-  int stat = get_port_size(prim_type(), port_num,
-			   output_num, inout_num, input_num);
-  if ( stat != 0 ) {
-    throw std::logic_error{"stat != 0"};
+  auto cell = head()->cell();
+  if ( cell.is_valid() ) {
+    // セルインスタンスの場合
+    for ( auto id: Range(cell.pin_num()) ) {
+      auto pin = cell.pin(id);
+      VpiDir dir;
+      if ( pin.is_input() ) {
+	dir = VpiDir::Input;
+      }
+      else if ( pin.is_output() ) {
+	dir = VpiDir::Output;
+      }
+      else if ( pin.is_inout() ) {
+	dir = VpiDir::Inout;
+      }
+      else {
+	throw std::logic_error{"Should not reached"};
+      }
+      mPortArray[id].set(this, id, dir);
+    }
   }
+  else {
+    // プリミティブインスタンスの場合
+    SizeType output_num;
+    SizeType inout_num;
+    SizeType input_num;
+    int stat = get_port_size(prim_type(), port_num,
+			     output_num, inout_num, input_num);
+    if ( stat != 0 ) {
+      throw std::logic_error{"stat != 0"};
+    }
 
-  SizeType index = 0;
-  for ( SizeType i = 0; i < output_num; ++ i, ++ index ) {
-    mPortArray[index].set(this, index, VpiDir::Output);
-  }
-  for ( SizeType i = 0; i < inout_num; ++ i, ++ index ) {
-    mPortArray[index].set(this, index, VpiDir::Inout);
-  }
-  for ( SizeType i = 0; i < input_num; ++ i, ++ index ) {
-    mPortArray[index].set(this, index, VpiDir::Input);
-  }
-}
-
-// @brief ポート配列を初期化する．
-void
-EiPrimBase::init_port(
-  SizeType port_num,
-  const ClibCell& cell
-)
-{
-  mPortArray = std::vector<EiPrimTerm>(port_num);
-
-  for ( auto id: Range(cell.pin_num()) ) {
-    auto pin = cell.pin(id);
-    VpiDir dir;
-    if ( pin.is_input() ) {
-      dir = VpiDir::Input;
+    SizeType index = 0;
+    for ( SizeType i = 0; i < output_num; ++ i, ++ index ) {
+      mPortArray[index].set(this, index, VpiDir::Output);
     }
-    else if ( pin.is_output() ) {
-      dir = VpiDir::Output;
+    for ( SizeType i = 0; i < inout_num; ++ i, ++ index ) {
+      mPortArray[index].set(this, index, VpiDir::Inout);
     }
-    else if ( pin.is_inout() ) {
-      dir = VpiDir::Inout;
+    for ( SizeType i = 0; i < input_num; ++ i, ++ index ) {
+      mPortArray[index].set(this, index, VpiDir::Input);
     }
-    else {
-      throw std::logic_error{"Should not reached"};
-    }
-    mPortArray[id].set(this, id, dir);
   }
 }
 
@@ -468,21 +433,6 @@ EiPrimElem::init(
   mIndex = index;
 
   init_port(port_num);
-}
-
-// @brief 初期設定を行う．
-void
-EiPrimElem::init(
-  EiPrimArray* prim_array,
-  SizeType index,
-  SizeType port_num,
-  const ClibCell& cell
-)
-{
-  mPrimArray = prim_array;
-  mIndex = index;
-
-  init_port(port_num, cell);
 }
 
 // @brief 名前の取得

@@ -45,15 +45,6 @@ public:
     SizeType port_num        ///< [in] 端子数
   );
 
-  /// @brief 初期設定を行う．
-  void
-  init(
-    EiPrimArray* prim_array, ///< [in] 親の配列
-    SizeType index,          ///< [in] インデックス番号
-    SizeType port_num,       ///< [in] 端子数
-    const ClibCell& cell     ///< [in] セル
-  );
-
 
 public:
   //////////////////////////////////////////////////////////////////////
@@ -105,26 +96,6 @@ public:
   /// @brief コンストラクタ
   EiPrimArray(
     ElbPrimHead* head,         ///< [in] ヘッダ
-    const AstInst& ast_inst,   ///< [in] インスタンス定義
-    const AstRange& ast_range, ///< [in] パース木の範囲定義
-    const RangeVal& range      ///< [in] 範囲の値
-  ) : mHead{head},
-      mAstInst{ast_inst},
-      mRange(ast_range, range),
-      mArray(mRange.calc_size())
-  {
-    SizeType n = mRange.calc_size();
-    SizeType port_num = ast_inst.port_list().size();
-    for ( SizeType i = 0; i < n; ++ i ) {
-      SizeType index = mRange.index(i);
-      mArray[i].init(this, index, port_num);
-    }
-  }
-
-  /// @brief コンストラクタ
-  EiPrimArray(
-    ElbPrimHead* head,         ///< [in] ヘッダ
-    const ClibCell& cell,      ///< [in] セル
     const AstInst& ast_inst,   ///< [in] インスタンス定義
     const AstRange& ast_range, ///< [in] パース木の範囲定義
     const RangeVal& range      ///< [in] 範囲の値

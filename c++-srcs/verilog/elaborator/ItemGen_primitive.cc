@@ -58,9 +58,9 @@ END_NONAMESPACE
 // そのインスタンスの処理をスキップするだけで処理を続ける．
 //////////////////////////////////////////////////////////////////////
 
-// @brief gate instance の生成を行う
+// @brief primitive instance の生成を行う
 void
-ItemGen::instantiate_gateheader(
+ItemGen::instantiate_primheader(
   const VlScope* parent,
   const AstItem& ast_head
 )
@@ -74,7 +74,9 @@ ItemGen::instantiate_gateheader(
 
   for ( auto ast_inst: ast_head.inst_list() ) {
     try {
-      instantiate_gateinst(parent, ast_head, ast_inst, prim_head);
+      auto prim_type = ast_head.prim_type();
+      check_priminst(parent, ast_inst, prim_type);
+      instantiate_inst(parent, ast_head, ast_inst, prim_head);
     }
     catch ( const ElbError& error ) {
       // 無視して処理を続ける．
@@ -82,13 +84,12 @@ ItemGen::instantiate_gateheader(
   }
 }
 
-// @brief gate instance の生成を行う．
+// @brief primitive instance のチェックを行う．
 void
-ItemGen::instantiate_gateinst(
+ItemGen::check_priminst(
   const VlScope* parent,
-  const AstItem& ast_head,
   const AstInst& ast_inst,
-  ElbPrimHead* prim_head
+  VpiPrimType prim_type
 )
 {
   // 名前が重複していないかチェックする．
@@ -99,7 +100,7 @@ ItemGen::instantiate_gateinst(
   SizeType output_num;
   SizeType inout_num;
   SizeType input_num;
-  switch ( ElbPrimitive::get_port_size(ast_head.prim_type(), port_num,
+  switch ( ElbPrimitive::get_port_size(prim_type, port_num,
 				       output_num, inout_num, input_num) ) {
   case -1:
     // ポート結合の数が少ない．
@@ -108,34 +109,6 @@ ItemGen::instantiate_gateinst(
   case 1:
     // ポート結合の数が多い
     log_mgr().error_many_gate_conn(__FILE__, __LINE__, ast_inst);
-  }
-
-  auto ast_range = ast_inst.range();
-  if ( ast_range.is_valid() ) {
-    // 配列の場合
-    auto range = evaluate_range(parent, ast_range);
-    auto prim_array = elb_mgr().new_PrimitiveArray(prim_head, ast_inst,
-					       ast_range, range);
-
-    // attribute instance の生成
-    auto attr_list = attribute_list(ast_head);
-    elb_mgr().reg_attr(prim_array, attr_list);
-
-    log_mgr().info_prim_array(__FILE__, __LINE__,
-			      prim_array);
-    add_phase3stub(make_prim_array_stub(prim_array, ast_inst));
-  }
-  else {
-    // 単一の要素の場合
-    auto prim = elb_mgr().new_Primitive(prim_head, ast_inst);
-
-    // attribute instance の生成
-    auto attr_list = attribute_list(ast_head);
-    elb_mgr().reg_attr(prim, attr_list);
-
-    log_mgr().info_primitive(__FILE__, __LINE__,
-			     prim);
-    add_phase3stub(make_primitive_stub(prim, ast_inst));
   }
 }
 
@@ -160,7 +133,8 @@ ItemGen::instantiate_udpheader(
 
   for ( auto ast_inst: ast_head.inst_list() ) {
     try {
-      instantiate_udpinst(parent, ast_head, ast_inst, prim_head, udpdefn);
+      check_udpinst(parent, ast_inst, udpdefn);
+      instantiate_inst(parent, ast_head, ast_inst, prim_head);
     }
     catch ( const ElbError& error ) {
       // 無視して処理を続ける．
@@ -168,13 +142,11 @@ ItemGen::instantiate_udpheader(
   }
 }
 
-// @brief UDP instance の生成を行う
+// @brief UDP instance のチェックを行う．
 void
-ItemGen::instantiate_udpinst(
+ItemGen::check_udpinst(
   const VlScope* parent,
-  const AstItem& ast_head,
   const AstInst& ast_inst,
-  ElbPrimHead* prim_head,
   const VlUdpDefn* udpdefn
 )
 {
@@ -189,30 +161,6 @@ ItemGen::instantiate_udpinst(
   if ( udpdefn->port_num() != port_num ) {
     log_mgr().error_port_num_mismatch(__FILE__, __LINE__, ast_inst);
   }
-
-  auto ast_range = ast_inst.range();
-  if ( ast_range.is_valid() ) {
-    // 配列
-    auto range = evaluate_range(parent, ast_range);
-    auto prim_array = elb_mgr().new_PrimitiveArray(prim_head, ast_inst,
-					       ast_range, range);
-
-    // attribute instance の生成
-    auto attr_list = attribute_list(ast_head);
-    elb_mgr().reg_attr(prim_array, attr_list);
-
-    add_phase3stub(make_prim_array_stub(prim_array, ast_inst));
-  }
-  else {
-    // 単一の要素
-    auto primitive = elb_mgr().new_Primitive(prim_head, ast_inst);
-
-    // attribute instance の生成
-    auto attr_list = attribute_list(ast_head);
-    elb_mgr().reg_attr(primitive, attr_list);
-
-    add_phase3stub(make_primitive_stub(primitive, ast_inst));
-  }
 }
 
 // @brief セル instance の生成を行う
@@ -226,7 +174,8 @@ ItemGen::instantiate_cellhead(
   auto prim_head = elb_mgr().new_CellHead(parent, ast_head, cell);
   for ( auto ast_inst: ast_head.inst_list() ) {
     try {
-      instantiate_cellinst(parent, ast_head, ast_inst, prim_head, cell);
+      check_cellinst(parent, ast_inst, cell);
+      instantiate_inst(parent, ast_head, ast_inst, prim_head);
     }
     catch ( const ElbError& error ) {
       // 無視して処理を続ける．
@@ -234,13 +183,11 @@ ItemGen::instantiate_cellhead(
   }
 }
 
-// @brief セル instance の生成を行う
+// @brief セル instance のチェックを行う．
 void
-ItemGen::instantiate_cellinst(
+ItemGen::check_cellinst(
   const VlScope* parent,
-  const AstItem& ast_head,
   const AstInst& ast_inst,
-  ElbPrimHead* prim_head,
   const ClibCell& cell
 )
 {
@@ -264,30 +211,43 @@ ItemGen::instantiate_cellinst(
       log_mgr().error_port_num_mismatch(__FILE__, __LINE__, ast_inst);
     }
   }
+}
 
-  // インスタンスの生成を行う．
+// @brief セル/プリミティブインスタンス生成の共通処理
+void
+ItemGen::instantiate_inst(
+  const VlScope* parent,
+  const AstItem& ast_head,
+  const AstInst& ast_inst,
+  ElbPrimHead* prim_head
+)
+{
   auto ast_range = ast_inst.range();
   if ( ast_range.is_valid() ) {
-    // 配列
+    // 配列の場合
     auto range = evaluate_range(parent, ast_range);
-    auto prim_array = elb_mgr().new_CellPrimitiveArray(prim_head, cell, ast_inst,
-						       ast_range, range);
+    auto prim_array = elb_mgr().new_PrimitiveArray(prim_head, ast_inst,
+						   ast_range, range);
 
     // attribute instance の生成
     auto attr_list = attribute_list(ast_head);
     elb_mgr().reg_attr(prim_array, attr_list);
 
-    add_phase3stub(make_cell_array_stub(prim_array, ast_inst));
+    log_mgr().info_prim_array(__FILE__, __LINE__,
+			      prim_array);
+    add_phase3stub(make_prim_array_stub(prim_array, ast_inst));
   }
   else {
-    // 単一の要素
-    auto primitive = elb_mgr().new_CellPrimitive(prim_head, cell, ast_inst);
+    // 単一の要素の場合
+    auto prim = elb_mgr().new_Primitive(prim_head, ast_inst);
 
     // attribute instance の生成
     auto attr_list = attribute_list(ast_head);
-    elb_mgr().reg_attr(primitive, attr_list);
+    elb_mgr().reg_attr(prim, attr_list);
 
-    add_phase3stub(make_cell_stub(primitive, ast_inst));
+    log_mgr().info_primitive(__FILE__, __LINE__,
+			     prim);
+    add_phase3stub(make_primitive_stub(prim, ast_inst));
   }
 }
 
@@ -330,121 +290,21 @@ ItemGen::link_prim_array(
   const AstInst& ast_inst
 )
 {
-  SizeType index{0};
-  for ( auto ast_con: ast_inst.port_list() ) {
-    auto ast_expr = ast_con.expr();
-    if ( ast_expr.is_invalid() ) {
-      // 空の接続式は許されない．
-      log_mgr().error_empty_port_expression(__FILE__, __LINE__, ast_con);
-    }
-    link_prim_array_port(prim_array, index, ast_expr);
-    ++ index;
+  auto cell = prim_array->head()->cell();
+  if ( cell.is_valid() ) {
+    link_cell_array(prim_array, ast_inst, cell);
   }
-}
-
-// @brief UDP/primitive instance で使われている式の名前解決を行う．
-void
-ItemGen::link_primitive(
-  ElbPrimitive* primitive,
-  const AstInst& ast_inst
-)
-{
-  SizeType index{0};
-  for ( auto ast_con: ast_inst.port_list() ) {
-    // UDP instance の場合には ai_list は無視する．
-    auto ast_expr = ast_con.expr();
-    if ( ast_expr.is_valid() ) {
-      link_primitive_port(primitive, index, ast_expr);
-    }
-    ++ index;
-  }
-}
-
-// @brief cell array instance で使われている式の名前解決を行う．
-void
-ItemGen::link_cell_array(
-  ElbPrimArray* prim_array,
-  const AstInst& ast_inst
-)
-{
-  auto parent = prim_array->parent_scope();
-  SizeType arraysize = prim_array->elem_num();
-
-  // ポートの情報を得るために先頭の要素を取り出す．
-  auto prim = prim_array->elem_by_offset(0);
-
-  // YACC の文法から一つでも named_con なら全部そう
-  bool conn_by_name = (ast_inst.port_list().front().name() != nullptr);
-
-  auto cell = prim->cell();
-
-  SizeType pos{0};
-  for ( auto ast_con: ast_inst.port_list() ) {
-    int index;
-    if ( conn_by_name ) {
-      auto pin = cell.pin(ast_con.name());
-      if ( pin.is_invalid() ) {
-	log_mgr().error_pin_name_not_found(__FILE__, __LINE__, ast_con);
+  else {
+    SizeType index{0};
+    for ( auto ast_con: ast_inst.port_list() ) {
+      auto ast_expr = ast_con.expr();
+      if ( ast_expr.is_invalid() ) {
+	// 空の接続式は許されない．
+	log_mgr().error_empty_port_expression(__FILE__, __LINE__, ast_con);
       }
-      index = pin.pin_id();
+      link_prim_array_port(prim_array, index, ast_expr);
+      ++ index;
     }
-    else {
-      index = pos;
-      ++ pos;
-    }
-    auto ast_expr = ast_con.expr();
-    if ( ast_expr.is_invalid() ) {
-      // 空の接続式は許されない．
-      log_mgr().error_empty_port_expression(__FILE__, __LINE__, ast_con);
-    }
-
-    auto term = prim->prim_term(index);
-    if ( term->direction() == VpiDir::Input ) {
-      // 入力ポートの接続を作る．
-      link_prim_array_input_port(prim_array, index, ast_expr);
-    }
-    else {
-      // それ以外のポートに対する接続を作る．
-      link_prim_array_output_port(prim_array, index, ast_expr);
-    }
-  }
-}
-
-// @brief cell instance で使われている式の名前解決を行う．
-void
-ItemGen::link_cell(
-  ElbPrimitive* primitive,
-  const AstInst& ast_inst
-)
-{
-  auto parent = primitive->parent_scope();
-
-  // YACC の文法から一つでも named_con なら全部そう
-  bool conn_by_name = (ast_inst.port_list().front().name() != nullptr);
-
-  auto cell = primitive->cell();
-
-  SizeType pos{0};
-  for ( auto ast_con: ast_inst.port_list() ) {
-    SizeType index;
-    if ( conn_by_name ) {
-      auto pin = cell.pin(ast_con.name());
-      if ( pin.is_invalid() ) {
-	log_mgr().error_pin_name_not_found(__FILE__, __LINE__, ast_con);
-      }
-      index = pin.pin_id();
-    }
-    else {
-      index = pos;
-      ++ pos;
-    }
-    // ai_list は無視する．
-    auto ast_expr = ast_con.expr();
-    if ( ast_expr.is_invalid() ) {
-      continue;
-    }
-
-    link_primitive_port(primitive, index, ast_expr);
   }
 }
 
@@ -556,6 +416,111 @@ ItemGen::link_prim_array_output_port(
     auto sel = ElbSelecter::new_CONST(1, i);
     auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref, sel);
     prim->connect(index, net_expr);
+  }
+}
+
+// @brief cell array instance で使われている式の名前解決を行う．
+void
+ItemGen::link_cell_array(
+  ElbPrimArray* prim_array,
+  const AstInst& ast_inst,
+  const ClibCell& cell
+)
+{
+  // ポートの情報を得るために先頭の要素を取り出す．
+  auto prim = prim_array->elem_by_offset(0);
+
+  // YACC の文法から一つでも named_con なら全部そう
+  bool conn_by_name = (ast_inst.port_list().front().name() != nullptr);
+
+  SizeType pos{0};
+  for ( auto ast_con: ast_inst.port_list() ) {
+    int index;
+    if ( conn_by_name ) {
+      auto pin = cell.pin(ast_con.name());
+      if ( pin.is_invalid() ) {
+	log_mgr().error_pin_name_not_found(__FILE__, __LINE__, ast_con);
+      }
+      index = pin.pin_id();
+    }
+    else {
+      index = pos;
+      ++ pos;
+    }
+    auto ast_expr = ast_con.expr();
+    if ( ast_expr.is_invalid() ) {
+      // 空の接続式は許されない．
+      log_mgr().error_empty_port_expression(__FILE__, __LINE__, ast_con);
+    }
+
+    auto term = prim->prim_term(index);
+    if ( term->direction() == VpiDir::Input ) {
+      // 入力ポートの接続を作る．
+      link_prim_array_input_port(prim_array, index, ast_expr);
+    }
+    else {
+      // それ以外のポートに対する接続を作る．
+      link_prim_array_output_port(prim_array, index, ast_expr);
+    }
+  }
+}
+
+// @brief UDP/primitive instance で使われている式の名前解決を行う．
+void
+ItemGen::link_primitive(
+  ElbPrimitive* primitive,
+  const AstInst& ast_inst
+)
+{
+  auto cell = primitive->head()->cell();
+  if ( cell.is_valid() ) {
+    link_cell(primitive, ast_inst, cell);
+  }
+  else {
+    SizeType index{0};
+    for ( auto ast_con: ast_inst.port_list() ) {
+      // UDP instance の場合には ai_list は無視する．
+      auto ast_expr = ast_con.expr();
+      if ( ast_expr.is_valid() ) {
+	link_primitive_port(primitive, index, ast_expr);
+      }
+      ++ index;
+    }
+  }
+}
+
+// @brief cell instance で使われている式の名前解決を行う．
+void
+ItemGen::link_cell(
+  ElbPrimitive* primitive,
+  const AstInst& ast_inst,
+  const ClibCell& cell
+)
+{
+  // YACC の文法から一つでも named_con なら全部そう
+  bool conn_by_name = (ast_inst.port_list().front().name() != nullptr);
+
+  SizeType pos{0};
+  for ( auto ast_con: ast_inst.port_list() ) {
+    SizeType index;
+    if ( conn_by_name ) {
+      auto pin = cell.pin(ast_con.name());
+      if ( pin.is_invalid() ) {
+	log_mgr().error_pin_name_not_found(__FILE__, __LINE__, ast_con);
+      }
+      index = pin.pin_id();
+    }
+    else {
+      index = pos;
+      ++ pos;
+    }
+    // ai_list は無視する．
+    auto ast_expr = ast_con.expr();
+    if ( ast_expr.is_invalid() ) {
+      continue;
+    }
+
+    link_primitive_port(primitive, index, ast_expr);
   }
 }
 

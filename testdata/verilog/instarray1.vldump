@@ -229,7 +229,7 @@
       </ReqType>
       <ExprType type = "ExprType">PRIMARY</ExprType>
       <PrimaryType type = "PrimaryType">DECL</PrimaryType>
-      <Decl type = "string">a</Decl>
+      <Decl type = "string"></Decl>
       <SelectType type = "SelectType">NONE</SelectType>
     </Lhs>
     <Rhs type = "Expr">
@@ -253,7 +253,7 @@
       </ReqType>
       <ExprType type = "ExprType">PRIMARY</ExprType>
       <PrimaryType type = "PrimaryType">DECL</PrimaryType>
-      <Decl type = "string"></Decl>
+      <Decl type = "string">a</Decl>
       <SelectType type = "SelectType">NONE</SelectType>
     </Rhs>
   </ContAssign>
@@ -335,7 +335,7 @@
       </ReqType>
       <ExprType type = "ExprType">PRIMARY</ExprType>
       <PrimaryType type = "PrimaryType">DECL</PrimaryType>
-      <Decl type = "string"></Decl>
+      <Decl type = "string">y</Decl>
       <SelectType type = "SelectType">NONE</SelectType>
     </Lhs>
     <Rhs type = "Expr">
@@ -359,7 +359,7 @@
       </ReqType>
       <ExprType type = "ExprType">PRIMARY</ExprType>
       <PrimaryType type = "PrimaryType">DECL</PrimaryType>
-      <Decl type = "string">y</Decl>
+      <Decl type = "string"></Decl>
       <SelectType type = "SelectType">NONE</SelectType>
     </Rhs>
   </ContAssign>
@@ -380,7 +380,7 @@
       <PrimTerm type = "PrimTerm">
         <Primitive type = "string">.instarray1.a[0]</Primitive>
         <TermIndex type = "SizeType">0</TermIndex>
-        <Direction type = "vpiDirection">Output</Direction>
+        <Direction type = "vpiDirection">Input</Direction>
         <Expr type = "Expr">
           <ValueType type = "VlValueType">
             <is_no_type() type = "bool">false</is_no_type()>
@@ -440,7 +440,7 @@
       <PrimTerm type = "PrimTerm">
         <Primitive type = "string">.instarray1.a[0]</Primitive>
         <TermIndex type = "SizeType">2</TermIndex>
-        <Direction type = "vpiDirection">Input</Direction>
+        <Direction type = "vpiDirection">Output</Direction>
         <Expr type = "Expr">
           <ValueType type = "VlValueType">
             <is_no_type() type = "bool">false</is_no_type()>
@@ -479,7 +479,7 @@
       <PrimTerm type = "PrimTerm">
         <Primitive type = "string">.instarray1.a[1]</Primitive>
         <TermIndex type = "SizeType">0</TermIndex>
-        <Direction type = "vpiDirection">Output</Direction>
+        <Direction type = "vpiDirection">Input</Direction>
         <Expr type = "Expr">
           <ValueType type = "VlValueType">
             <is_no_type() type = "bool">false</is_no_type()>
@@ -539,7 +539,7 @@
       <PrimTerm type = "PrimTerm">
         <Primitive type = "string">.instarray1.a[1]</Primitive>
         <TermIndex type = "SizeType">2</TermIndex>
-        <Direction type = "vpiDirection">Input</Direction>
+        <Direction type = "vpiDirection">Output</Direction>
         <Expr type = "Expr">
           <ValueType type = "VlValueType">
             <is_no_type() type = "bool">false</is_no_type()>
