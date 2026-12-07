@@ -60,8 +60,7 @@ public:
     ItemGen* item_gen,     ///< [in] 構成要素生成用のオブジェクト
     StmtGen* stmt_gen,     ///< [in] ステートメント生成用のオブジェクト
     ExprGen* expr_gen,     ///< [in] 式生成用のオブジェクト
-    ExprEval* expr_eval,   ///< [in] 定数式評価用のオブジェクト
-    AttrGen* attr_gen      ///< [in] 属性生成用のオブジェクト
+    ExprEval* expr_eval    ///< [in] 定数式評価用のオブジェクト
   );
 
 
@@ -629,6 +628,13 @@ protected:
   // メンバに対するアクセス
   //////////////////////////////////////////////////////////////////////
 
+  /// @brief Elaborator を返す．
+  Elaborator&
+  elaborator()
+  {
+    return mElaborator;
+  }
+
   /// @brief ElbMgr を返す．
   ElbMgr&
   elb_mgr()
@@ -675,9 +681,6 @@ private:
 
   // 定数式評価用のオブジェクト
   ExprEval* mExprEval;
-
-  // attribute instance 生成用のオブジェクト
-  AttrGen* mAttrGen;
 
 };
 

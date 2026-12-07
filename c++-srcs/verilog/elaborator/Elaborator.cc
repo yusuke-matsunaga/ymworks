@@ -85,27 +85,24 @@ Elaborator::Elaborator(
     mItemGen{new ItemGen(*this)},
     mStmtGen{new StmtGen(*this)},
     mExprGen{new ExprGen(*this)},
-    mExprEval{new ExprEval(*this)},
-    mAttrGen{new AttrGen(*this)}
+    mExprEval{new ExprEval(*this)}
 {
   mAllowEmptyIORange = true;
 
   mUdpGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		mExprGen.get(), mExprEval.get());
   mModuleGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		   mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		   mExprGen.get(), mExprEval.get());
   mDeclGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		 mExprGen.get(), mExprEval.get());
   mItemGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		 mExprGen.get(), mExprEval.get());
   mStmtGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		 mExprGen.get(), mExprEval.get());
   mExprGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		 mExprGen.get(), mExprEval.get());
   mExprEval->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		  mExprGen.get(), mExprEval.get(), mAttrGen.get());
-  mAttrGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get(), mAttrGen.get());
+		  mExprGen.get(), mExprEval.get());
 }
 
 // @brief デストラクタ
@@ -128,7 +125,7 @@ Elaborator::operator()(
 
   // attribute instance の生成
   for ( const auto& attr_info: ast_mgr.all_attr_list() ) {
-    mAttrGen->instantiate_attribute(attr_info);
+    instantiate_attribute(attr_info);
   }
 
   log_mgr().debug(__FILE__, __LINE__,
@@ -368,6 +365,42 @@ Elaborator::check_instance_mark(
 ) const
 {
   return mModuleMark.count(ast_module.key()) > 0;
+}
+
+// @brief 構文木要素に対応する属性リストを返す．
+const std::vector<const VlAttribute*>&
+Elaborator::attribute_list(
+  const AstBase& ast_obj
+) const
+{
+  auto key = ast_obj.key();
+  if ( mAttrDict.count(key) > 0 ) {
+    return mAttrDict.at(key);
+  }
+  // 空リストの実体
+  static std::vector<const VlAttribute*> dummy_list;
+  return dummy_list;
+
+}
+
+// @brief AstAttr から VlAttribute を生成する．
+std::vector<const VlAttribute*>
+Elaborator::instantiate_attribute(
+  const PtAttrInfo& attr_info
+)
+{
+  auto key = attr_info.key();
+  if ( mAttrDict.count(key) > 0 ) {
+    // 生成済みならそれを返す．
+    return mAttrDict.at(key);
+  }
+
+  // また未生成なので作る．
+  AttrGen gen(*this);
+  auto attr_list = gen.instantiate_attribute(attr_info);
+  // attr_list が空でも処理済みの意味で追加する．
+  mAttrDict.emplace(key, attr_list);
+  return attr_list;
 }
 
 END_NAMESPACE_YM_VERILOG

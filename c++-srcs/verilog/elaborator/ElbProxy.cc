@@ -15,7 +15,6 @@
 #include "StmtGen.h"
 #include "ExprGen.h"
 #include "ExprEval.h"
-#include "AttrGen.h"
 
 #include "elaborator/ElbModule.h"
 #include "elaborator/ElbExpr.h"
@@ -47,8 +46,7 @@ ElbProxy::init(
   ItemGen* item_gen,
   StmtGen* stmt_gen,
   ExprGen* expr_gen,
-  ExprEval* expr_eval,
-  AttrGen* attr_gen
+  ExprEval* expr_eval
 )
 {
   mModuleGen = module_gen;
@@ -57,7 +55,6 @@ ElbProxy::init(
   mStmtGen = stmt_gen;
   mExprGen = expr_gen;
   mExprEval = expr_eval;
-  mAttrGen = attr_gen;
 }
 
 // @brief 対応する宣言に範囲があり，IO宣言に範囲がない記述を認めるか
@@ -358,7 +355,7 @@ ElbProxy::attribute_list(
   const AstBase& ast_obj
 )
 {
-  return mAttrGen->attribute_list(ast_obj);
+  return elaborator().attribute_list(ast_obj);
 }
 
 // @brief 構文木要素に対応する属性リストを返す．
@@ -368,8 +365,9 @@ ElbProxy::attribute_list(
   const AstBase& ast_obj2
 )
 {
-  auto ans = mAttrGen->attribute_list(ast_obj1);
-  const auto& ans1 = mAttrGen->attribute_list(ast_obj2);
+  // ans はリファレンスではなく実体のコピー
+  auto ans = attribute_list(ast_obj1);
+  const auto& ans1 = attribute_list(ast_obj2);
   ans.insert(ans.end(), ans1.begin(), ans1.end());
   return ans;
 }

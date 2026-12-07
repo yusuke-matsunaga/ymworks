@@ -18,16 +18,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 //////////////////////////////////////////////////////////////////////
 /// @class AttrGen AttrGen.h "AttrGen.h"
 /// @brief attribute instance を生成するクラス
-///
-/// attribute instance は構文木の要素に対して設定されており，
-/// 例えばモジュールを複数インスタンス化した時には当然複数回
-/// この関数が呼ばれることになる．
-/// 通常のエラボレーションと異なり attribute instance は毎回同じなので
-/// おなじオブジェクトを使い回す．
-///
-/// 実際には attribute instance のリストであり，
-/// さらに attribute instance 自体が attribute spec のリストなので
-/// ややこしい
 //////////////////////////////////////////////////////////////////////
 class AttrGen :
   public ElbProxy
@@ -37,10 +27,12 @@ public:
   /// @brief コンストラクタ
   AttrGen(
     Elaborator& elab ///< [in] 生成器
-  );
+  ) : ElbProxy(elab)
+  {
+  }
 
   /// @brief デストラクタ
-  ~AttrGen();
+  ~AttrGen() = default;
 
 
 public:
@@ -49,30 +41,10 @@ public:
   //////////////////////////////////////////////////////////////////////
 
   /// @brief AstAttr から VlAttribute を生成する．
-  ///
-  /// 結果は mHash に登録される．
-  void
+  std::vector<const VlAttribute*>
   instantiate_attribute(
     const PtAttrInfo& attr_info ///< [in] 属性リストの情報
   );
-
-  /// @brief 構文木要素に対応する属性リストを返す．
-  const std::vector<const VlAttribute*>&
-  attribute_list(
-    const AstBase& ast_obj ///< [in] 元となる構文木要素
-  );
-
-
-private:
-  //////////////////////////////////////////////////////////////////////
-  // データメンバ
-  //////////////////////////////////////////////////////////////////////
-
-  // ハッシュ表
-  std::unordered_map<PtrIntType, std::vector<const VlAttribute*>> mHash;
-
-  // 空のリスト
-  std::vector<const VlAttribute*> mEmptyList{};
 
 };
 

@@ -14,9 +14,9 @@
 #include "ym/ClibCellLibrary.h"
 #include "ym/ClibCell.h"
 #include "common/LogMgr.h"
+#include "parser/PtAttrInfo.h"
 
 #include "ObjDict.h"
-#include "AttrDict.h"
 #include "ElbStubList.h"
 #include "ElbFwd.h"
 
@@ -35,7 +35,6 @@ class ItemGen;
 class StmtGen;
 class ExprGen;
 class ExprEval;
-class AttrGen;
 class DefParamStub;
 
 //////////////////////////////////////////////////////////////////////
@@ -170,6 +169,12 @@ private:
     return mCellLibrary.cell(name);
   }
 
+  /// @brief 構文木要素に対応する属性リストを返す．
+  const std::vector<const VlAttribute*>&
+  attribute_list(
+    const AstBase& ast_obj ///< [in] 元となる構文木要素
+  ) const;
+
 
 public:
   //////////////////////////////////////////////////////////////////////
@@ -188,6 +193,12 @@ public:
   {
     mCfDict.add(func);
   }
+
+  /// @brief AstAttr から VlAttribute を生成する．
+  std::vector<const VlAttribute*>
+  instantiate_attribute(
+    const PtAttrInfo& attr_info ///< [in] 属性リストの情報
+  );
 
 
 public:
@@ -273,9 +284,6 @@ private:
   // 定数式評価用のオブジェクト
   std::unique_ptr<ExprEval> mExprEval;
 
-  // attribute instance 生成用のオブジェクト
-  std::unique_ptr<AttrGen> mAttrGen;
-
   // インスタンス展開中のフラグ
   std::unordered_set<PtrIntType> mModuleMark;
 
@@ -289,7 +297,7 @@ private:
   std::unordered_map<std::string, AstModule> mModuleDict;
 
   // attribute instance の辞書
-  AttrDict mAttrDict;
+  std::unordered_map<PtrIntType, std::vector<const VlAttribute*>> mAttrDict;
 
   // defparam 文の元のリスト
   std::vector<DefParamStub> mDefParamStubList;
