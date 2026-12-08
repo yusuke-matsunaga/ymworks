@@ -50,7 +50,6 @@ set ( TESTDATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/testdata" )
 # ===================================================================
 
 add_subdirectory ( c++-srcs )
-add_subdirectory ( programs )
 if ( Python3_FOUND )
   add_subdirectory( py_capi )
 endif ()

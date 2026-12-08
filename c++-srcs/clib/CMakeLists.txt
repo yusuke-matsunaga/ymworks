@@ -20,6 +20,7 @@ add_subdirectory( ci )
 add_subdirectory( clib )
 add_subdirectory( dotlib )
 add_subdirectory( mislib )
+add_subdirectory ( programs )
 
 
 # ===================================================================

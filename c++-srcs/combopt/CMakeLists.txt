@@ -25,6 +25,7 @@ add_subdirectory ( matrix )
 add_subdirectory ( udgraph )
 add_subdirectory ( coloring )
 add_subdirectory ( max_clique )
+add_subdirectory ( programs )
 
 
 # ===================================================================

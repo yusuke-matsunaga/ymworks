@@ -62,7 +62,7 @@ add_subdirectory ( ei/stmt )
 add_subdirectory ( vldumper )
 
 add_subdirectory ( gtest )
-add_subdirectory ( test-programs )
+add_subdirectory ( programs )
 
 
 # ===================================================================

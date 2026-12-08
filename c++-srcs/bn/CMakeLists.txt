@@ -48,6 +48,7 @@ add_subdirectory ( iscas89 )
 add_subdirectory ( model )
 add_subdirectory ( node )
 add_subdirectory ( truth )
+add_subdirectory ( programs )
 
 
 # ===================================================================

@@ -13,9 +13,9 @@ include_directories (
 # ===================================================================
 
 add_subdirectory( aig )
-#add_subdirectory( blif )
 add_subdirectory( io )
 add_subdirectory( rwt )
+add_subdirectory( programs )
 
 
 # ===================================================================
@@ -24,7 +24,6 @@ add_subdirectory( rwt )
 
 set ( ym_aig_SOURCES
   ${aig_SOURCES}
-  #${blif_SOURCES}
   ${io_SOURCES}
   ${rwt_SOURCES}
   )

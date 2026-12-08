@@ -32,6 +32,7 @@ add_subdirectory(rc)
 add_subdirectory(dd)
 add_subdirectory(djdec)
 add_subdirectory(gtest)
+add_subdirectory ( programs )
 
 
 # ===================================================================

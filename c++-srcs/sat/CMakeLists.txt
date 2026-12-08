@@ -25,6 +25,7 @@ add_subdirectory( ymsat )
 #add_subdirectory( ymsat_old )
 
 add_subdirectory( gtest )
+add_subdirectory ( programs )
 
 
 # ===================================================================

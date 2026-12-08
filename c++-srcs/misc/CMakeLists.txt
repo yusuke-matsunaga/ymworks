@@ -47,6 +47,7 @@ add_subdirectory( msg )
 add_subdirectory( mt )
 add_subdirectory( popt )
 add_subdirectory( textproc )
+add_subdirectory ( programs )
 
 
 # ===================================================================
