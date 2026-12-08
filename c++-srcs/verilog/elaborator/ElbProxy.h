@@ -15,7 +15,6 @@
 #include "ym/ClibCell.h"
 #include "elaborator/Elaborator.h"
 #include "elaborator/ElbMgr.h"
-#include "ElbStub.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -45,23 +44,6 @@ protected:
 
   /// @brief デストラクタ
   ~ElbProxy();
-
-
-public:
-  //////////////////////////////////////////////////////////////////////
-  // 初期化
-  //////////////////////////////////////////////////////////////////////
-
-  /// @brief 初期化を行う．
-  void
-  init(
-    ModuleGen* module_gen, ///< [in] モジュール生成用のオブジェクト
-    DeclGen* decl_gen,     ///< [in] 宣言要素生成用のオブジェクト
-    ItemGen* item_gen,     ///< [in] 構成要素生成用のオブジェクト
-    StmtGen* stmt_gen,     ///< [in] ステートメント生成用のオブジェクト
-    ExprGen* expr_gen,     ///< [in] 式生成用のオブジェクト
-    ExprEval* expr_eval    ///< [in] 定数式評価用のオブジェクト
-  );
 
 
 protected:
@@ -192,114 +174,53 @@ protected:
 
   /// @brief 後で処理する defparam 文を登録する．
   void
-  add_defparamstub(
+  add_defparam(
     const VlModule* module, ///< [in] 親のモジュール
-    const AstItem& header   ///< [in] アイテムテンプレートのヘッダ (defparam を持つ)
+    const AstItem& ast_item ///< [in] パース木の要素定義(defparam文のヘッダ)
   )
   {
-    mElaborator.add_defparamstub(module, header);
+    mElaborator.add_defparam(module, ast_item);
   }
 
   /// @brief phase1 で行う処理を登録する．
   void
-  add_phase1stub(
-    ElbStub* stub ///< [in] phase1 で行う処理を表すスタブ
+  add_phase1func(
+    std::unique_ptr<ElbFunc>&& func ///< [in] phase1 で行う処理を表すファンクタ
   )
   {
-    mElaborator.add_phase1stub(stub);
+    mElaborator.add_phase1func(std::move(func));
   }
 
   /// @brief phase2 で行う処理を登録する．
   void
-  add_phase2stub(
-    ElbStub* stub ///< [in] phase2 で行う処理を表すスタブ
+  add_phase2func(
+    std::unique_ptr<ElbFunc>&& func ///< [in] phase2 で行う処理を表すファンクタ
   )
   {
-    mElaborator.add_phase2stub(stub);
+    mElaborator.add_phase2func(std::move(func));
   }
 
   /// @brief phase3 で行う処理を登録する．
   void
-  add_phase3stub(
-    ElbStub* stub ///< [in] phase3 で行う処理を表すスタブ
+  add_phase3func(
+    std::unique_ptr<ElbFunc>&& func ///< [in] phase3 で行う処理を表すファンクタ
   )
   {
-    mElaborator.add_phase3stub(stub);
+    mElaborator.add_phase3func(std::move(func));
   }
 
-  /// @brief 1引数版の ElbStub を作る．
-  template<typename T,
-	   typename A,
-	   typename A1 = A>
-  ElbStub*
-  make_stub(
-    T* obj,
-    void (T::*memfunc)(A1),
-    A a
-  )
-  {
-    return new ElbStubT1<T, A, A1>(obj, memfunc, a);
-  }
 
-  /// @brief 2引数版の ElbStub を作る．
-  template<typename T,
-	   typename A,
-	   typename B,
-	   typename A1 = A,
-	   typename B1 = B>
-  ElbStub*
-  make_stub(
-    T* obj,
-    void (T::*memfunc)(A1, B1),
-    A a,
-    B b
-  )
-  {
-    return new ElbStubT2<T, A, B, A1, B1>(obj, memfunc, a, b);
-  }
+protected:
+  //////////////////////////////////////////////////////////////////////
+  // ElbFunc の派生クラスの生成
+  //////////////////////////////////////////////////////////////////////
 
-  /// @brief 3引数版の ElbStub を作る．
-  template<typename T,
-	   typename A,
-	   typename B,
-	   typename C,
-	   typename A1 = A,
-	   typename B1 = B,
-	   typename C1 = C>
-  ElbStub*
-  make_stub(
-    T* obj,
-    void (T::*memfunc)(A1, B1, C1),
-    A a,
-    B b,
-    C c
-  )
-  {
-    return new ElbStubT3<T, A, B, C, A1, B1, C1>(obj, memfunc, a, b, c);
-  }
-
-  /// @brief 4引数版の ElbStub を作る．
-  template<typename T,
-	   typename A,
-	   typename B,
-	   typename C,
-	   typename D,
-	   typename A1 = A,
-	   typename B1 = B,
-	   typename C1 = C,
-	   typename D1 = D>
-  ElbStub*
-  make_stub(
-    T* obj,
-    void (T::*memfunc)(A1, B1, C1, D1),
-    A a,
-    B b,
-    C c,
-    D d
-  )
-  {
-    return new ElbStubT4<T, A, B, C, D, A1, B1, C1, D1>(obj, memfunc, a, b, c, d);
-  }
+  /// @brief Ph2_Decl を作る．
+  std::unique_ptr<ElbFunc>
+  phase2_decl(
+    const VlScope* parent,               ///< [in] 親のスコープ
+    const AstDeclHeadList& ast_decl_list ///< [in] パース木の宣言要素のリスト
+  );
 
 
 protected:
@@ -590,6 +511,19 @@ protected:
 
 protected:
   //////////////////////////////////////////////////////////////////////
+  // その他
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief パラメータ割り当て情報を作る．
+  std::vector<ElbParamCon>
+  gen_param_con_list(
+    const VlScope* parent,  ///< [in] 親のスコープ
+    const AstItem& ast_head ///< [in] 構文木のヘッダ要素
+  );
+
+
+protected:
+  //////////////////////////////////////////////////////////////////////
   // attribute instance の生成関数
   //////////////////////////////////////////////////////////////////////
 
@@ -663,24 +597,6 @@ private:
 
   // ログマネージャ
   LogMgr& mLogMgr;
-
-  // モジュール生成用のオブジェクト
-  ModuleGen* mModuleGen;
-
-  // 宣言要素生成用のオブジェクト
-  DeclGen* mDeclGen;
-
-  // 構成要素生成用のオブジェクト
-  ItemGen* mItemGen;
-
-  // ステートメント生成用のオブジェクト
-  StmtGen* mStmtGen;
-
-  // 式生成用のオブジェクト
-  ExprGen* mExprGen;
-
-  // 定数式評価用のオブジェクト
-  ExprEval* mExprEval;
 
 };
 

@@ -8,7 +8,7 @@
 
 #include "StmtGen.h"
 #include "ElbEnv.h"
-
+#include "ElbFunc.h"
 #include "ym/vl/AstStmt.h"
 #include "ym/vl/VlStmt.h"
 
@@ -18,18 +18,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 //////////////////////////////////////////////////////////////////////
 // クラス StmtGen
 //////////////////////////////////////////////////////////////////////
-
-// @brief コンストラクタ
-StmtGen::StmtGen(
-  Elaborator& elab
-) : ElbProxy{elab}
-{
-}
-
-// @brief デストラクタ
-StmtGen::~StmtGen()
-{
-}
 
 // @brief スコープに関係するステートメントの実体化を行う．
 void
@@ -104,16 +92,10 @@ StmtGen::phase1_stmt(
 	phase1_stmt(block_scope, ast_stmt1);
       }
       if ( cf ) {
-	phase2_namedblock(block_scope, ast_stmt.declhead_list());
+	instantiate_decl(block_scope, ast_stmt.declhead_list());
       }
       else {
-	auto stub = make_stub<StmtGen,
-			      const VlScope*,
-			      AstDeclHeadList>(this,
-					       &StmtGen::phase2_namedblock,
-					       block_scope,
-					       ast_stmt.declhead_list());
-	add_phase2stub(stub);
+	add_phase2func(phase2_decl(block_scope, ast_stmt.declhead_list()));
       }
     }
     break;

@@ -27,10 +27,12 @@ public:
   /// @brief コンストラクタ
   StmtGen(
     Elaborator& elab ///< [in] 生成器
-  );
+  ) : ElbProxy(elab)
+  {
+  }
 
   /// @brief デストラクタ
-  ~StmtGen();
+  ~StmtGen() = default;
 
 
 public:
@@ -261,12 +263,14 @@ private:
     const AstStmt& ast_stmt   ///< [in] 対象のステートメント
   );
 
+#if 0
   /// @brief ブロックスコープ内の宣言要素の生成を行う．
   void
   phase2_namedblock(
     const VlScope* parent,
     AstDeclHeadList ast_head_list
   );
+#endif
 
   /// @brief 名前つき parallel block のインスタンス化を行う．
   const VlStmt*

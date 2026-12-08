@@ -7,10 +7,8 @@
 /// All rights reserved.
 
 #include "ItemGen.h"
-#include "DeclGen.h"
-#include "DefParamStub.h"
 #include "ElbEnv.h"
-#include "ElbStub.h"
+#include "ElbFunc.h"
 #include "ym/vl/BitVector.h"
 #include "ym/vl/AstItem.h"
 #include "ym/vl/AstContAssign.h"
@@ -33,18 +31,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief generate block を実際にインスタンス化を行う．
-void
-ItemGen::phase1_generate(
-  const VlScope* parent,
-  const AstItem& ast_generate
-)
-{
-  phase1_genitem(parent,
-		 ast_generate.declhead_list(),
-		 ast_generate.item_list());
-}
-
 // @brief AstGenBlock に対応するインスタンスの生成を行う
 void
 ItemGen::phase1_genblock(
@@ -52,11 +38,13 @@ ItemGen::phase1_genblock(
   const AstItem& ast_genblock
 )
 {
-  auto* name = ast_genblock.name();
+  auto name = ast_genblock.name();
   if ( name != nullptr ) {
     parent = elb_mgr().new_GenBlock(parent, ast_genblock);
   }
-  phase1_generate(parent, ast_genblock);
+  phase1_genitem(parent,
+		 ast_genblock.declhead_list(),
+		 ast_genblock.item_list());
 }
 
 // @brief generate if に対応するインスタンスの生成を行う
@@ -194,7 +182,9 @@ ItemGen::phase1_genfor(
       auto ast_item = genvar->ast_item();
       auto genvar1 = elb_mgr().new_Genvar(genblock, ast_item, gvi);
 
-      phase1_generate(genblock, ast_genfor);
+      phase1_genitem(genblock,
+		     ast_genfor.declhead_list(),
+		     ast_genfor.item_list());
     }
 
     // genvar の増加分の処理．
@@ -216,12 +206,7 @@ ItemGen::phase1_genitem(
 )
 {
   phase1_items(parent, ast_item_list);
-  auto stub = make_stub<ElbProxy,
-			const VlScope*,
-			AstDeclHeadList>(static_cast<ElbProxy*>(this),
-					 &ElbProxy::instantiate_decl,
-					 parent, ast_decl_list);
-  add_phase2stub(stub);
+  add_phase2func(phase2_decl(parent, ast_decl_list));
 }
 
 END_NAMESPACE_YM_VERILOG

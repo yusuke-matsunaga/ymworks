@@ -27,10 +27,12 @@ public:
   /// @brief コンストラクタ
   DeclGen(
     Elaborator& elab ///< [in] 生成器
-  );
+  ) : ElbProxy(elab)
+  {
+  }
 
   /// @brief デストラクタ
-  ~DeclGen();
+  ~DeclGen() = default;
 
 
 public:
@@ -110,34 +112,6 @@ private:
     const AstDeclHead& ast_head   ///< [in] 宣言のヘッダ
   );
 
-  /// @brief link_net_delay() を起動するスタブを作る．
-  ElbStub*
-  make_net_delay_stub(
-    ElbDeclHead* net_head,    ///< [in] ネットのヘッダ
-    const AstDelay& ast_delay ///< [in] パース木の遅延式定義
-  );
-
-  /// @brief net の遅延値を生成する．
-  void
-  link_net_delay(
-    ElbDeclHead* net_head,    ///< [in] ネットのヘッダ
-    const AstDelay& ast_delay ///< [in] パース木の遅延式定義
-  );
-
-  /// @brief link_net_delay() を起動するスタブを作る．
-  ElbStub*
-  make_net_assign_stub(
-    ElbDecl* net,        ///< [in] ネットのヘッダ
-    const AstDeclItem& ast_item ///< [in] パース木の遅延式定義
-  );
-
-  /// @brief net の初期値を生成する．
-  void
-  link_net_assign(
-    ElbDecl* net,        ///< [in] ネット
-    const AstDeclItem& ast_item ///< [in] パース木のネット定義要素
-  );
-
   /// @brief reg をインスタンス化する．
   void
   instantiate_reg_head(
@@ -172,6 +146,20 @@ private:
     const VlScope* parent,              ///< [in] 親のスコープ
     const AstDeclItem& ast_item,        ///< [in] 要素定義
     std::vector<ElbRangeSrc>& range_src ///< [in] 範囲の情報を設定する配列
+  );
+
+  /// @brief Ph3_NetDelay を作る．
+  std::unique_ptr<ElbFunc>
+  phase3_net_delay(
+    ElbDeclHead* net_head,    ///< [in] ネットのヘッダ
+    const AstDelay& ast_delay ///< [in] パース木の遅延式定義
+  );
+
+  /// @brief Ph3_NetAssignを作る．
+  std::unique_ptr<ElbFunc>
+  phase3_net_assign(
+    ElbDecl* net,        ///< [in] ネットのヘッダ
+    const AstDeclItem& ast_item ///< [in] パース木の遅延式定義
   );
 
 };

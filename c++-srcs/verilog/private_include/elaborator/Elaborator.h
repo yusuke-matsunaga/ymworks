@@ -15,27 +15,19 @@
 #include "ym/ClibCell.h"
 #include "common/LogMgr.h"
 #include "parser/PtAttrInfo.h"
-
 #include "ObjDict.h"
-#include "ElbStubList.h"
 #include "ElbFwd.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
 
 class AstMgr;
-
 class ElbMgr;
+class ElbFunc;
 class ElbError;
-
-class UdpGen;
 class ModuleGen;
-class DeclGen;
 class ItemGen;
-class StmtGen;
-class ExprGen;
-class ExprEval;
-class DefParamStub;
+class DefParamOverride;
 
 //////////////////////////////////////////////////////////////////////
 /// @class Elaborator Elaborator.h "Elaborator.h"
@@ -80,37 +72,28 @@ private:
 
   /// @brief 後で処理する defparam 文を登録する．
   void
-  add_defparamstub(
+  add_defparam(
     const VlModule* module, ///< [in] アイテムテンプレートのヘッダ (defparam を持つ)
-    const AstItem& header   ///< [in] defparam 文のテンプレート
+    const AstItem& ast_item ///< [in] defparam 文のヘッダ
   );
 
   /// @brief phase1 で行う処理を登録する．
   void
-  add_phase1stub(
-    ElbStub* stub ///< [in] phase1 で行う処理を表すスタブ
-  )
-  {
-    mPhase1StubList1.push_back(stub);
-  }
+  add_phase1func(
+    std::unique_ptr<ElbFunc>&& func
+  );
 
   /// @brief phase2 で行う処理を登録する．
   void
-  add_phase2stub(
-    ElbStub* stub ///< [in] phase2 で行う処理を表すスタブ
-  )
-  {
-    mPhase2StubList.push_back(stub);
-  }
+  add_phase2func(
+    std::unique_ptr<ElbFunc>&& func
+  );
 
   /// @brief phase3 で行う処理を登録する．
   void
-  add_phase3stub(
-    ElbStub* stub ///< [in] phase3 で行う処理を表すスタブ
-  )
-  {
-    mPhase3StubList.push_back(stub);
-  }
+  add_phase3func(
+    std::unique_ptr<ElbFunc>&& func
+  );
 
 
 private:
@@ -263,27 +246,6 @@ private:
   // セルライブラリ
   ClibCellLibrary mCellLibrary;
 
-  // UDP 生成用のオブジェクト
-  std::unique_ptr<UdpGen> mUdpGen;
-
-  // モジュール生成用のオブジェクト
-  std::unique_ptr<ModuleGen> mModuleGen;
-
-  // 宣言要素生成用のオブジェクト
-  std::unique_ptr<DeclGen> mDeclGen;
-
-  // 構成要素生成用のオブジェクト
-  std::unique_ptr<ItemGen> mItemGen;
-
-  // ステートメント生成用のオブジェクト
-  std::unique_ptr<StmtGen> mStmtGen;
-
-  // 式生成用のオブジェクト
-  std::unique_ptr<ExprGen> mExprGen;
-
-  // 定数式評価用のオブジェクト
-  std::unique_ptr<ExprEval> mExprEval;
-
   // インスタンス展開中のフラグ
   std::unordered_set<PtrIntType> mModuleMark;
 
@@ -299,20 +261,17 @@ private:
   // attribute instance の辞書
   std::unordered_map<PtrIntType, std::vector<const VlAttribute*>> mAttrDict;
 
-  // defparam 文の元のリスト
-  std::vector<DefParamStub> mDefParamStubList;
+  // defparam 用のファンクタのリスト
+  std::vector<std::unique_ptr<DefParamOverride>> mDefParamList;
 
-  // phase1 で生成するオブジェクトを追加するリスト
-  ElbStubList mPhase1StubList1;
+  // phase1 で処理するファンクタのリスト
+  std::vector<std::unique_ptr<ElbFunc>> mPhase1FuncList;
 
-  // phase1 で生成するオブジェクトを読み出すリスト
-  ElbStubList mPhase1StubList2;
+  // phase2 で処理するファンクタのリスト
+  std::vector<std::unique_ptr<ElbFunc>> mPhase2FuncList;
 
-  // phase2 生成するオブジェクトを入れたリスト
-  ElbStubList mPhase2StubList;
-
-  // phase3 で link するオブジェクトを入れたリスト
-  ElbStubList mPhase3StubList;
+  // phase3 で処理するファンクタのリスト
+  std::vector<std::unique_ptr<ElbFunc>> mPhase3FuncList;
 
 
 protected:

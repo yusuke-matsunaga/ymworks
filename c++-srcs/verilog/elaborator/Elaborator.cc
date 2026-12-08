@@ -10,14 +10,10 @@
 
 #include "UdpGen.h"
 #include "ModuleGen.h"
-#include "DeclGen.h"
 #include "ItemGen.h"
-#include "StmtGen.h"
-#include "ExprGen.h"
-#include "ExprEval.h"
 #include "AttrGen.h"
-#include "DefParamStub.h"
-#include "ElbStub.h"
+#include "DefParamOverride.h"
+#include "ElbFunc.h"
 
 #include "ym/vl/AstModule.h"
 #include "ym/vl/AstItem.h"
@@ -78,31 +74,9 @@ Elaborator::Elaborator(
 ) : mDone{false},
     mElbMgr{elb_mgr},
     mLogMgr{log_mgr},
-    mCellLibrary{cell_library},
-    mUdpGen{new UdpGen(*this)},
-    mModuleGen{new ModuleGen(*this)},
-    mDeclGen{new DeclGen(*this)},
-    mItemGen{new ItemGen(*this)},
-    mStmtGen{new StmtGen(*this)},
-    mExprGen{new ExprGen(*this)},
-    mExprEval{new ExprEval(*this)}
+    mCellLibrary{cell_library}
 {
   mAllowEmptyIORange = true;
-
-  mUdpGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		mExprGen.get(), mExprEval.get());
-  mModuleGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		   mExprGen.get(), mExprEval.get());
-  mDeclGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get());
-  mItemGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get());
-  mStmtGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get());
-  mExprGen->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		 mExprGen.get(), mExprEval.get());
-  mExprEval->init(mModuleGen.get(), mDeclGen.get(), mItemGen.get(), mStmtGen.get(),
-		  mExprGen.get(), mExprEval.get());
 }
 
 // @brief デストラクタ
@@ -136,7 +110,8 @@ Elaborator::operator()(
   // UDP の生成
   for ( auto ast_udp: ast_udp_list ) {
     try {
-      mUdpGen->instantiate_udp(ast_udp);
+      UdpGen gen(*this);
+      gen.instantiate_udp(ast_udp);
     }
     catch ( const ElbError& error ) {
       // 処理を続ける．
@@ -196,7 +171,8 @@ Elaborator::operator()(
   for ( auto ast_module: ast_module_list ) {
     if ( !ast_mgr.check_def_name(ast_module.name()) ) {
       // 他のモジュールから参照されていないモジュールをトップモジュールとみなす．
-      mModuleGen->phase1_topmodule(toplevel, ast_module);
+      ModuleGen gen(*this);
+      gen.phase1_topmodule(toplevel, ast_module);
     }
   }
 
@@ -221,14 +197,15 @@ Elaborator::operator()(
     // 処理された要素は mDefParamList から削除される．
     // 中にはまだ名前空間が構築されていないものもあるので mDefParamList
     // が空にならない場合もある．
-    for ( auto p = mDefParamStubList.begin(); p != mDefParamStubList.end(); ) {
+    for ( auto p = mDefParamList.begin(); p != mDefParamList.end(); ) {
       // リストの中で要素の削除を行うので反復子の扱いがちょっと複雑
       auto q = p;
       ++ p;
 
-      if ( mItemGen->defparam_override(*q, nullptr) ) {
+      auto& defparam_override = *q;
+      if ( defparam_override->run(nullptr) ) {
 	// オーバーライドがうまく行ったらこの要素は捨てる．
-	mDefParamStubList.erase(q);
+	mDefParamList.erase(q);
       }
     }
 
@@ -239,21 +216,23 @@ Elaborator::operator()(
 		    "ELAB_PHASE1",
 		    "Phase 1 starts.");
 
-    if ( mPhase1StubList1.empty() ) {
+    if ( mPhase1FuncList.empty() ) {
       // 処理する要素が残っていない．
       break;
     }
 
-    // Phase1Stub の実行中に新しい stub が追加されるので
+    // Phase1Func の実行中に新しいファンクタが追加されるので
     // 追加用のリストと評価用のリストを分離している．
-    mPhase1StubList2 = std::move(mPhase1StubList1);
-    mPhase1StubList2.eval();
+    auto func_list = std::move(mPhase1FuncList);
+    for ( auto& func: func_list ) {
+      func->run();
+    }
   }
 
   // 適用できなかった defparam 文のチェック
-  for ( auto stub: mDefParamStubList ) {
+  for ( auto& defparam_override: mDefParamList ) {
     try {
-      auto ast_defparam = stub.mAstDefparam;
+      auto ast_defparam = defparam_override->ast_defparam();
       log_mgr().error_defparam_unresolved(__FILE__, __LINE__,
 					  ast_defparam);
     }
@@ -269,7 +248,9 @@ Elaborator::operator()(
 		  "ELAB_PHASE2",
 		  "Phase 2 starts.");
 
-  mPhase2StubList.eval();
+  for ( auto& func: mPhase2FuncList ) {
+    func->run();
+  }
 
   // Phase 3
   // 名前の解決(リンク)を行う．
@@ -278,7 +259,9 @@ Elaborator::operator()(
 		  "ELAB_PHASE3",
 		  "Phase 3 starts.");
 
-  mPhase3StubList.eval();
+  for ( auto& func: mPhase3FuncList ) {
+    func->run();
+  }
 
   // ブロッキング代入とノンブロッキング代入の混在がないかチェックする．
   //DriverChecker dc
@@ -288,14 +271,42 @@ Elaborator::operator()(
 
 // 後で処理する defparam 文を登録する．
 void
-Elaborator::add_defparamstub(
+Elaborator::add_defparam(
   const VlModule* module,
-  const AstItem& ast_header
+  const AstItem& ast_item
 )
 {
-  for ( auto ast_defparam: ast_header.defparam_list() ) {
-    mDefParamStubList.push_back(DefParamStub{module, ast_header, ast_defparam});
+  for ( auto ast_defparam: ast_item.defparam_list() ) {
+    auto ptr = new DefParamOverride(*this, module, ast_item, ast_defparam);
+    mDefParamList.push_back(std::unique_ptr<DefParamOverride>{ptr});
   }
+}
+
+// @brief phase1 で行う処理を登録する．
+void
+Elaborator::add_phase1func(
+  std::unique_ptr<ElbFunc>&& func
+)
+{
+  mPhase1FuncList.push_back(std::move(func));
+}
+
+// @brief phase2 で行う処理を登録する．
+void
+Elaborator::add_phase2func(
+  std::unique_ptr<ElbFunc>&& func
+)
+{
+  mPhase2FuncList.push_back(std::move(func));
+}
+
+// @brief phase3 で行う処理を登録する．
+void
+Elaborator::add_phase3func(
+  std::unique_ptr<ElbFunc>&& func
+)
+{
+  mPhase3FuncList.push_back(std::move(func));
 }
 
 // @brief 関数定義を探す．

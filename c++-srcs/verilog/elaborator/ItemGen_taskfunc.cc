@@ -8,7 +8,7 @@
 
 #include "ItemGen.h"
 #include "ElbEnv.h"
-#include "ElbStub.h"
+#include "ElbFunc.h"
 
 #include "ym/vl/AstItem.h"
 #include "elaborator/ElbDecl.h"
@@ -85,94 +85,11 @@ ItemGen::phase1_tf(
   phase1_stmt(taskfunc, ast_body);
 
   // 残りの仕事は phase2, phase3 で行う．
-  add_phase2stub(make_phase2_tf_stub(taskfunc, ast_item));
-  add_phase3stub(make_phase3_tf_stub(taskfunc, ast_item));
+  add_phase2func(phase2_taskfunc(taskfunc, ast_item));
+  add_phase3func(phase3_taskfunc(taskfunc, ast_item));
 
   if ( debug ) {
     dout << "phase1_tf end" << std::endl
-	 << std::endl;
-  }
-}
-
-// @param[in] task/function 内の宣言要素の生成を行う．
-void
-ItemGen::phase2_tf(
-  ElbTaskFunc* taskfunc,
-  const AstItem& ast_item
-)
-{
-  if ( debug ) {
-    dout << std::endl
-	 << "phase2_tf( "
-	 << taskfunc->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(taskfunc) << std::dec
-	 << "] )" << std::endl
-	 << std::endl;
-  }
-
-  // 宣言要素の生成
-  instantiate_decl(taskfunc, ast_item.declhead_list());
-
-  // 入出力の生成
-  instantiate_iodecl(taskfunc, ast_item.iohead_list());
-
-  if ( taskfunc->type() == VpiObjType::Function ) {
-    // 関数名と同名の変数の生成
-    int left_val = taskfunc->left_range_val();
-    int right_val = taskfunc->right_range_val();
-    RangeVal range{left_val, right_val};
-    auto head = (ElbDeclHead*)nullptr;
-    if ( taskfunc->has_range() ) {
-      head = elb_mgr().new_DeclHead(taskfunc, ast_item,
-				ast_item.range(), range);
-    }
-    else {
-      head = elb_mgr().new_DeclHead(taskfunc, ast_item);
-    }
-    if ( head == nullptr ) {
-      throw std::logic_error{"head == nullptr"};
-    }
-
-    int tag{ (ast_item.data_type() == VpiVarType::None) ? vpiReg : vpiVariables };
-    auto decl = elb_mgr().new_Decl(tag, head, ast_item);
-
-    taskfunc->set_ovar(decl);
-  }
-
-  if ( debug ) {
-    dout << "phase2_tf end" << std::endl
-	 << std::endl;
-  }
-}
-
-// @param[in] task/function 内のステートメントの生成を行う．
-void
-ItemGen::phase3_tf(
-  ElbTaskFunc* taskfunc,
-  const AstItem& ast_item
-)
-{
-  if ( debug ) {
-    dout << std::endl
-	 << "phase3_tf( "
-	 << taskfunc->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(taskfunc) << std::dec
-	 << "] )" << std::endl
-	 << std::endl;
-  }
-
-  // 本体のステートメントの生成
-  ElbTfEnv env(taskfunc);
-  auto ast_body = ast_item.body();
-  auto body = instantiate_stmt(taskfunc, nullptr, env, ast_body);
-  if ( body ) {
-    taskfunc->set_stmt(body);
-  }
-
-  if ( debug ) {
-    dout << "phase3_tf end" << std::endl
 	 << std::endl;
   }
 }

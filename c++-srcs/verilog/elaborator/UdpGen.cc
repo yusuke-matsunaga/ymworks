@@ -24,18 +24,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス UdpGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief コンストラクタ
-UdpGen::UdpGen(
-  Elaborator& elab
-) : ElbProxy{elab}
-{
-}
-
-// @brief デストラクタ
-UdpGen::~UdpGen()
-{
-}
-
 // @brief UDP定義を生成する．
 void
 UdpGen::instantiate_udp(

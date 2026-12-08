@@ -30,18 +30,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス DeclGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief コンストラクタ
-DeclGen::DeclGen(
-  Elaborator& elab
-) : ElbProxy{elab}
-{
-}
-
-// @brief デストラクタ
-DeclGen::~DeclGen()
-{
-}
-
 // @brief parameter と genvar を実体化する．
 void
 DeclGen::phase1_decl(

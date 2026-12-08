@@ -38,25 +38,6 @@ ElbProxy::~ElbProxy()
 {
 }
 
-// @brief 初期化を行う．
-void
-ElbProxy::init(
-  ModuleGen* module_gen,
-  DeclGen* decl_gen,
-  ItemGen* item_gen,
-  StmtGen* stmt_gen,
-  ExprGen* expr_gen,
-  ExprEval* expr_eval
-)
-{
-  mModuleGen = module_gen;
-  mDeclGen = decl_gen;
-  mItemGen = item_gen;
-  mStmtGen = stmt_gen;
-  mExprGen = expr_gen;
-  mExprEval = expr_eval;
-}
-
 // @brief 対応する宣言に範囲があり，IO宣言に範囲がない記述を認めるか
 bool
 ElbProxy::allow_empty_io_range()
@@ -72,7 +53,8 @@ ElbProxy::phase1_module_item(
   const std::vector<ElbParamCon>& param_con_list
 )
 {
-  mModuleGen->phase1_module_item(module, ast_module, param_con_list);
+  ModuleGen gen(elaborator());
+  gen.phase1_module_item(module, ast_module, param_con_list);
 }
 
 // @brief parameter と genvar を実体化する．
@@ -83,7 +65,8 @@ ElbProxy::phase1_decl(
   bool force_to_local
 )
 {
-  mDeclGen->phase1_decl(parent, ast_head_list, force_to_local);
+  DeclGen gen(elaborator());
+  gen.phase1_decl(parent, ast_head_list, force_to_local);
 }
 
 // @brief IO宣言要素を実体化する．
@@ -93,7 +76,8 @@ ElbProxy::instantiate_iodecl(
   const AstIOHeadList& ast_head_list
 )
 {
-  mDeclGen->instantiate_iodecl(module, ast_head_list);
+  DeclGen gen(elaborator());
+  gen.instantiate_iodecl(module, ast_head_list);
 }
 
 // @brief IO宣言要素を実体化する．
@@ -103,7 +87,8 @@ ElbProxy::instantiate_iodecl(
   const AstIOHeadList& ast_head_list
 )
 {
-  mDeclGen->instantiate_iodecl(taskfunc, ast_head_list);
+  DeclGen gen(elaborator());
+  gen.instantiate_iodecl(taskfunc, ast_head_list);
 }
 
 // @brief 宣言要素のリストをインスタンス化する．
@@ -113,7 +98,8 @@ ElbProxy::instantiate_decl(
   const AstDeclHeadList& ast_head_list
 )
 {
-  mDeclGen->instantiate_decl(parent, ast_head_list);
+  DeclGen gen(elaborator());
+  gen.instantiate_decl(parent, ast_head_list);
 }
 
 // @brief スコープに関係する要素を実体化する．
@@ -123,7 +109,8 @@ ElbProxy::phase1_items(
   const AstItemList& ast_item_list
 )
 {
-  mItemGen->phase1_items(parent, ast_item_list);
+  ItemGen gen(elaborator());
+  gen.phase1_items(parent, ast_item_list);
 }
 
 // @brief constant function の生成を行う．
@@ -133,7 +120,8 @@ ElbProxy::instantiate_constant_function(
   const AstItem& ast_function
 )
 {
-  return mItemGen->instantiate_constant_function(parent, ast_function);
+  ItemGen gen(elaborator());
+  return gen.instantiate_constant_function(parent, ast_function);
 }
 
 // @brief スコープに関係するステートメントの実体化を行う．
@@ -144,7 +132,8 @@ ElbProxy::phase1_stmt(
   bool cf
 )
 {
-  mStmtGen->phase1_stmt(parent, ast_stmt, cf);
+  StmtGen gen(elaborator());
+  gen.phase1_stmt(parent, ast_stmt, cf);
 }
 
 // @brief ステートメントの実体化を行う．
@@ -156,7 +145,8 @@ ElbProxy::instantiate_stmt(
   const AstStmt& ast_stmt
 )
 {
-  return mStmtGen->instantiate_stmt(parent, process, env, ast_stmt);
+  StmtGen gen(elaborator());
+  return gen.instantiate_stmt(parent, process, env, ast_stmt);
 }
 
 // @brief AstExpr から ElbiExpr を生成する
@@ -167,7 +157,8 @@ ElbProxy::instantiate_expr(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_expr(parent, env, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_expr(parent, env, ast_expr);
 }
 
 // @brief AstExpr から定数式の ElbExpr を生成する
@@ -177,7 +168,8 @@ ElbProxy::instantiate_constant_expr(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_constant_expr(parent, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_constant_expr(parent, ast_expr);
 }
 
 // @brief AstExpr からイベント式の ElbiExpr を生成する
@@ -188,7 +180,8 @@ ElbProxy::instantiate_event_expr(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_event_expr(parent, env, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_event_expr(parent, env, ast_expr);
 }
 
 // @brief AstExpr からシステム関数の引数を生成する．
@@ -199,7 +192,8 @@ ElbProxy::instantiate_arg(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_arg(parent, env, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_arg(parent, env, ast_expr);
 }
 
 // @brief AstExpr から左辺式を生成する
@@ -210,7 +204,8 @@ ElbProxy::instantiate_lhs(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_lhs(parent, env, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_lhs(parent, env, ast_expr);
 }
 
 // @brief AstExpr から継続的代入文の左辺式を生成する
@@ -220,7 +215,8 @@ ElbProxy::instantiate_net_lhs(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_net_lhs(parent, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_net_lhs(parent, ast_expr);
 }
 
 // @brief AstExpr から右辺式を生成する
@@ -232,7 +228,8 @@ ElbProxy::instantiate_rhs(
   const VlValueType& lhs_type
 )
 {
-  auto expr = mExprGen->instantiate_expr(parent, env, ast_expr);
+  ExprGen gen(elaborator());
+  auto expr = gen.instantiate_expr(parent, env, ast_expr);
   // lhs の型を expr に設定する．
   expr->set_reqsize(lhs_type);
   return expr;
@@ -245,7 +242,8 @@ ElbProxy::instantiate_namedevent(
   const AstExpr& ast_expr
 )
 {
-  return mExprGen->instantiate_namedevent(parent, ast_expr);
+  ExprGen gen(elaborator());
+  return gen.instantiate_namedevent(parent, ast_expr);
 }
 
 // @brief AstDelay から ElbExpr を生成する．
@@ -255,7 +253,8 @@ ElbProxy::instantiate_delay(
   const AstDelay& ast_delay
 )
 {
-  return mExprGen->instantiate_delay(parent, ast_delay);
+  ExprGen gen(elaborator());
+  return gen.instantiate_delay(parent, ast_delay);
 }
 
 // @brief AstOrderedCon から ElbExpr を生成する．
@@ -265,7 +264,8 @@ ElbProxy::instantiate_delay(
   const AstItem& ast_head
 )
 {
-  return mExprGen->instantiate_delay(parent, ast_head);
+  ExprGen gen(elaborator());
+  return gen.instantiate_delay(parent, ast_head);
 }
 
 // @brief 定数式の値を評価する．
@@ -275,7 +275,8 @@ ElbProxy::evaluate_expr(
   const AstExpr& ast_expr
 )
 {
-  return mExprEval->evaluate_expr(parent, ast_expr);
+  ExprEval eval(elaborator());
+  return eval.evaluate_expr(parent, ast_expr);
 }
 
 // @brief 定数式を評価し int 値を返す．
@@ -285,7 +286,8 @@ ElbProxy::evaluate_int(
   const AstExpr& ast_expr
 )
 {
-  return mExprEval->evaluate_int(parent, ast_expr);
+  ExprEval eval(elaborator());
+  return eval.evaluate_int(parent, ast_expr);
 }
 
 // @brief 定数式ならばを評価し int 値を返す．
@@ -296,7 +298,8 @@ ElbProxy::evaluate_int_if_const(
   bool& is_const
 )
 {
-  return mExprEval->evaluate_int_if_const(parent, ast_expr, is_const);
+  ExprEval eval(elaborator());
+  return eval.evaluate_int_if_const(parent, ast_expr, is_const);
 }
 
 // @brief 定数式を評価しスカラー値を返す．
@@ -306,7 +309,8 @@ ElbProxy::evaluate_scalar(
   const AstExpr& ast_expr
 )
 {
-  return mExprEval->evaluate_scalar(parent, ast_expr);
+  ExprEval eval(elaborator());
+  return eval.evaluate_scalar(parent, ast_expr);
 }
 
 // @brief 定数式を評価し bool 値を返す．
@@ -316,7 +320,8 @@ ElbProxy::evaluate_bool(
   const AstExpr& ast_expr
 )
 {
-  return mExprEval->evaluate_bool(parent, ast_expr);
+  ExprEval eval(elaborator());
+  return eval.evaluate_bool(parent, ast_expr);
 }
 
 // @brief 定数式を評価しビットベクタ値を返す．
@@ -326,7 +331,8 @@ ElbProxy::evaluate_bitvector(
   const AstExpr& ast_expr
 )
 {
-  return mExprEval->evaluate_bitvector(parent, ast_expr);
+  ExprEval eval(elaborator());
+  return eval.evaluate_bitvector(parent, ast_expr);
 }
 
 // @brief 範囲を表す式を評価する．
@@ -336,7 +342,8 @@ ElbProxy::evaluate_range(
   const AstRange& ast_range
 )
 {
-  return mExprEval->evaluate_range(parent, ast_range);
+  ExprEval eval(elaborator());
+  return eval.evaluate_range(parent, ast_range);
 }
 
 // @brief 範囲を表す式を評価する．
@@ -346,7 +353,25 @@ ElbProxy::evaluate_range(
   const AstPart& ast_part
 )
 {
-  return mExprEval->evaluate_range(parent, ast_part);
+  ExprEval eval(elaborator());
+  return eval.evaluate_range(parent, ast_part);
+}
+
+// @brief パラメータ割り当て情報を作る．
+std::vector<ElbParamCon>
+ElbProxy::gen_param_con_list(
+  const VlScope* parent,
+  const AstItem& ast_head
+)
+{
+  std::vector<ElbParamCon> param_con_list;
+  auto pa_list = ast_head.paramassign_list();
+  for ( auto ast_con: pa_list ) {
+    auto ast_expr = ast_con.expr();
+    auto value = evaluate_expr(parent, ast_expr);
+    param_con_list.push_back({ast_con, ast_expr, value});
+  }
+  return param_con_list;
 }
 
 // @brief 構文木要素に対応する属性リストを返す．

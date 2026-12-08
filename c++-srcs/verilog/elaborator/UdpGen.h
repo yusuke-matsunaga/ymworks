@@ -27,10 +27,12 @@ public:
   /// @brief コンストラクタ
   UdpGen(
     Elaborator& elab ///< [in] 生成器
-  );
+  ) : ElbProxy(elab)
+  {
+  }
 
   /// @brief デストラクタ
-  ~UdpGen();
+  ~UdpGen() = default;
 
 
 public:

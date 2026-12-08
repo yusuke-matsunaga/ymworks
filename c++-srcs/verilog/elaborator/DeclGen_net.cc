@@ -8,6 +8,7 @@
 
 #include "DeclGen.h"
 #include "ElbEnv.h"
+#include "ElbFunc.h"
 #include "elaborator/ElbDeclHead.h"
 #include "elaborator/ElbDeclArray.h"
 #include "elaborator/ElbDeclRef.h"
@@ -50,7 +51,7 @@ DeclGen::instantiate_net_head(
   }
 
   if ( has_delay ) {
-    add_phase3stub(make_net_delay_stub(net_head, ast_delay));
+    add_phase3func(phase3_net_delay(net_head, ast_delay));
   }
 
   for ( auto ast_item: ast_head.item_list() ) {
@@ -89,7 +90,7 @@ DeclGen::instantiate_net_head(
 	// 初期割り当てつき
 	// net の初期割り当ては continuous assignment と同等なので
 	// あとで作る．
-	add_phase3stub(make_net_assign_stub(net, ast_item));
+	add_phase3func(phase3_net_assign(net, ast_item));
       }
 
       // attribute instance の生成
@@ -99,73 +100,6 @@ DeclGen::instantiate_net_head(
       log_mgr().info_net(__FILE__, __LINE__, net);
     }
   }
-}
-
-// @brief link_net_delay() を起動するスタブを作る．
-ElbStub*
-DeclGen::make_net_delay_stub(
-  ElbDeclHead* net_head,
-  const AstDelay& ast_delay
-)
-{
-  return make_stub<DeclGen,
-		   ElbDeclHead*,
-		   AstDelay,
-		   ElbDeclHead*,
-		   const AstDelay&>(this, &DeclGen::link_net_delay,
-				    net_head, ast_delay);
-}
-
-// @brief net の遅延値を生成する．
-void
-DeclGen::link_net_delay(
-  ElbDeclHead* net_head,
-  const AstDelay& ast_delay
-)
-{
-  auto scope = net_head->parent_scope();
-  auto delay = instantiate_delay(scope, ast_delay);
-  net_head->set_delay(delay);
-}
-
-// @brief link_net_delay() を起動するスタブを作る．
-ElbStub*
-DeclGen::make_net_assign_stub(
-  ElbDecl* net,
-  const AstDeclItem& ast_item
-)
-{
-  return make_stub<DeclGen,
-		   ElbDecl*,
-		   AstDeclItem,
-		   ElbDecl*,
-		   const AstDeclItem&>(this, &DeclGen::link_net_assign,
-				       net, ast_item);
-}
-
-// @brief net の初期値を生成する．
-void
-DeclGen::link_net_assign(
-  ElbDecl* net,
-  const AstDeclItem& ast_item
-)
-{
-  // 実体は左辺が net の代入文を作る．
-  auto scope = net->parent_scope();
-  auto ast_init = ast_item.init_value();
-  auto value_type = net->value_type();
-  auto rhs = instantiate_rhs(scope, ElbEnv(), ast_init, value_type);
-  if ( rhs == nullptr ) {
-    return;
-  }
-
-  net->set_init(rhs);
-
-  // 対応する continuous assign 文を作る．
-  auto vl_module = scope->parent_module();
-  auto loc = ast_item.file_region();
-  auto lhs = elb_mgr().new_Primary(loc, net);
-  auto ca = elb_mgr().new_ContAssign(vl_module, loc, lhs, rhs);
 }
 
 END_NAMESPACE_YM_VERILOG

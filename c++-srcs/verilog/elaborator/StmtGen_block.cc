@@ -26,30 +26,6 @@ END_NONAMESPACE
 // ブロックステートメント関係の instantiate 関数
 //////////////////////////////////////////////////////////////////////
 
-// @brief ブロックスコープ内の宣言要素の生成を行う．
-void
-StmtGen::phase2_namedblock(
-  const VlScope* parent,
-  AstDeclHeadList ast_head_list
-)
-{
-  if ( debug ) {
-    dout << std::endl
-	 << "phase2_namedblock( "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl;
-  }
-
-  instantiate_decl(parent, ast_head_list);
-
-  if ( debug ) {
-    dout << "phase2_namedblock end" << std::endl
-	 << std::endl;
-  }
-}
-
 // @brief parallel block のインスタンス化を行う．
 const VlStmt*
 StmtGen::instantiate_parblock(
