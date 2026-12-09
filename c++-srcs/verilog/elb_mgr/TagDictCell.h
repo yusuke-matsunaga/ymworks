@@ -34,7 +34,7 @@ public:
 
   /// @brief  宣言要素のリストを得る．
   virtual
-  std::vector<const VlDecl*>
+  const std::vector<const VlDecl*>&
   decl_list();
 
   /// @brief  配列型宣言要素を追加する．
@@ -46,7 +46,7 @@ public:
 
   /// @brief  配列型宣言要素のリストを得る．
   virtual
-  std::vector<const VlDeclArray*>
+  const std::vector<const VlDeclArray*>&
   declarray_list();
 
   /// @brief  defparam を追加する．
@@ -58,7 +58,7 @@ public:
 
   /// @brief  defparam のリストを得る．
   virtual
-  std::vector<const VlDefParam*>
+  const std::vector<const VlDefParam*>&
   defparam_list();
 
   /// @brief  param assign を追加する．
@@ -70,7 +70,7 @@ public:
 
   /// @brief  param assign のリストを得る．
   virtual
-  std::vector<const VlParamAssign*>
+  const std::vector<const VlParamAssign*>&
   paramassign_list();
 
   /// @brief module array を追加する．
@@ -82,7 +82,7 @@ public:
 
   /// @brief module array のリストを得る．
   virtual
-  std::vector<const VlModuleArray*>
+  const std::vector<const VlModuleArray*>&
   modulearray_list();
 
   /// @brief  module を追加する．
@@ -94,7 +94,7 @@ public:
 
   /// @brief  module のリストを得る．
   virtual
-  std::vector<const VlModule*>
+  const std::vector<const VlModule*>&
   module_list();
 
   /// @brief  primitive array を追加する．
@@ -106,7 +106,7 @@ public:
 
   /// @brief  primitive array のリストを得る．
   virtual
-  std::vector<const VlPrimArray*>
+  const std::vector<const VlPrimArray*>&
   primarray_list();
 
   /// @brief  primitive を追加する．
@@ -118,7 +118,7 @@ public:
 
   /// @brief  primitive のリストを得る．
   virtual
-  std::vector<const VlPrimitive*>
+  const std::vector<const VlPrimitive*>&
   primitive_list();
 
   /// @brief タスク/関数を追加する．
@@ -130,7 +130,7 @@ public:
 
   /// @brief タスク/関数のリストを得る．
   virtual
-  std::vector<const VlTaskFunc*>
+  const std::vector<const VlTaskFunc*>&
   taskfunc_list();
 
   /// @brief continuous assignment を追加する．
@@ -142,7 +142,7 @@ public:
 
   /// @brief  continuous assignment のリストを得る．
   virtual
-  std::vector<const VlContAssign*>
+  const std::vector<const VlContAssign*>&
   contassign_list();
 
   /// @brief  process を追加する．
@@ -154,7 +154,7 @@ public:
 
   /// @brief  process のリストを得る．
   virtual
-  std::vector<const VlProcess*>
+  const std::vector<const VlProcess*>&
   process_list();
 
   /// @brief internal scope を追加する．
@@ -166,7 +166,7 @@ public:
 
   /// @brief internal scope のリストを得る．
   virtual
-  std::vector<const VlScope*>
+  const std::vector<const VlScope*>&
   internalscope_list();
 
 };

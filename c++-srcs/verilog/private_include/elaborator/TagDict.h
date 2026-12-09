@@ -45,7 +45,7 @@ public:
 
   /// @brief internal scope のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlScope*>
+  const std::vector<const VlScope*>&
   find_internalscope_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -61,7 +61,7 @@ public:
   /// @return 結果のリストを返す．
   ///
   /// parent のスコープ内の tag というタグを持つ要素のリストを返す．
-  std::vector<const VlDecl*>
+  const std::vector<const VlDecl*>&
   find_decl_list(
     const VlScope* parent, ///< [in] 親のスコープ
     int tag                ///< [in] 要素の型を表すタグ (vpi_user.h 参照)
@@ -78,7 +78,7 @@ public:
   /// @retrun 結果のリストを返す．
   ///
   /// parent というスコープ内の tag というタグを持つ要素のリストを返す．
-  std::vector<const VlDeclArray*>
+  const std::vector<const VlDeclArray*>&
   find_declarray_list(
     const VlScope* parent, ///< [in] 親のスコープ
     int tag                ///< [in] 要素の型を表すタグ (vpi_user.h 参照)
@@ -92,7 +92,7 @@ public:
 
   /// @brief defparam のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlDefParam*>
+  const std::vector<const VlDefParam*>&
   find_defparam_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -105,7 +105,7 @@ public:
 
   /// @brief param assign のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlParamAssign*>
+  const std::vector<const VlParamAssign*>&
   find_paramassign_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -118,7 +118,7 @@ public:
 
   /// @brief module array のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlModuleArray*>
+  const std::vector<const VlModuleArray*>&
   find_modulearray_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -131,7 +131,7 @@ public:
 
   /// @brief module のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlModule*>
+  const std::vector<const VlModule*>&
   find_module_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -144,7 +144,7 @@ public:
 
   /// @brief primitive array のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlPrimArray*>
+  const std::vector<const VlPrimArray*>&
   find_primarray_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -157,7 +157,7 @@ public:
 
   /// @brief primitive のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlPrimitive*>
+  const std::vector<const VlPrimitive*>&
   find_primitive_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -170,7 +170,7 @@ public:
 
   /// @brief タスクのリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlTaskFunc*>
+  const std::vector<const VlTaskFunc*>&
   find_task_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -183,7 +183,7 @@ public:
 
   /// @brief 関数のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlTaskFunc*>
+  const std::vector<const VlTaskFunc*>&
   find_function_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -196,7 +196,7 @@ public:
 
   /// @brief continuous assignment のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlContAssign*>
+  const std::vector<const VlContAssign*>&
   find_contassign_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;
@@ -209,7 +209,7 @@ public:
 
   /// @brief process のリストを取り出す．
   /// @return 結果のリストを返す．
-  std::vector<const VlProcess*>
+  const std::vector<const VlProcess*>&
   find_process_list(
     const VlScope* parent ///< [in] 親のスコープ
   ) const;

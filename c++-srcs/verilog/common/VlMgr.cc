@@ -124,7 +124,7 @@ VlMgr::find_user_systf(
 }
 
 // @brief スコープに属する internal scope のリストを取り出す．
-std::vector<const VlScope*>
+const std::vector<const VlScope*>&
 VlMgr::find_internalscope_list(
   const VlScope* parent
 ) const
@@ -133,7 +133,7 @@ VlMgr::find_internalscope_list(
 }
 
 // @brief スコープとタグから宣言要素を取り出す．
-std::vector<const VlDecl*>
+const std::vector<const VlDecl*>&
 VlMgr::find_decl_list(
   const VlScope* parent,
   int tag
@@ -143,7 +143,7 @@ VlMgr::find_decl_list(
 }
 
 // @brief スコープとタグから宣言要素の配列を取り出す．
-std::vector<const VlDeclArray*>
+const std::vector<const VlDeclArray*>&
 VlMgr::find_declarray_list(
   const VlScope* parent,
   int tag
@@ -153,7 +153,7 @@ VlMgr::find_declarray_list(
 }
 
 // @brief スコープに属する defparam のリストを取り出す．
-std::vector<const VlDefParam*>
+const std::vector<const VlDefParam*>&
 VlMgr::find_defparam_list(
   const VlScope* parent
 ) const
@@ -162,7 +162,7 @@ VlMgr::find_defparam_list(
 }
 
 // @brief スコープに属する param assign のリストを取り出す．
-std::vector<const VlParamAssign*>
+const std::vector<const VlParamAssign*>&
 VlMgr::find_paramassign_list(
   const VlScope* parent
 ) const
@@ -171,7 +171,7 @@ VlMgr::find_paramassign_list(
 }
 
 // @brief スコープに属する module のリストを取り出す．
-std::vector<const VlModule*>
+const std::vector<const VlModule*>&
 VlMgr::find_module_list(
   const VlScope* parent
 ) const
@@ -180,7 +180,7 @@ VlMgr::find_module_list(
 }
 
 // @brief スコープに属する module arrayのリストを取り出す．
-std::vector<const VlModuleArray*>
+const std::vector<const VlModuleArray*>&
 VlMgr::find_modulearray_list(
   const VlScope* parent
 ) const
@@ -189,7 +189,7 @@ VlMgr::find_modulearray_list(
 }
 
 // @brief スコープに属する primitive のリストを取り出す．
-std::vector<const VlPrimitive*>
+const std::vector<const VlPrimitive*>&
 VlMgr::find_primitive_list(
   const VlScope* parent
 ) const
@@ -198,7 +198,7 @@ VlMgr::find_primitive_list(
 }
 
 // @brief スコープに属する primitive array のリストを取り出す．
-std::vector<const VlPrimArray*>
+const std::vector<const VlPrimArray*>&
 VlMgr::find_primarray_list(
   const VlScope* parent
 ) const
@@ -207,7 +207,7 @@ VlMgr::find_primarray_list(
 }
 
 // @brief スコープに属するタスクのリストを取り出す．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 VlMgr::find_task_list(
   const VlScope* parent
 ) const
@@ -216,7 +216,7 @@ VlMgr::find_task_list(
 }
 
 // @brief スコープに属する関数のリストを取り出す．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 VlMgr::find_function_list(
   const VlScope* parent
 ) const
@@ -225,7 +225,7 @@ VlMgr::find_function_list(
 }
 
 // @brief スコープに属する continuous assignment のリストを取り出す．
-std::vector<const VlContAssign*>
+const std::vector<const VlContAssign*>&
 VlMgr::find_contassign_list(
   const VlScope* parent
 ) const
@@ -234,7 +234,7 @@ VlMgr::find_contassign_list(
 }
 
 // @brief スコープに属する process のリストを取り出す．
-std::vector<const VlProcess*>
+const std::vector<const VlProcess*>&
 VlMgr::find_process_list(
   const VlScope* parent
 ) const
@@ -243,12 +243,183 @@ VlMgr::find_process_list(
 }
 
 // @brief 属性リストを得る．
-std::vector<const VlAttribute*>
+const std::vector<const VlAttribute*>&
 VlMgr::find_attr(
   const VlObj* obj
 ) const
 {
   return mElbMgr->find_attr(obj);
+}
+
+// @brief 内部スコープに関する処理を行う．
+void
+VlMgr::foreach_internalscope(
+  const VlScope* scope,
+  std::function<void(const VlScope*)> op
+) const
+{
+  auto& obj_list = find_internalscope_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief 宣言要素に関する処理を行う．
+void
+VlMgr::foreach_decl(
+  const VlScope* scope,
+  int tag,
+  std::function<void(const VlDecl*)> op
+) const
+{
+  auto& obj_list = find_decl_list(scope, tag);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief 宣言要素の配列に関する処理を行う．
+void
+VlMgr::foreach_declarray(
+  const VlScope* scope,
+  int tag,
+  std::function<void(const VlDeclArray*)> op
+) const
+{
+  auto& obj_list = find_declarray_list(scope, tag);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief defparam に関する処理を行う．
+void
+VlMgr::foreach_defparam(
+  const VlScope* scope,
+  std::function<void(const VlDefParam*)> op
+) const
+{
+  auto& obj_list = find_defparam_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief パラメータ割り当てに関する処理を行う．
+void
+VlMgr::foreach_paramassign(
+  const VlScope* scope,
+  std::function<void(const VlParamAssign*)> op
+) const
+{
+  auto& obj_list = find_paramassign_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief モジュールインスタンスに関する処理を行う．
+void
+VlMgr::foreach_module(
+  const VlScope* scope,
+  std::function<void(const VlModule*)> op
+) const
+{
+  auto& obj_list = find_module_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief モジュール配列インスタンスに関する処理を行う．
+void
+VlMgr::foreach_modulearray(
+  const VlScope* scope,
+  std::function<void(const VlModuleArray*)> op
+) const
+{
+  auto& obj_list = find_modulearray_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief プリミティブインスタンスに関する処理を行う．
+void
+VlMgr::foreach_primitive(
+  const VlScope* scope,
+  std::function<void(const VlPrimitive*)> op
+) const
+{
+  auto& obj_list = find_primitive_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief プリミティブ配列インスタンスに関する処理を行う．
+void
+VlMgr::foreach_primarray(
+  const VlScope* scope,
+  std::function<void(const VlPrimArray*)> op
+) const
+{
+  auto& obj_list = find_primarray_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief タスクに関する処理を行う．
+void
+VlMgr::foreach_task(
+  const VlScope* scope,
+  std::function<void(const VlTaskFunc*)> op
+) const
+{
+  auto& obj_list = find_task_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief 関数に関する処理を行う．
+void
+VlMgr::foreach_function(
+  const VlScope* scope,
+  std::function<void(const VlTaskFunc*)> op
+) const
+{
+  auto& obj_list = find_function_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief continuous assignment に関する処理を行う．
+void
+VlMgr::foreach_contassign(
+  const VlScope* scope,
+  std::function<void(const VlContAssign*)> op
+) const
+{
+  auto& obj_list = find_contassign_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
+}
+
+// @brief process に関する処理を行う．
+void
+VlMgr::foreach_process(
+  const VlScope* scope,
+  std::function<void(const VlProcess*)> op
+) const
+{
+  auto& obj_list = find_process_list(scope);
+  for ( auto obj: obj_list ) {
+    op(obj);
+  }
 }
 
 END_NAMESPACE_YM_VERILOG

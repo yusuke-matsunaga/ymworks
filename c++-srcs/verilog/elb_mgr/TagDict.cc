@@ -83,15 +83,14 @@ TagDictCell::add_decl(
   const VlDecl* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_decl()"};
 }
 
 // 宣言要素のリストを得る．
-std::vector<const VlDecl*>
+const std::vector<const VlDecl*>&
 TagDictCell::decl_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlDecl*>{};
+  throw std::logic_error{"TagDictCell::decl_list()"};
 }
 
 // 宣言要素配列を追加する．
@@ -100,15 +99,14 @@ TagDictCell::add_declarray(
   const VlDeclArray* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_declarray()"};
 }
 
 // 宣言要素配列のリストを得る．
-std::vector<const VlDeclArray*>
+const std::vector<const VlDeclArray*>&
 TagDictCell::declarray_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlDeclArray*>{};
+  throw std::logic_error{"TagDictCell::declarray_list()"};
 }
 
 // defparam を追加する．
@@ -117,15 +115,14 @@ TagDictCell::add_defparam(
   const VlDefParam* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_defparam()"};
 }
 
 // defparam のリストを得る．
-std::vector<const VlDefParam*>
+const std::vector<const VlDefParam*>&
 TagDictCell::defparam_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlDefParam*>{};
+  throw std::logic_error{"TagDictCell::defparam_list()"};
 }
 
 // param assign を追加する．
@@ -134,15 +131,14 @@ TagDictCell::add_paramassign(
   const VlParamAssign* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_paramassign()"};
 }
 
 // param assign のリストを得る．
-std::vector<const VlParamAssign*>
+const std::vector<const VlParamAssign*>&
 TagDictCell::paramassign_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlParamAssign*>{};
+  throw std::logic_error{"TagDictCell::paramassign_list()"};
 }
 
 // module array を追加する．
@@ -151,15 +147,14 @@ TagDictCell::add_modulearray(
   const VlModuleArray* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_modulearray()"};
 }
 
 // module array のリストを得る．
-std::vector<const VlModuleArray*>
+const std::vector<const VlModuleArray*>&
 TagDictCell::modulearray_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlModuleArray*>{};
+  throw std::logic_error{"TagDictCell::modulearray_list()"};
 }
 
 // module を追加する．
@@ -168,15 +163,14 @@ TagDictCell::add_module(
   const VlModule* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_module()"};
 }
 
 // module のリストを得る．
-std::vector<const VlModule*>
+const std::vector<const VlModule*>&
 TagDictCell::module_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlModule*>{};
+  throw std::logic_error{"TagDictCell::module_list()"};
 }
 
 // primitive array を追加する．
@@ -185,15 +179,14 @@ TagDictCell::add_primarray(
   const VlPrimArray* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_primarray()"};
 }
 
 // primitive array のリストを得る．
-std::vector<const VlPrimArray*>
+const std::vector<const VlPrimArray*>&
 TagDictCell::primarray_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlPrimArray*>{};
+  throw std::logic_error{"TagDictCell::primarray_list()"};
 }
 
 // primitive を追加する．
@@ -202,15 +195,14 @@ TagDictCell::add_primitive(
   const VlPrimitive* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_primitive()"};
 }
 
 // primitive のリストを得る．
-std::vector<const VlPrimitive*>
+const std::vector<const VlPrimitive*>&
 TagDictCell::primitive_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlPrimitive*>{};
+  throw std::logic_error{"TagDictCell::primitive_list()"};
 }
 
 // @brief タスク/関数を追加する．
@@ -219,15 +211,14 @@ TagDictCell::add_taskfunc(
   const VlTaskFunc* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_taskfunc"};
 }
 
 // @brief タスク/関数のリストを得る．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 TagDictCell::taskfunc_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlTaskFunc*>{};
+  throw std::logic_error{"TagDictCell::taskfunc_list()"};
 }
 
 // continuous assignment を追加する．
@@ -236,15 +227,14 @@ TagDictCell::add_contassign(
   const VlContAssign* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_contassign()"};
 }
 
 // continuous assignment のリストを得る．
-std::vector<const VlContAssign*>
+const std::vector<const VlContAssign*>&
 TagDictCell::contassign_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlContAssign*>{};
+  throw std::logic_error{"TagDictCell::contassign_list()"};
 }
 
 // process を追加する．
@@ -253,15 +243,14 @@ TagDictCell::add_process(
   const VlProcess* process
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_process"};
 }
 
 // process のリストを得る．
-std::vector<const VlProcess*>
+const std::vector<const VlProcess*>&
 TagDictCell::process_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlProcess*>{};
+  throw std::logic_error{"TagDictCell::process_list()"};
 }
 
 // internal scope を追加する．
@@ -270,15 +259,14 @@ TagDictCell::add_internalscope(
   const VlScope* obj
 )
 {
-  ASSERT_NOT_REACHED;
+  throw std::logic_error{"TagDictCell::add_internalscope()"};
 }
 
 // internal scope のリストを得る．
-std::vector<const VlScope*>
+const std::vector<const VlScope*>&
 TagDictCell::internalscope_list()
 {
-  ASSERT_NOT_REACHED;
-  return std::vector<const VlScope*>{};
+  throw std::logic_error{"TagDictCell::internalscope_list()"};
 }
 
 
@@ -302,7 +290,7 @@ public:
   ) override;
 
   /// @brief 要素のリストを返す．
-  std::vector<const VlScope*>
+  const std::vector<const VlScope*>&
   internalscope_list() override;
 
 
@@ -333,7 +321,7 @@ CellScope::add_internalscope(
 }
 
 // @brief 要素のリストを得る．
-std::vector<const VlScope*>
+const std::vector<const VlScope*>&
 CellScope::internalscope_list()
 {
   return mList;
@@ -350,7 +338,7 @@ TagDict::add_internalscope(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiInternalScope);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_internalscope(obj);
   }
   else {
@@ -360,19 +348,19 @@ TagDict::add_internalscope(
 }
 
 // @brief internal scope のリストを取り出す．
-std::vector<const VlScope*>
+const std::vector<const VlScope*>&
 TagDict::find_internalscope_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiInternalScope);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->internalscope_list();
   }
-  else {
-    return std::vector<const VlScope*>();
-  }
+  // 空のダミー
+  static std::vector<const VlScope*> dummy_list;
+  return dummy_list;
 }
 
 
@@ -396,7 +384,7 @@ public:
   ) override;
 
   /// @brief 宣言要素のリストを得る．
-  std::vector<const VlDecl*>
+  const std::vector<const VlDecl*>&
   decl_list() override;
 
 
@@ -427,7 +415,7 @@ CellDecl::add_decl(
 }
 
 // @brief 宣言のリストを得る．
-std::vector<const VlDecl*>
+const std::vector<const VlDecl*>&
 CellDecl::decl_list()
 {
   return mList;
@@ -444,7 +432,7 @@ TagDict::add_decl(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, tag);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_decl(obj);
   }
   else {
@@ -454,7 +442,7 @@ TagDict::add_decl(
 }
 
 // @brief タグから該当する宣言要素のリストを返す．
-std::vector<const VlDecl*>
+const std::vector<const VlDecl*>&
 TagDict::find_decl_list(
   const VlScope* parent,
   int tag
@@ -462,12 +450,12 @@ TagDict::find_decl_list(
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, tag);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->decl_list();
   }
-  else {
-    return std::vector<const VlDecl*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlDecl*> dummy;
+  return dummy;
 }
 
 
@@ -491,7 +479,7 @@ public:
   ) override;
 
   /// @brief 宣言のリストを得る．
-  std::vector<const VlDeclArray*>
+  const std::vector<const VlDeclArray*>&
   declarray_list() override;
 
 
@@ -522,7 +510,7 @@ CellDeclArray::add_declarray(
 }
 
 // @brief 宣言素のリストを得る．
-std::vector<const VlDeclArray*>
+const std::vector<const VlDeclArray*>&
 CellDeclArray::declarray_list()
 {
   return mList;
@@ -539,7 +527,7 @@ TagDict::add_declarray(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, tag);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_declarray(obj);
   }
   else {
@@ -549,7 +537,7 @@ TagDict::add_declarray(
 }
 
 // @brief タグから該当する宣言要素のリストを返す．
-std::vector<const VlDeclArray*>
+const std::vector<const VlDeclArray*>&
 TagDict::find_declarray_list(
   const VlScope* parent,
   int tag
@@ -557,12 +545,12 @@ TagDict::find_declarray_list(
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, tag);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->declarray_list();
   }
-  else {
-    return std::vector<const VlDeclArray*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlDeclArray*> dummy;
+  return dummy;
 }
 
 
@@ -586,7 +574,7 @@ public:
   ) override;
 
   /// @brief defparam のを得る．
-  std::vector<const VlDefParam*>
+  const std::vector<const VlDefParam*>&
   defparam_list() override;
 
 
@@ -617,7 +605,7 @@ CellDefParam::add_defparam(
 }
 
 // @brief defparam のリストを得る．
-std::vector<const VlDefParam*>
+const std::vector<const VlDefParam*>&
 CellDefParam::defparam_list()
 {
   return mList;
@@ -633,7 +621,7 @@ TagDict::add_defparam(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiDefParam);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_defparam(obj);
   }
   else {
@@ -643,19 +631,19 @@ TagDict::add_defparam(
 }
 
 // @brief defparam のリストを取り出す．
-std::vector<const VlDefParam*>
+const std::vector<const VlDefParam*>&
 TagDict::find_defparam_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiDefParam);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->defparam_list();
   }
-  else {
-    return std::vector<const VlDefParam*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlDefParam*> dummy;
+  return dummy;
 }
 
 
@@ -679,7 +667,7 @@ public:
   ) override;
 
   /// @brief param assign のリストを得る．
-  std::vector<const VlParamAssign*>
+  const std::vector<const VlParamAssign*>&
   paramassign_list() override;
 
 
@@ -710,7 +698,7 @@ CellParamAssign::add_paramassign(
 }
 
 // @brief param assign のリストを得る．
-std::vector<const VlParamAssign*>
+const std::vector<const VlParamAssign*>&
 CellParamAssign::paramassign_list()
 {
   return mList;
@@ -726,7 +714,7 @@ TagDict::add_paramassign(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiParamAssign);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_paramassign(obj);
   }
   else {
@@ -736,19 +724,19 @@ TagDict::add_paramassign(
 }
 
 // @brief param assign のリストを取り出す．
-std::vector<const VlParamAssign*>
+const std::vector<const VlParamAssign*>&
 TagDict::find_paramassign_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiParamAssign);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->paramassign_list();
   }
-  else {
-    return std::vector<const VlParamAssign*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlParamAssign*> dummy;
+  return dummy;
 }
 
 
@@ -772,7 +760,7 @@ public:
   ) override;
 
   /// @brief module array のリストを得る．
-  std::vector<const VlModuleArray*>
+  const std::vector<const VlModuleArray*>&
   modulearray_list() override;
 
 
@@ -803,7 +791,7 @@ CellModuleArray::add_modulearray(
 }
 
 // @brief module array のリストを得る．
-std::vector<const VlModuleArray*>
+const std::vector<const VlModuleArray*>&
 CellModuleArray::modulearray_list()
 {
   return mList;
@@ -819,7 +807,7 @@ TagDict::add_modulearray(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiModuleArray);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_modulearray(obj);
   }
   else {
@@ -829,19 +817,19 @@ TagDict::add_modulearray(
 }
 
 // @brief module array のリストを取り出す．
-std::vector<const VlModuleArray*>
+const std::vector<const VlModuleArray*>&
 TagDict::find_modulearray_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiModuleArray);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->modulearray_list();
   }
-  else {
-    return std::vector<const VlModuleArray*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlModuleArray*> dummy;
+  return dummy;
 }
 
 
@@ -865,7 +853,7 @@ public:
   ) override;
 
   /// @brief module のリストを得る．
-  std::vector<const VlModule*>
+  const std::vector<const VlModule*>&
   module_list() override;
 
 
@@ -896,7 +884,7 @@ CellModule::add_module(
 }
 
 // @brief module のリストを得る．
-std::vector<const VlModule*>
+const std::vector<const VlModule*>&
 CellModule::module_list()
 {
   return mList;
@@ -912,7 +900,7 @@ TagDict::add_module(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiModule);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_module(obj);
   }
   else {
@@ -922,19 +910,19 @@ TagDict::add_module(
 }
 
 // @brief module のリストを取り出す．
-std::vector<const VlModule*>
+const std::vector<const VlModule*>&
 TagDict::find_module_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiModule);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->module_list();
   }
-  else {
-    return std::vector<const VlModule*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlModule*> dummy;
+  return dummy;
 }
 
 
@@ -958,7 +946,7 @@ public:
   ) override;
 
   /// @brief primitive array のリストを得る．
-  std::vector<const VlPrimArray*>
+  const std::vector<const VlPrimArray*>&
   primarray_list() override;
 
 
@@ -989,7 +977,7 @@ CellPrimArray::add_primarray(
 }
 
 // @brief primitive array のリストを得る．
-std::vector<const VlPrimArray*>
+const std::vector<const VlPrimArray*>&
 CellPrimArray::primarray_list()
 {
   return mList;
@@ -1005,7 +993,7 @@ TagDict::add_primarray(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiPrimitiveArray);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_primarray(obj);
   }
   else {
@@ -1015,19 +1003,19 @@ TagDict::add_primarray(
 }
 
 // @brief primitive array のリストを取り出す．
-std::vector<const VlPrimArray*>
+const std::vector<const VlPrimArray*>&
 TagDict::find_primarray_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiPrimitiveArray);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->primarray_list();
   }
-  else {
-    return std::vector<const VlPrimArray*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlPrimArray*> dummy;
+  return dummy;
 }
 
 
@@ -1051,7 +1039,7 @@ public:
   ) override;
 
   /// @brief primitive のリストを得る．
-  std::vector<const VlPrimitive*>
+  const std::vector<const VlPrimitive*>&
   primitive_list() override;
 
 
@@ -1082,7 +1070,7 @@ CellPrimitive::add_primitive(
 }
 
 // @brief primitive のリストを得る．
-std::vector<const VlPrimitive*>
+const std::vector<const VlPrimitive*>&
 CellPrimitive::primitive_list()
 {
   return mList;
@@ -1098,7 +1086,7 @@ TagDict::add_primitive(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiPrimitive);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_primitive(obj);
   }
   else {
@@ -1108,19 +1096,19 @@ TagDict::add_primitive(
 }
 
 // @brief primitive のリストを取り出す．
-std::vector<const VlPrimitive*>
+const std::vector<const VlPrimitive*>&
 TagDict::find_primitive_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiPrimitive);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->primitive_list();
   }
-  else {
-    return std::vector<const VlPrimitive*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlPrimitive*> dummy;
+  return dummy;
 }
 
 
@@ -1144,7 +1132,7 @@ public:
   ) override;
 
   /// @brief 要素のリストを得る．
-  std::vector<const VlTaskFunc*>
+  const std::vector<const VlTaskFunc*>&
   taskfunc_list() override;
 
 
@@ -1175,7 +1163,7 @@ CellTaskFunc::add_taskfunc(
 }
 
 // @brief 要素のリストを得る．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 CellTaskFunc::taskfunc_list()
 {
   return mList;
@@ -1191,7 +1179,7 @@ TagDict::add_task(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiTask);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_taskfunc(obj);
   }
   else {
@@ -1201,19 +1189,19 @@ TagDict::add_task(
 }
 
 // @brief タスクのリストを取り出す．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 TagDict::find_task_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiTask);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->taskfunc_list();
   }
-  else {
-    return std::vector<const VlTaskFunc*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlTaskFunc*> dummy;
+  return dummy;
 }
 
 // @brief function を追加する．
@@ -1226,7 +1214,7 @@ TagDict::add_function(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiFunction);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_taskfunc(obj);
   }
   else {
@@ -1236,19 +1224,19 @@ TagDict::add_function(
 }
 
 // @brief function のリストを取り出す．
-std::vector<const VlTaskFunc*>
+const std::vector<const VlTaskFunc*>&
 TagDict::find_function_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiFunction);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->taskfunc_list();
   }
-  else {
-    return std::vector<const VlTaskFunc*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlTaskFunc*> dummy;
+  return dummy;
 }
 
 
@@ -1272,7 +1260,7 @@ public:
   ) override;
 
   /// @brief 要素のリストを得る．
-  std::vector<const VlContAssign*>
+  const std::vector<const VlContAssign*>&
   contassign_list() override;
 
 
@@ -1303,7 +1291,7 @@ CellContAssign::add_contassign(
 }
 
 // @brief 要素のリストを得る．
-std::vector<const VlContAssign*>
+const std::vector<const VlContAssign*>&
 CellContAssign::contassign_list()
 {
   return mList;
@@ -1319,7 +1307,7 @@ TagDict::add_contassign(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiContAssign);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_contassign(obj);
   }
   else {
@@ -1329,19 +1317,19 @@ TagDict::add_contassign(
 }
 
 // @brief continuous assignment のリストを取り出す．
-std::vector<const VlContAssign*>
+const std::vector<const VlContAssign*>&
 TagDict::find_contassign_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiContAssign);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->contassign_list();
   }
-  else {
-    return std::vector<const VlContAssign*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlContAssign*> dummy;
+  return dummy;
 }
 
 
@@ -1365,7 +1353,7 @@ public:
   ) override;
 
   /// @brief 要素のリストを得る．
-  std::vector<const VlProcess*>
+  const std::vector<const VlProcess*>&
   process_list() override;
 
 
@@ -1396,7 +1384,7 @@ CellProcess::add_process(
 }
 
 // @brief 要素のリストを得る．
-std::vector<const VlProcess*>
+const std::vector<const VlProcess*>&
 CellProcess::process_list()
 {
   return mList;
@@ -1412,7 +1400,7 @@ TagDict::add_process(
 
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiProcess);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     cell->add_process(obj);
   }
   else {
@@ -1422,19 +1410,19 @@ TagDict::add_process(
 }
 
 // @brief process のリストを取り出す．
-std::vector<const VlProcess*>
+const std::vector<const VlProcess*>&
 TagDict::find_process_list(
   const VlScope* parent
 ) const
 {
   // 該当の Cell が存在するか調べる．
   auto cell = find_cell(parent, vpiProcess);
-  if ( cell ) {
+  if ( cell != nullptr ) {
     return cell->process_list();
   }
-  else {
-    return std::vector<const VlProcess*>{};
-  }
+  // 空のダミー
+  static std::vector<const VlProcess*> dummy;
+  return dummy;
 }
 
 END_NAMESPACE_YM_VERILOG
