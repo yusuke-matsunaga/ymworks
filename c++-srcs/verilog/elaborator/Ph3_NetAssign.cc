@@ -18,15 +18,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス DeclGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_NetAssign を作る．
-std::unique_ptr<ElbFunc>
+// @brief net の初期値の Phase3 用の処理を登録する．
+void
 DeclGen::phase3_net_assign(
   ElbDecl* net,
   const AstDeclItem& ast_item
 )
 {
   auto ptr = new Ph3_NetAssign(elaborator(), net, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

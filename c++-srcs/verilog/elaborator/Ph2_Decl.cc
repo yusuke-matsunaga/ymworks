@@ -16,15 +16,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ElbProxy
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_Decl を作る．
-std::unique_ptr<ElbFunc>
+// @brief 宣言要素の の Phase2 用の処理を登録する．
+void
 ElbProxy::phase2_decl(
   const VlScope* parent,
   const AstDeclHeadList& ast_decl_list
 )
 {
   auto ptr = new Ph2_Decl(elaborator(), parent, ast_decl_list);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

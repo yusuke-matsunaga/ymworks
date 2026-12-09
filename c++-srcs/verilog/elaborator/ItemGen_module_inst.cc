@@ -113,7 +113,7 @@ ItemGen::phase1_module_inst(
   auto ast_range = ast_inst.range();
   if ( ast_range.is_valid() ) {
     // 配列型は今すぐにはインスタンス化できない．
-    add_phase1func(phase1_module_array(parent, ast_module, ast_head, ast_inst));
+    phase1_module_array(parent, ast_module, ast_head, ast_inst);
   }
   else {
     // 単一の要素
@@ -139,8 +139,7 @@ ItemGen::phase1_module_inst(
     // パラメータ割り当て式の生成
     auto param_con_list = gen_param_con_list(parent, ast_head);
     phase1_module_item(module1, ast_module, param_con_list);
-
-    add_phase3func(phase3_module(module1, ast_module, ast_inst));
+    phase3_module(module1, ast_module, ast_inst);
   }
 }
 
@@ -167,7 +166,7 @@ ItemGen::phase1_udp(
   // ここではエラーにしない．
 
   // 今すぐには処理できないのでキューに積む．
-  add_phase2func(phase2_udphead(parent, ast_head, udpdefn));
+  phase2_udphead(parent, ast_head, udpdefn);
 }
 
 // @brief cell instance の生成を行う．
@@ -185,7 +184,7 @@ ItemGen::phase1_cell(
   }
 
   // 今すぐには処理できないのでキューに積む．
-  add_phase2func(phase2_cellhead(parent, ast_head, cell));
+  phase2_cellhead(parent, ast_head, cell);
 }
 
 END_NAMESPACE_YM_VERILOG

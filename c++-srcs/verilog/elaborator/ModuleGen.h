@@ -62,9 +62,9 @@ private:
   // 下請け関数
   //////////////////////////////////////////////////////////////////////
 
-  /// @brief Ph2_Module を作る．
-  std::unique_ptr<ElbFunc>
-  ph2_module(
+  /// @brief phase2 で行う処理を登録する．
+  void
+  phase2_module(
     ElbModule* module,          ///< [in] モジュール
     const AstModule& ast_module ///< [in] モジュール定義
   );

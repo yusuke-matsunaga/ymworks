@@ -19,15 +19,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_Process 生成用のファンクタを作る．
-std::unique_ptr<ElbFunc>
+// @brief process の Phase3 用の処理を登録する．
+void
 ItemGen::phase3_process(
   const VlScope* parent,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph3_Process(elaborator(), parent, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

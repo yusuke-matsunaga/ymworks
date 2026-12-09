@@ -17,8 +17,8 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_UdpHead を作る．
-std::unique_ptr<ElbFunc>
+// @brief UDP header の Phase2 用の処理を登録する．
+void
 ItemGen::phase2_udphead(
   const VlScope* parent,
   const AstItem& ast_head,
@@ -26,7 +26,7 @@ ItemGen::phase2_udphead(
 )
 {
   auto ptr = new Ph2_UdpHead(elaborator(), parent, ast_head, udpdefn);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 
@@ -46,7 +46,7 @@ Ph2_UdpHead::gen_head()
 					 mUdpDefn,
 					 has_delay);
   if ( has_delay ) {
-    add_phase3func(phase3_udp_delay(prim_head, ast_item()));
+    phase3_udp_delay(prim_head, ast_item());
   }
   return prim_head;
 }

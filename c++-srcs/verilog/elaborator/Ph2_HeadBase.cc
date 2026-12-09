@@ -58,7 +58,7 @@ Ph2_HeadBase::instantiate_inst(
 
     log_mgr().info_prim_array(__FILE__, __LINE__,
 			      prim_array);
-    add_phase3func(phase3_prim_array(prim_array, ast_inst));
+    phase3_prim_array(prim_array, ast_inst);
   }
   else {
     // 単一の要素の場合
@@ -70,7 +70,7 @@ Ph2_HeadBase::instantiate_inst(
 
     log_mgr().info_primitive(__FILE__, __LINE__,
 			     prim);
-    add_phase3func(phase3_primitive(prim, ast_inst));
+    phase3_primitive(prim, ast_inst);
   }
 }
 

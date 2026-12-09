@@ -16,15 +16,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph1_Generate を作る．
-std::unique_ptr<ElbFunc>
+// @brief generate の Phase1 用の処理を登録する．
+void
 ItemGen::phase1_generate(
   const VlScope* parent,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph1_Generate(elaborator(), parent, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase1func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 
@@ -37,7 +37,7 @@ void
 Ph1_Generate::run()
 {
   phase1_items(mParent, mAstItem.item_list());
-  add_phase2func(phase2_decl(mParent, mAstItem.declhead_list()));
+  phase2_decl(mParent, mAstItem.declhead_list());
 }
 
 END_NAMESPACE_YM_VERILOG

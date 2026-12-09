@@ -51,7 +51,7 @@ DeclGen::instantiate_net_head(
   }
 
   if ( has_delay ) {
-    add_phase3func(phase3_net_delay(net_head, ast_delay));
+    phase3_net_delay(net_head, ast_delay);
   }
 
   for ( auto ast_item: ast_head.item_list() ) {
@@ -90,7 +90,7 @@ DeclGen::instantiate_net_head(
 	// 初期割り当てつき
 	// net の初期割り当ては continuous assignment と同等なので
 	// あとで作る．
-	add_phase3func(phase3_net_assign(net, ast_item));
+	phase3_net_assign(net, ast_item);
       }
 
       // attribute instance の生成

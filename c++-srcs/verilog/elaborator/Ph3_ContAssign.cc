@@ -20,15 +20,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_ContAssign を作る．
-std::unique_ptr<ElbFunc>
+// @brief continuous assignment の Phase3 用の処理を登録する．
+void
 ItemGen::phase3_cont_assign(
   const VlScope* parent,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph3_ContAssign(elaborator(), parent, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

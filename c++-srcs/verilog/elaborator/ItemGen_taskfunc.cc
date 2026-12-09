@@ -32,14 +32,14 @@ END_NONAMESPACE
 
 // @brief task/function の生成を行う．
 void
-ItemGen::phase1_tf(
+ItemGen::phase1_taskfunc(
   const VlScope* parent,
   const AstItem& ast_item
 )
 {
   if ( debug ) {
     dout << std::endl
-	 << "phase1_tf( "
+	 << "phase1_taskfunc( "
 	 << parent->full_name()
 	 << " ["
 	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
@@ -48,28 +48,7 @@ ItemGen::phase1_tf(
 	 << std::endl;
   }
 
-  auto taskfunc = (ElbTaskFunc*)nullptr;
-  if ( ast_item.type() == AstItem::Task ) {
-    taskfunc = elb_mgr().new_Task(parent, ast_item);
-  }
-  else {
-    if ( ast_item.type() != AstItem::Func ) {
-      throw std::logic_error{"ast_item->type() != AstItem::Func"};
-    }
-
-    auto ast_range = ast_item.range();
-    if ( ast_range.is_valid() ) {
-      auto range = evaluate_range(parent, ast_range);
-      taskfunc = elb_mgr().new_Function(parent, ast_item,
-				    ast_range, range, false);
-    }
-    else {
-      taskfunc = elb_mgr().new_Function(parent, ast_item, false);
-    }
-    if ( taskfunc == nullptr ) {
-      throw std::logic_error{"taskfunc == nullptr"};
-    }
-  }
+  auto taskfunc = new_taskfunc(parent, ast_item);
 
   // 宣言要素の生成(phase1 では parameter と genvar のみ)
   phase1_decl(taskfunc, ast_item.declhead_list(), false);
@@ -85,13 +64,39 @@ ItemGen::phase1_tf(
   phase1_stmt(taskfunc, ast_body);
 
   // 残りの仕事は phase2, phase3 で行う．
-  add_phase2func(phase2_taskfunc(taskfunc, ast_item));
-  add_phase3func(phase3_taskfunc(taskfunc, ast_item));
+  phase2_taskfunc(taskfunc, ast_item);
+  phase3_taskfunc(taskfunc, ast_item);
 
   if ( debug ) {
-    dout << "phase1_tf end" << std::endl
+    dout << "phase1_taskfunc end" << std::endl
 	 << std::endl;
   }
+}
+
+// @brief ElbTaskFunc を作る．
+ElbTaskFunc*
+ItemGen::new_taskfunc(
+  const VlScope* parent,
+  const AstItem& ast_item
+)
+{
+  if ( ast_item.type() == AstItem::Task ) {
+    return elb_mgr().new_Task(parent, ast_item);
+  }
+
+  if ( ast_item.type() == AstItem::Func ) {
+    auto ast_range = ast_item.range();
+    if ( ast_range.is_valid() ) {
+      auto range = evaluate_range(parent, ast_range);
+      return elb_mgr().new_Function(parent, ast_item,
+				    ast_range, range, false);
+    }
+    else {
+      return elb_mgr().new_Function(parent, ast_item, false);
+    }
+  }
+
+  throw std::logic_error{"ItemGen::new_taskfunc(): Never be reached"};
 }
 
 // @brief constant function の生成を行う．
@@ -122,9 +127,9 @@ ItemGen::instantiate_constant_function(
   if ( ast_range.is_valid() ) {
     auto range = evaluate_range(parent, ast_range);
     func = elb_mgr().new_Function(parent, ast_function,
-			      ast_range, range, true);
+				  ast_range, range, true);
     head = elb_mgr().new_DeclHead(func, ast_function,
-			      ast_range, range);
+				  ast_range, range);
   }
   else {
     func = elb_mgr().new_Function(parent, ast_function, true);

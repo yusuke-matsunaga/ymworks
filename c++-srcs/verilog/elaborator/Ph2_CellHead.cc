@@ -17,8 +17,8 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_CellHead を作る．
-std::unique_ptr<ElbFunc>
+// @brief cell header の Phase2 用の処理を登録する．
+void
 ItemGen::phase2_cellhead(
   const VlScope* parent,
   const AstItem& ast_head,
@@ -26,7 +26,7 @@ ItemGen::phase2_cellhead(
 )
 {
   auto ptr = new Ph2_CellHead(elaborator(), parent, ast_head, cell);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

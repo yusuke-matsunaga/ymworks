@@ -56,24 +56,24 @@ ItemGen::phase1_item(
 
   case AstItem::ContAssign:
     // phase3 で処理する．
-    add_phase3func(phase3_cont_assign(parent, ast_item));
+    phase3_cont_assign(parent, ast_item);
     break;
 
   case AstItem::Initial:
   case AstItem::Always:
     phase1_stmt(parent, ast_item.body());
     // 本体の生成は phase3 で処理する．
-    add_phase3func(phase3_process(parent, ast_item));
+    phase3_process(parent, ast_item);
     break;
 
   case AstItem::Task:
   case AstItem::Func:
-    phase1_tf(parent, ast_item);
+    phase1_taskfunc(parent, ast_item);
     break;
 
   case AstItem::GateInst:
     // 今すぐには処理できないのでキューに積む．
-    add_phase2func(phase2_primhead(parent, ast_item));
+    phase2_primhead(parent, ast_item);
     break;
 
   case AstItem::MuInst:
@@ -82,7 +82,7 @@ ItemGen::phase1_item(
 
   case AstItem::Generate:
     // 実際にはキューに積まれるだけ
-    add_phase1func(phase1_generate(parent, ast_item));
+    phase1_generate(parent, ast_item);
     break;
 
   case AstItem::GenBlock:

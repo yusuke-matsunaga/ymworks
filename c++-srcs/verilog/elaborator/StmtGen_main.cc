@@ -95,7 +95,7 @@ StmtGen::phase1_stmt(
 	instantiate_decl(block_scope, ast_stmt.declhead_list());
       }
       else {
-	add_phase2func(phase2_decl(block_scope, ast_stmt.declhead_list()));
+	phase2_decl(block_scope, ast_stmt.declhead_list());
       }
     }
     break;

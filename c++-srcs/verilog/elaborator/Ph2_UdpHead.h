@@ -59,8 +59,8 @@ private:
   // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
 
-  /// @brief UdpDelayGen を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief UDP の遅延値の Phase3 用の処理を登録する．
+  void
   phase3_udp_delay(
     ElbPrimHead* prim_head, ///< [in] ゲートプリミティブのヘッダ
     const AstItem& ast_head ///< [in] パース木のインスタンス定義ヘッダ

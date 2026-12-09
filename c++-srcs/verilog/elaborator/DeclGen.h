@@ -148,15 +148,15 @@ private:
     std::vector<ElbRangeSrc>& range_src ///< [in] 範囲の情報を設定する配列
   );
 
-  /// @brief Ph3_NetDelay を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief net の遅延値の Phase3 用の処理を登録する．
+  void
   phase3_net_delay(
     ElbDeclHead* net_head,    ///< [in] ネットのヘッダ
     const AstDelay& ast_delay ///< [in] パース木の遅延式定義
   );
 
-  /// @brief Ph3_NetAssignを作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief net の初期値の Phase3 用の処理を登録する．
+  void
   phase3_net_assign(
     ElbDecl* net,        ///< [in] ネットのヘッダ
     const AstDeclItem& ast_item ///< [in] パース木の遅延式定義

@@ -17,15 +17,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_PrimHead を作る．
-std::unique_ptr<ElbFunc>
+// @brief primitive header の Phase2 用の処理を登録する．
+void
 ItemGen::phase2_primhead(
   const VlScope* parent,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph2_PrimHead(elaborator(), parent, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 
@@ -41,7 +41,7 @@ Ph2_PrimHead::gen_head()
   bool has_delay = ast_delay.is_valid();
   auto prim_head = elb_mgr().new_PrimHead(parent(), ast_item(), has_delay);
   if ( has_delay ) {
-    add_phase3func(phase3_gate_delay(prim_head, ast_delay));
+    phase3_gate_delay(prim_head, ast_delay);
   }
   return prim_head;
 }

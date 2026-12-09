@@ -17,15 +17,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス Ph2_UdpHead
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_UdpDelay を作る．
-std::unique_ptr<ElbFunc>
+// @brief UDP インスタンスの遅延値の Phase3 用の処理を登録する．
+void
 Ph2_UdpHead::phase3_udp_delay(
   ElbPrimHead* prim_head,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph3_UdpDelay(elaborator(), prim_head, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

@@ -17,15 +17,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス Ph2_HeadBase
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_Primitive を作る．
-std::unique_ptr<ElbFunc>
+// @brief primitive の Phase3 用の処理を登録する．
+void
 Ph2_HeadBase::phase3_primitive(
   ElbPrimitive* primitive,
   const AstInst& ast_inst
 )
 {
   auto ptr = new Ph3_Primitive(elaborator(), primitive, ast_inst);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

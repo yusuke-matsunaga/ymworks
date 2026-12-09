@@ -154,7 +154,7 @@ ModuleGen::phase1_module_item(
   phase1_items(module, ast_module.item_list());
 
   // phase2 で行う処理を登録しておく．
-  add_phase2func(ph2_module(module, ast_module));
+  phase2_module(module, ast_module);
 
   // ループチェック用のフラグを下ろす．
   clear_instance_mark(ast_module);

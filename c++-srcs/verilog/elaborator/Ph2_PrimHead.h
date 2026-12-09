@@ -58,8 +58,8 @@ private:
   // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
 
-  /// @brief GateDelayGen を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief gate の遅延値の Phase3 用の処理を登録する．
+  void
   phase3_gate_delay(
     ElbPrimHead* prim_head,   ///< [in] ゲートプリミティブのヘッダ
     const AstDelay& ast_delay ///< [in] パース木の遅延式

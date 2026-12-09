@@ -17,15 +17,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス Ph2_PrimHead
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_GateDelay を作る．
-std::unique_ptr<ElbFunc>
+// @brief gate delay の Phase3 用の処理を登録する．
+void
 Ph2_PrimHead::phase3_gate_delay(
   ElbPrimHead* prim_head,
   const AstDelay& ast_delay
 )
 {
   auto ptr = new Ph3_GateDelay(elaborator(), prim_head, ast_delay);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

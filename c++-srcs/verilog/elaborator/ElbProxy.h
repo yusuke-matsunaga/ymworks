@@ -212,19 +212,6 @@ protected:
 
 protected:
   //////////////////////////////////////////////////////////////////////
-  // ElbFunc の派生クラスの生成
-  //////////////////////////////////////////////////////////////////////
-
-  /// @brief Ph2_Decl を作る．
-  std::unique_ptr<ElbFunc>
-  phase2_decl(
-    const VlScope* parent,               ///< [in] 親のスコープ
-    const AstDeclHeadList& ast_decl_list ///< [in] パース木の宣言要素のリスト
-  );
-
-
-protected:
-  //////////////////////////////////////////////////////////////////////
   // ElbModule の生成関係の関数
   //////////////////////////////////////////////////////////////////////
 
@@ -248,6 +235,13 @@ public:
     const VlScope* parent, ///< [in] 親のスコープ
     const AstDeclHeadList& ast_head_list, ///< [in] 宣言ヘッダのリスト
     bool force_to_local    ///< [in] true なら parameter を localparam にする．
+  );
+
+  /// @brief 宣言要素の Phase2 用の処理を登録する．
+  void
+  phase2_decl(
+    const VlScope* parent,               ///< [in] 親のスコープ
+    const AstDeclHeadList& ast_decl_list ///< [in] パース木の宣言要素のリスト
   );
 
   /// @brief IO宣言要素を実体化する．

@@ -92,15 +92,15 @@ private:
     ElbPrimHead* prim_head   ///< [in] ヘッダ
   );
 
-  /// @brief Ph3_PrimArray を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief primitive array の Phase3 用の処理を登録する．
+  void
   phase3_prim_array(
     ElbPrimArray* prim_array, ///< [in] プリミティブ配列
     const AstInst& ast_inst   ///< [in] インスタンス定義
   );
 
-  /// @brief Ph3_Primitive を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief primitive の Phase3 用の処理を登録する．
+  void
   phase3_primitive(
     ElbPrimitive* primitive, ///< [in] プリミティブ配列
     const AstInst& ast_inst  ///< [in] インスタンス定義

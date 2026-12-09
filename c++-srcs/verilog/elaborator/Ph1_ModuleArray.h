@@ -57,8 +57,8 @@ private:
   // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
 
-  /// @brief Ph3_ModuleArray を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief module array の Phase3 用の処理を登録する．
+  void
   phase3_module_array(
     ElbModuleArray* module_array, ///< [in] モジュール配列
     const AstModule& ast_module,  ///< [in] モジュール定義

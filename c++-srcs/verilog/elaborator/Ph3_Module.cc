@@ -19,8 +19,8 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_Module を作る．
-std::unique_ptr<ElbFunc>
+// @brief module の Phase3 用の処理を登録する．
+void
 ItemGen::phase3_module(
   ElbModule* module,
   const AstModule& ast_module,
@@ -28,8 +28,8 @@ ItemGen::phase3_module(
 )
 {
   auto ptr = new Ph3_Module(elaborator(), module,
-				ast_module, ast_inst);
-  return std::unique_ptr<ElbFunc>{ptr};
+			    ast_module, ast_inst);
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

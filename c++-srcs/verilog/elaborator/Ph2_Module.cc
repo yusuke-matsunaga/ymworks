@@ -18,15 +18,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ModuleGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_Module を作る．
-std::unique_ptr<ElbFunc>
-ModuleGen::ph2_module(
+// @brief module の Phase2 用の処理を登録する．
+void
+ModuleGen::phase2_module(
   ElbModule* module,
   const AstModule& ast_module
 )
 {
   auto ptr = new Ph2_Module(elaborator(), module, ast_module);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

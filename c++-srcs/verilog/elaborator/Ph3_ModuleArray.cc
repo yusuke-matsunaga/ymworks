@@ -20,8 +20,8 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス Ph1_ModuleArray
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_ModuleArray を作る．
-std::unique_ptr<ElbFunc>
+// @brief module array の Phase3 用の処理を登録する．
+void
 Ph1_ModuleArray::phase3_module_array(
   ElbModuleArray* module_array,
   const AstModule& ast_module,
@@ -30,7 +30,7 @@ Ph1_ModuleArray::phase3_module_array(
 {
   auto ptr = new Ph3_ModuleArray(elaborator(), module_array,
 				 ast_module, ast_inst);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

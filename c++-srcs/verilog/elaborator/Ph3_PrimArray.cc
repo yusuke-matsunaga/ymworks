@@ -18,15 +18,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス Ph2_HeadBase
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_PrimArray を作る．
-std::unique_ptr<ElbFunc>
+// @brief primitive array の Phase3 用の処理を登録する．
+void
 Ph2_HeadBase::phase3_prim_array(
   ElbPrimArray* prim_array,
   const AstInst& ast_inst
 )
 {
   auto ptr = new Ph3_PrimArray(elaborator(), prim_array, ast_inst);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

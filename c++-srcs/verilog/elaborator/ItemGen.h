@@ -71,9 +71,16 @@ private:
 
   /// @brief task/function の生成を行う．
   void
-  phase1_tf(
-    const VlScope* parent, ///< [in] 親のスコープ
-    const AstItem& ast_tf  ///< [in] タスク/関数定義
+  phase1_taskfunc(
+    const VlScope* parent,  ///< [in] 親のスコープ
+    const AstItem& ast_item ///< [in] パース木のタスク/関数定義
+  );
+
+  /// @brief ElbTaskFunc を作る．
+  ElbTaskFunc*
+  new_taskfunc(
+    const VlScope* parent,  ///< [in] 親のスコープ
+    const AstItem& ast_item ///< [in] パース木のタスク/関数定義
   );
 
   /// @brief module/Udp instance の生成を行う
@@ -154,8 +161,8 @@ private:
     const AstItemList& ast_item_list      ///< [in] パース木の要素の配列
   );
 
-  /// @brief Ph1_ModuleArray を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief module array の Phase1 用の処理を登録する．
+  void
   phase1_module_array(
     const VlScope* parent,       ///< [in] 親のスコープ
     const AstModule& ast_module, ///< [in] モジュール定義
@@ -163,67 +170,67 @@ private:
     const AstInst& ast_inst      ///< [in] インスタンス定義
   );
 
-  /// @brief Ph1_Generate を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief generate 文 の Phase1 用の処理を登録する．
+  void
   phase1_generate(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
   );
 
-  /// @brief Ph2_PrimHead を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief primitive header の Phase2 用の処理を登録する．
+  void
   phase2_primhead(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
   );
 
-  /// @brief Ph2_UdpHead を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief UDP header の Phase2 用の処理を登録する．
+  void
   phase2_udphead(
     const VlScope* parent,   ///< [in] 親のスコープ
     const AstItem& ast_head, ///< [in] ヘッダ
     const VlUdpDefn* udpdefn ///< [in] UDP
   );
 
-  /// @brief Ph2_CellHead を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief cell header の Phase2 用の処理を登録する．
+  void
   phase2_cellhead(
     const VlScope* parent,   ///< [in] 親のスコープ
     const AstItem& ast_head, ///< [in] ヘッダ
     const ClibCell& cell     ///< [in] セル
   );
 
-  /// @brief Ph2_TaskFunc を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief task/function の Phase2 用の処理を登録する．
+  void
   phase2_taskfunc(
     ElbTaskFunc* taskfunc,  ///< [in] タスク/関数本体
     const AstItem& ast_item ///< [in] パース木の関数定義
   );
 
-  /// @brief Ph3_Module を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief module の Phase3 用の処理を登録する．
+  void
   phase3_module(
     ElbModule* module,           ///< [in] モジュール
     const AstModule& ast_module, ///< [in] モジュール定義
     const AstInst& ast_inst      ///< [in] インスタンス定義
   );
 
-  /// @brief Ph3_ContAssign を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief continuous assignment の Phase3 用の処理を登録する．
+  void
   phase3_cont_assign(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
   );
 
-  /// @brief Ph3_Process 生成用のファンクタを作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief process の Phase3 用の処理を登録する．
+  void
   phase3_process(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
   );
 
-  /// @brief Ph3_TaskFunc を作る．
-  std::unique_ptr<ElbFunc>
+  /// @brief task/function の Phase3 用の処理を登録する．
+  void
   phase3_taskfunc(
     ElbTaskFunc* taskfunc,  ///< [in] タスク/関数本体
     const AstItem& ast_item ///< [in] パース木の関数定義

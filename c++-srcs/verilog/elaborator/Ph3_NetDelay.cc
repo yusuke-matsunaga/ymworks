@@ -16,15 +16,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス DeclGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_NetDelay を作る．
-std::unique_ptr<ElbFunc>
+// @brief net の遅延の の Phase3 用の処理を登録する．
+void
 DeclGen::phase3_net_delay(
   ElbDeclHead* net_head,
   const AstDelay& ast_delay
 )
 {
   auto ptr = new Ph3_NetDelay(elaborator(), net_head, ast_delay);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

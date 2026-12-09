@@ -19,8 +19,8 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph1_ModuleArray を作る．
-std::unique_ptr<ElbFunc>
+// @brief module array の Phase1 用の処理を登録する．
+void
 ItemGen::phase1_module_array(
   const VlScope* parent,
   const AstModule& ast_module,
@@ -30,7 +30,7 @@ ItemGen::phase1_module_array(
 {
   auto ptr = new Ph1_ModuleArray(elaborator(), parent,
 				 ast_module, ast_item, ast_inst);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase1func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 
@@ -57,7 +57,7 @@ Ph1_ModuleArray::run()
 			      mAstInst,
 			      range);
 
-  add_phase3func(phase3_module_array(module_array, mAstModule, mAstInst));
+  phase3_module_array(module_array, mAstModule, mAstInst);
 
   // パラメータ割り当て式の生成
   auto param_con_list = gen_param_con_list(mParent, mAstItem);

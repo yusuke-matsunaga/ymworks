@@ -25,15 +25,15 @@ END_NONAMESPACE
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph3_TaskFunc を作る．
-std::unique_ptr<ElbFunc>
+// @brief task/function の Phase3 用の処理を登録する．
+void
 ItemGen::phase3_taskfunc(
   ElbTaskFunc* taskfunc,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph3_TaskFunc(elaborator(), taskfunc, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase3func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 

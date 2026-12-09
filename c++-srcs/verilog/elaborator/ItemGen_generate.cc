@@ -206,7 +206,7 @@ ItemGen::phase1_genitem(
 )
 {
   phase1_items(parent, ast_item_list);
-  add_phase2func(phase2_decl(parent, ast_decl_list));
+  phase2_decl(parent, ast_decl_list);
 }
 
 END_NAMESPACE_YM_VERILOG

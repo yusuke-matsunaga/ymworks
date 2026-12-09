@@ -17,15 +17,15 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
 
-// @brief Ph2_TaskFunc を作る．
-std::unique_ptr<ElbFunc>
+// @brief task/function の Phase2 用の処理を登録する．
+void
 ItemGen::phase2_taskfunc(
   ElbTaskFunc* taskfunc,
   const AstItem& ast_item
 )
 {
   auto ptr = new Ph2_TaskFunc(elaborator(), taskfunc, ast_item);
-  return std::unique_ptr<ElbFunc>{ptr};
+  add_phase2func(std::unique_ptr<ElbFunc>{ptr});
 }
 
 
