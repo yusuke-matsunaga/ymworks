@@ -42,9 +42,9 @@ Ph3_ContAssign::run()
 {
   // delay の実体化でエラーが置きても nullptr になっているだけで処理を続ける．
   // エラーメッセージは出力されている．
-  auto module = mParent->parent_module();
+  auto module = parent()->parent_module();
   auto ast_delay = mHead.delay();
-  auto delay = instantiate_delay(mParent, ast_delay);
+  auto delay = instantiate_delay(parent(), ast_delay);
   auto ca_head = elb_mgr().new_CaHead(module, mHead, delay);
 
   for ( auto ast_contassign: mHead.contassign_list() ) {
@@ -68,16 +68,27 @@ Ph3_ContAssign::instantiate_cont_assign(
 
   // 左辺式の生成
   auto ast_lhs = ast_contassign.lhs();
-  auto lhs = instantiate_net_lhs(mParent, ast_lhs);
+  auto lhs = instantiate_net_lhs(parent(), ast_lhs);
 
   // 右辺式の生成
   auto ast_rhs = ast_contassign.rhs();
   auto value_type = lhs->value_type();
-  auto rhs = instantiate_rhs(mParent, env, ast_rhs, value_type);
+  auto rhs = instantiate_rhs(parent(), env, ast_rhs, value_type);
 
   auto loc = ast_contassign.file_region();
   auto ca = elb_mgr().new_ContAssign(ca_head, loc, lhs, rhs);
   log_mgr().info_contassign(__FILE__, __LINE__, ca);
+}
+
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_ContAssign::name()
+{
+  std::ostringstream buf;
+  buf << "Ph3_Contassign::run( "
+      << parent_str()
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

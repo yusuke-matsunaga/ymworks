@@ -154,4 +154,21 @@ Ph3_Primitive::link_output_port(
   mPrimitive->connect(index, lhs);
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_Primitive::name()
+{
+  auto parent = mPrimitive->parent_scope();
+  std::ostringstream buf;
+  buf << "Ph3_Primitive::run( "
+      << parent->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+      << "]"
+      << ", "
+      << mPrimitive->def_name()
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

@@ -42,4 +42,21 @@ Ph3_GateDelay::run()
   mPrimHead->set_delay(delay);
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_GateDelay::name()
+{
+  std::ostringstream buf;
+  auto parent = mPrimHead->parent_scope();
+  buf << "Ph3_GateDelay::run( "
+      << parent->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+      << "]"
+      << ", "
+      << mPrimHead->def_name()
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

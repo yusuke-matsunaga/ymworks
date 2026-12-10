@@ -87,6 +87,10 @@ private:
     const AstIOHeadList& ast_iohead_list ///< [in] IO宣言のリスト
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////

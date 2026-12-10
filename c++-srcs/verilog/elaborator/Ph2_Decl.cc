@@ -28,13 +28,6 @@ ElbProxy::phase2_decl(
 }
 
 
-BEGIN_NONAMESPACE
-
-const int debug = 0;
-#define dout std::cerr
-
-END_NONAMESPACE
-
 //////////////////////////////////////////////////////////////////////
 // クラス Ph2_Decl
 //////////////////////////////////////////////////////////////////////
@@ -43,21 +36,18 @@ END_NONAMESPACE
 void
 Ph2_Decl::run()
 {
-  if ( debug ) {
-    dout << std::endl
-	 << "Ph2_Decl( "
-	 << mParent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(mParent) << std::dec
-	 << "] )" << std::endl;
-  }
+  instantiate_decl(parent(), mAstDeclList);
+}
 
-  instantiate_decl(mParent, mAstDeclList);
-
-  if ( debug ) {
-    dout << "Ph2_Decl end" << std::endl
-	 << std::endl;
-  }
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_Decl::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_Decl::run( "
+      << parent_str()
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

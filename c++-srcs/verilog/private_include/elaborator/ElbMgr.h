@@ -51,6 +51,25 @@ public:
   void
   clear();
 
+  /// @brief デバッグフラグを設定する．
+  void
+  set_debug(
+    std::uint32_t debug
+  )
+  {
+    mDebug = debug;
+    if ( debug & DEBUG_FIND ) {
+      auto od_debug = mObjDict.debug();
+      od_debug |= ObjDict::DEBUG_FIND;
+      mObjDict.set_debug(od_debug);
+    }
+    if ( debug & DEBUG_ADD ) {
+      auto od_debug = mObjDict.debug();
+      od_debug |= ObjDict::DEBUG_ADD;
+      mObjDict.set_debug(od_debug);
+    }
+  }
+
 
 public:
   //////////////////////////////////////////////////////////////////////
@@ -1260,6 +1279,16 @@ private:
     const VlExpr* rhs  ///< [in] 右辺式
   );
 
+  /// @brief find() のデバッグフラグ
+  bool
+  debug_find() const
+  {
+    if ( mDebug & DEBUG_FIND ) {
+      return true;
+    }
+    return false;
+  }
+
 
 private:
   //////////////////////////////////////////////////////////////////////
@@ -1304,6 +1333,22 @@ private:
 
   // トップレベルスコープ
   const VlScope* mTopLevel;
+
+  // デバッグフラグ
+  std::uint32_t mDebug{0};
+
+
+public:
+
+  // デバッグフラグの値
+  static
+  const std::uint32_t DEBUG_NONE = 0x00000000;
+  static
+  const std::uint32_t DEBUG_FIND = 0x00000001;
+  static
+  const std::uint32_t DEBUG_ADD  = 0x00000002;
+  static
+  const std::uint32_t DEBUG_ALL  = 0xFFFFFFFF;
 
 };
 

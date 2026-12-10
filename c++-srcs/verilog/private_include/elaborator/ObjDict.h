@@ -118,6 +118,22 @@ public:
     std::ostream& s ///< [in] 出力ストリーム
   ) const;
 
+  /// @brief デバッグフラグを得る．
+  std::uint32_t
+  debug() const
+  {
+    return mDebug;
+  }
+
+  /// @brief デバッグフラグを設定する．
+  void
+  set_debug(
+    std::uint32_t debug
+  )
+  {
+    mDebug = debug;
+  }
+
 
 private:
   //////////////////////////////////////////////////////////////////////
@@ -130,6 +146,26 @@ private:
     ObjHandle* handle
   );
 
+  /// @brief add() のデバッグフラグを返す．
+  bool
+  debug_add() const
+  {
+    if ( mDebug & DEBUG_ADD ) {
+      return true;
+    }
+    return false;
+  }
+
+  /// @brief find() のデバッグフラグを返す．
+  bool
+  debug_find() const
+  {
+    if ( mDebug & DEBUG_FIND ) {
+      return true;
+    }
+    return false;
+  }
+
 
 private:
   //////////////////////////////////////////////////////////////////////
@@ -138,6 +174,22 @@ private:
 
   // ObjHandle を納めるハッシュ表
   std::unordered_set<ObjHandle*, ObjHandleHash, ObjHandleEq> mHash;
+
+  // デバッグフラグ
+  std::uint32_t mDebug{0};
+
+
+public:
+
+  // デバッグフラグの値
+  static
+  const std::uint32_t DEBUG_NONE = 0x00000000;
+  static
+  const std::uint32_t DEBUG_ADD  = 0x00000001;
+  static
+  const std::uint32_t DEBUG_FIND = 0x00000010;
+  static
+  const std::uint32_t DEBUG_ALL  = 0xFFFFFFFF;
 
 };
 

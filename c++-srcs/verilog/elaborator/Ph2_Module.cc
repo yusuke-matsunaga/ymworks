@@ -254,4 +254,18 @@ Ph2_Module::instantiate_ports(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_Module::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_Module::run( "
+      << mModule->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(mModule) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

@@ -40,16 +40,27 @@ void
 Ph3_Process::run()
 {
   try {
-    auto process = elb_mgr().new_Process(mParent, mAstItem);
+    auto process = elb_mgr().new_Process(parent(), mAstItem);
 
     ElbEnv env;
-    auto body = instantiate_stmt(mParent, process, env,
+    auto body = instantiate_stmt(parent(), process, env,
 				 mAstItem.body());
     process->set_stmt(body);
   }
   catch ( const ElbError& error ) {
     // 無視して処理を続ける．
   }
+}
+
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_Process::name()
+{
+  std::ostringstream buf;
+  buf << "Ph3_Process::run( "
+      << parent_str()
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

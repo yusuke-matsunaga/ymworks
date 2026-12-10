@@ -65,6 +65,10 @@ private:
     const AstDelay& ast_delay ///< [in] パース木の遅延式
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////

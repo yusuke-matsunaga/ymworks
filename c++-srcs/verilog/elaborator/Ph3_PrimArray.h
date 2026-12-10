@@ -83,6 +83,10 @@ private:
     const AstExpr& ast_expr   ///< [in] 結合する式
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////

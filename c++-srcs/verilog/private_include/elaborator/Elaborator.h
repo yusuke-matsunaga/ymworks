@@ -11,11 +11,11 @@
 #include "ym/verilog.h"
 #include "ym/vl/Ast.h"
 #include "ym/vl/VlFwd.h"
+#include "ym/vl/VlTaskFunc.h"
 #include "ym/ClibCellLibrary.h"
 #include "ym/ClibCell.h"
 #include "common/LogMgr.h"
 #include "parser/PtAttrInfo.h"
-#include "ObjDict.h"
 #include "ElbFwd.h"
 
 
@@ -54,6 +54,9 @@ public:
 
 
 public:
+  //////////////////////////////////////////////////////////////////////
+  // 外部インターフェイス
+  //////////////////////////////////////////////////////////////////////
 
   /// @brief エラボレーションを行う．
   /// @return 成功したら true を返す．
@@ -61,7 +64,8 @@ public:
   /// この関数は一度しか呼べない．
   bool
   operator()(
-    const AstMgr& ast_mgr ///< [in] パース木を管理するクラス
+    const AstMgr& ast_mgr,           ///< [in] パース木を管理するクラス
+    std::uint32_t debug = DEBUG_NONE ///< [in] デバッグフラグ
   );
 
 
@@ -174,7 +178,7 @@ public:
     const VlTaskFunc* func ///< [in] 関数
   )
   {
-    mCfDict.add(func);
+    mCfDict.emplace(func->name(), func);
   }
 
   /// @brief AstAttr から VlAttribute を生成する．
@@ -201,6 +205,99 @@ public:
   log_mgr()
   {
     return mLogMgr;
+  }
+
+
+public:
+  //////////////////////////////////////////////////////////////////////
+  // デバッグフラグの値の取得
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief デバッグフラグの値を得る．
+  std::uint32_t
+  debug_flags() const
+  {
+    return mDebug;
+  }
+
+  /// @breif DeclGen のデバッグフラグを得る．
+  bool
+  debug_declgen() const
+  {
+    if ( mDebug & DEBUG_DECLGEN ) {
+      return true;
+    }
+    return false;
+  }
+
+  /// @breif ItemGen のデバッグフラグを得る．
+  bool
+  debug_itemgen() const
+  {
+    if ( mDebug & DEBUG_ITEMGEN ) {
+      return true;
+    }
+    return false;
+  }
+
+  /// @breif StmtGen のデバッグフラグを得る．
+  bool
+  debug_stmtgen() const
+  {
+    if ( mDebug & DEBUG_STMTGEN ) {
+      return true;
+    }
+    return false;
+  }
+
+  /// @breif ExprGen のデバッグフラグを得る．
+  bool
+  debug_exprgen() const
+  {
+    if ( mDebug & DEBUG_EXPRGEN ) {
+      return true;
+    }
+    return false;
+  }
+
+  /// @brief find_scope のデバッグフラグを得る．
+  bool
+  debug_find_scope() const
+  {
+    if ( mDebug & DEBUG_FIND_SCOPE ) {
+      return true;
+    }
+    return false;
+  }
+
+  // @brief phase1 のデバッグフラグを得る．
+  bool
+  debug_phase1() const
+  {
+    if ( mDebug & DEBUG_PHASE1 ) {
+      return true;
+    }
+    return false;
+  }
+
+  // @brief phase2 のデバッグフラグを得る．
+  bool
+  debug_phase2() const
+  {
+    if ( mDebug & DEBUG_PHASE2 ) {
+      return true;
+    }
+    return false;
+  }
+
+  // @brief phase3 のデバッグフラグを得る．
+  bool
+  debug_phase3() const
+  {
+    if ( mDebug & DEBUG_PHASE3 ) {
+      return true;
+    }
+    return false;
   }
 
 
@@ -253,7 +350,7 @@ private:
   std::unordered_map<std::string, AstItem> mFuncDict;
 
   // constant function の辞書
-  ObjDict mCfDict;
+  std::unordered_map<std::string, const VlTaskFunc*> mCfDict;
 
   // モジュールテンプレートの辞書
   std::unordered_map<std::string, AstModule> mModuleDict;
@@ -272,6 +369,33 @@ private:
 
   // phase3 で処理するファンクタのリスト
   std::vector<std::unique_ptr<ElbFunc>> mPhase3FuncList;
+
+  // デバッグフラグ
+  std::uint32_t mDebug{0};
+
+  // デバッグフラグ用の値
+  static
+  const std::uint32_t DEBUG_NONE       = 0x00000000;
+  static
+  const std::uint32_t DEBUG_DECLGEN    = 0x00000001;
+  static
+  const std::uint32_t DEBUG_ITEMGEN    = 0x00000002;
+  static
+  const std::uint32_t DEBUG_STMTGEN    = 0x00000004;
+  static
+  const std::uint32_t DEBUG_EXPRGEN    = 0x00000008;
+  static
+  const std::uint32_t DEBUG_FIND_SCOPE = 0x00000010;
+  static
+  const std::uint32_t DEBUG_OBJDICT    = 0x00000020;
+  static
+  const std::uint32_t DEBUG_PHASE1     = 0x00000100;
+  static
+  const std::uint32_t DEBUG_PHASE2     = 0x00000200;
+  static
+  const std::uint32_t DEBUG_PHASE3     = 0x00000400;
+  static
+  const std::uint32_t DEBUG_ALL        = 0xFFFFFFFF;
 
 
 protected:

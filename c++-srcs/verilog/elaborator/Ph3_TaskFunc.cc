@@ -14,13 +14,6 @@
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-BEGIN_NONAMESPACE
-
-const int debug = 0;
-#define dout std::cerr
-
-END_NONAMESPACE
-
 //////////////////////////////////////////////////////////////////////
 // クラス ItemGen
 //////////////////////////////////////////////////////////////////////
@@ -45,16 +38,6 @@ ItemGen::phase3_taskfunc(
 void
 Ph3_TaskFunc::run()
 {
-  if ( debug ) {
-    dout << std::endl
-	 << "phase3_tf( "
-	 << mTaskFunc->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(mTaskFunc) << std::dec
-	 << "] )" << std::endl
-	 << std::endl;
-  }
-
   // 本体のステートメントの生成
   ElbTfEnv env(mTaskFunc);
   auto ast_body = mAstItem.body();
@@ -62,11 +45,19 @@ Ph3_TaskFunc::run()
   if ( body ) {
     mTaskFunc->set_stmt(body);
   }
+}
 
-  if ( debug ) {
-    dout << "phase3_tf end" << std::endl
-	 << std::endl;
-  }
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_TaskFunc::name()
+{
+  std::ostringstream buf;
+  buf << "Ph3_TaskFunc::run( "
+      << mTaskFunc->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(mTaskFunc) << std::dec
+      << "] )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

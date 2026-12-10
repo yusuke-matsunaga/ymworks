@@ -19,7 +19,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief process を生成するファンクタクラス
 //////////////////////////////////////////////////////////////////////
 class Ph3_Process :
-  public ElbFunc
+  public ElbFunc1
 {
 public:
 
@@ -28,8 +28,7 @@ public:
     Elaborator& elab,       ///< [in] 生成器
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
-  ) : ElbFunc(elab),
-      mParent{parent},
+  ) : ElbFunc1(elab, parent),
       mAstItem{ast_item}
   {
   }
@@ -50,11 +49,18 @@ public:
 
 private:
   //////////////////////////////////////////////////////////////////////
-  // データメンバ
+  // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
 
-  // 親のスコープ
-  const VlScope* mParent{nullptr};
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // データメンバ
+  //////////////////////////////////////////////////////////////////////
 
   // パース木の要素
   AstItem mAstItem;

@@ -43,12 +43,10 @@ void
 Ph1_ModuleArray::run()
 {
   auto defname = mAstItem.name();
-
   auto name = mAstInst.name();
   auto ast_range = mAstInst.range();
-
-  auto range = evaluate_range(mParent, ast_range);
-  auto module_array = elb_mgr().new_ModuleArray(mParent, mAstModule,
+  auto range = evaluate_range(parent(), ast_range);
+  auto module_array = elb_mgr().new_ModuleArray(parent(), mAstModule,
 						mAstItem, mAstInst,
 						ast_range, range);
 
@@ -60,7 +58,7 @@ Ph1_ModuleArray::run()
   phase3_module_array(module_array, mAstModule, mAstInst);
 
   // パラメータ割り当て式の生成
-  auto param_con_list = gen_param_con_list(mParent, mAstItem);
+  auto param_con_list = gen_param_con_list(parent(), mAstItem);
   SizeType n = module_array->elem_num();
   auto attr_list = attribute_list(mAstModule, mAstItem);
   for ( SizeType i = 0; i < n; ++ i ) {
@@ -72,6 +70,21 @@ Ph1_ModuleArray::run()
     // attribute instance の登録
     elb_mgr().reg_attr(module, attr_list);
   }
+}
+
+// @brief デバッグ用の名前を返す．
+std::string
+Ph1_ModuleArray::name()
+{
+  std::ostringstream buf;
+  buf << "Ph1_ModelArray::run( "
+      << parent_str()
+      << ", "
+      << mAstItem.name()
+      << ", "
+      << mAstInst.name()
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

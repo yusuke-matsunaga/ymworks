@@ -69,4 +69,17 @@ Ph2_PrimHead::check_inst(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_PrimHead::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_PrimHead::run( "
+      << parent_str()
+      << ", "
+      << mPrimType
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

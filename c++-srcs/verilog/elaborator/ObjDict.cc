@@ -23,19 +23,6 @@
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-#define DOUT std::cerr
-
-const int debug_none       = 0x00000000;
-const int debug_objdict    = 0x00000001;
-const int debug_find_scope = 0x00000010;
-const int debug_all        = 0xFFFFFFFF;
-
-#if 1
-const int debug = debug_none;
-#else
-const int debug = debug_all;
-#endif
-
 //////////////////////////////////////////////////////////////////////
 // クラス ObjHandle
 //////////////////////////////////////////////////////////////////////
@@ -799,6 +786,35 @@ ElbGenvarHandle::print(
 // VlNamedObj を格納するハッシュ表
 //////////////////////////////////////////////////////////////////////
 
+BEGIN_NONAMESPACE
+
+inline
+std::string
+obj_str(
+  const VlNamedObj* obj
+)
+{
+  std::ostringstream buf;
+  buf << " @ "
+      << obj->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(obj) << std::dec
+      << "]";
+  return buf.str();
+}
+
+inline
+std::string
+parent_str(
+  const VlNamedObj* obj
+)
+{
+  auto parent = obj->parent_scope();
+  return obj_str(parent);
+}
+
+END_NONAMESPACE
+
 // @brief コンストラクタ
 ObjDict::ObjDict()
 {
@@ -836,13 +852,12 @@ ObjDict::add(
   const VlTaskFunc* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_taskfunc( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_taskfunc( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbTaskFuncHandle(obj);
@@ -855,13 +870,12 @@ ObjDict::add(
   ElbDecl* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_decl( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_decl( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbDeclHandle(obj);
@@ -874,13 +888,12 @@ ObjDict::add(
   const VlDeclArray* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_declarray( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_declarray( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbDeclArrayHandle(obj);
@@ -903,13 +916,12 @@ ObjDict::add(
   const VlModule* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_module( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_module( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbModuleHandle(obj);
@@ -922,13 +934,12 @@ ObjDict::add(
   const VlModuleArray* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_modulearray( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_modulearray( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbModuleArrayHandle(obj);
@@ -942,13 +953,12 @@ ObjDict::add(
 )
 {
   if ( obj->name() != std::string() ) {
-    if ( debug & debug_objdict ) {
-      auto parent = obj->parent_scope();
-      DOUT << "reg_primarray( " << obj->name() << " @ "
-	   << parent->full_name()
-	   << " ["
-	   << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	   << "] )" << std::endl << std::endl;
+    if ( debug_add() ) {
+      std::cerr << "reg_primarray( " << obj->name()
+		<< parent_str(obj)
+		<< " )"
+		<< std::endl
+		<< std::endl;
     }
     auto handle = new ElbPrimArrayHandle(obj);
     add_handle(handle);
@@ -962,13 +972,12 @@ ObjDict::add(
 )
 {
   if ( obj->name() != std::string() ) {
-    if ( debug & debug_objdict ) {
-      auto parent = obj->parent_scope();
-      DOUT << "reg_primitive( " << obj->name() << " @ "
-	   << parent->full_name()
-	   << " ["
-	   << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	   << "] )" << std::endl << std::endl;
+    if ( debug_add() ) {
+      std::cerr << "reg_primitive( " << obj->name()
+		<< parent_str(obj)
+		<< " )"
+		<< std::endl
+		<< std::endl;
     }
     auto handle = new ElbPrimitiveHandle(obj);
     add_handle(handle);
@@ -981,13 +990,12 @@ ObjDict::add(
   ElbGfRoot* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_gfroot( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_gfroot( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbGfRootHandle(obj);
@@ -1000,13 +1008,12 @@ ObjDict::add(
   ElbGenvar* obj
 )
 {
-  if ( debug & debug_objdict ) {
-    auto parent = obj->parent_scope();
-    DOUT << "reg_genvar( " << obj->name() << " @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_add() ) {
+    std::cerr << "reg_genvar( " << obj->name()
+	      << parent_str(obj)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   auto handle = new ElbGenvarHandle(obj);
@@ -1029,28 +1036,30 @@ ObjDict::find(
   const std::string& name
 ) const
 {
-  if ( debug & debug_find_scope ) {
-    DOUT << "find_obj( " << name << ", @ "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] )" << std::endl << std::endl;
+  if ( debug_find() ) {
+    std::cerr << "find( " << name
+	      << obj_str(parent)
+	      << " )"
+	      << std::endl
+	      << std::endl;
   }
 
   KeyObjHandle key{parent, name};
   auto p = mHash.find(&key);
   if ( p != mHash.end() ) {
-    if ( debug & debug_find_scope ) {
-      DOUT << "--> Found"
-	   << std::endl << std::endl;
+    if ( debug_find() ) {
+      std::cerr << "--> Found"
+		<< std::endl
+		<< std::endl;
     }
 
     return *p;
   }
   else {
-    if ( debug & debug_find_scope ) {
-      DOUT << "--> Not Found"
-	   << std::endl << std::endl;
+    if ( debug_find() ) {
+      std::cerr << "--> Not Found"
+		<< std::endl
+		<< std::endl;
     }
 
     return nullptr;

@@ -578,6 +578,26 @@ protected:
   }
 
 
+protected:
+  //////////////////////////////////////////////////////////////////////
+  // 派生クラスから用いられるユーティリティ関数
+  //////////////////////////////////////////////////////////////////////
+
+  static
+  std::string
+  obj_str(
+    const VlNamedObj* obj
+  )
+  {
+    std::ostringstream buf;
+    buf << obj->full_name()
+	<< " ["
+	<< std::hex << reinterpret_cast<PtrIntType>(obj) << std::dec
+	<< "]";
+    return buf.str();
+  }
+
+
 private:
   //////////////////////////////////////////////////////////////////////
   // データメンバ

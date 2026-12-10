@@ -24,14 +24,6 @@
 #include "elaborator/ElbUserSystf.h"
 
 
-BEGIN_NONAMESPACE
-
-const int debug = 0;
-#define dout std::cout
-
-END_NONAMESPACE
-
-
 BEGIN_NAMESPACE_YM_VERILOG
 
 BEGIN_NONAMESPACE
@@ -148,13 +140,13 @@ ExprGen::instantiate_funccall(
     auto io_decl = child_func->io(arg_list.size());
     auto decl = io_decl->decl();
     if ( decl->value_type() != expr1->value_type() ) {
-      if ( debug ) {
-	dout << "decl->value_type() = ";
-	put_value_type(dout, decl->value_type());
-	dout << std::endl
-	     << "expr1->value_type() = ";
-	put_value_type(dout, expr1->value_type());
-	dout << std::endl;
+      if ( debug() ) {
+	std::cerr << "decl->value_type() = ";
+	put_value_type(std::cerr, decl->value_type());
+	std::cerr << std::endl
+		  << "expr1->value_type() = ";
+	put_value_type(std::cerr, expr1->value_type());
+	std::cerr << std::endl;
       }
       log_mgr().error_argument_type_mismatch(__FILE__, __LINE__, ast_expr);
     }

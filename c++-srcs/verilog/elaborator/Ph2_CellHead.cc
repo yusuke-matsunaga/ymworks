@@ -67,4 +67,17 @@ Ph2_CellHead::check_inst(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_CellHead::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_CellHead::run( "
+      << parent_str()
+      << ", "
+      << mCell.name()
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

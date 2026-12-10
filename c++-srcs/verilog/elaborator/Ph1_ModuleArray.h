@@ -19,7 +19,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief module array の Phase1 用ファンクタ
 //////////////////////////////////////////////////////////////////////
 class Ph1_ModuleArray :
-  public ElbFunc
+  public ElbFunc1
 {
 public:
 
@@ -30,8 +30,7 @@ public:
     const AstModule& ast_module, ///< [in] モジュール定義
     const AstItem& ast_head,     ///< [in] ヘッダ
     const AstInst& ast_inst      ///< [in] インスタンス定義
-  ) : ElbFunc(elab),
-      mParent{parent},
+  ) : ElbFunc1(elab, parent),
       mAstModule{ast_module},
       mAstItem{ast_head},
       mAstInst{ast_inst}
@@ -65,14 +64,15 @@ private:
     const AstInst& ast_inst       ///< [in] インスタンス定義
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////
   // データメンバ
   //////////////////////////////////////////////////////////////////////
-
-  // 親のスコープ
-  const VlScope* mParent{nullptr};
 
   // パース木のモジュール定義
   AstModule mAstModule;

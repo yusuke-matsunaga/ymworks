@@ -18,14 +18,6 @@
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-BEGIN_NONAMESPACE
-
-const int debug = 0;
-#define dout std::cerr
-
-END_NONAMESPACE
-
-
 //////////////////////////////////////////////////////////////////////
 // task/function 関係の instantiate 関数
 //////////////////////////////////////////////////////////////////////
@@ -37,15 +29,15 @@ ItemGen::phase1_taskfunc(
   const AstItem& ast_item
 )
 {
-  if ( debug ) {
-    dout << std::endl
-	 << "phase1_taskfunc( "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "], "
-	 << ast_item.name() << " )" << std::endl
-	 << std::endl;
+  if ( debug() ) {
+    std::cerr << std::endl
+	      << "phase1_taskfunc( "
+	      << parent->full_name()
+	      << " ["
+	      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+	      << "], "
+	      << ast_item.name() << " )" << std::endl
+	      << std::endl;
   }
 
   auto taskfunc = new_taskfunc(parent, ast_item);
@@ -67,9 +59,15 @@ ItemGen::phase1_taskfunc(
   phase2_taskfunc(taskfunc, ast_item);
   phase3_taskfunc(taskfunc, ast_item);
 
-  if ( debug ) {
-    dout << "phase1_taskfunc end" << std::endl
-	 << std::endl;
+  if ( debug() ) {
+    std::cerr << "phase1_taskfunc( "
+	      << parent->full_name()
+	      << " ["
+	      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+	      << "], "
+	      << ast_item.name() << " )"
+	      << " end"
+	      << std::endl;
   }
 }
 
@@ -108,15 +106,15 @@ ItemGen::instantiate_constant_function(
 {
   // 基本的には phase1_tf(), phase2_tf(), phase3_tf() と同じことを
   // やっているが，ElbConstantFunctionEnv を用いているところが異なる．
-  if ( debug ) {
-    dout << std::endl
-	 << "instantiate_constant_function( "
-	 << parent->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
-	 << "] , "
-	 << ast_function.name() << " )" << std::endl
-	 << std::endl;
+  if ( debug() ) {
+    std::cerr << std::endl
+	      << "instantiate_constant_function( "
+	      << parent->full_name()
+	      << " ["
+	      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+	      << "] , "
+	      << ast_function.name() << " )" << std::endl
+	      << std::endl;
   }
 
   auto ast_range = ast_function.range();
@@ -171,9 +169,15 @@ ItemGen::instantiate_constant_function(
     func->set_stmt(body);
   }
 
-  if ( debug ) {
-    dout << "instantiate_constant_function end" << std::endl
-	 << std::endl;
+  if ( debug() ) {
+    std::cerr << "instantiate_constant_function( "
+	      << parent->full_name()
+	      << " ["
+	      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+	      << "] , "
+	      << ast_function.name() << " )"
+	      << " end"
+	      << std::endl;
   }
 
   return func;

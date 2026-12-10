@@ -236,6 +236,13 @@ private:
     const AstItem& ast_item ///< [in] パース木の関数定義
   );
 
+  /// @brief デバッグフラグを返す．
+  bool
+  debug()
+  {
+    return elaborator().debug_itemgen();
+  }
+
 };
 
 END_NAMESPACE_YM_VERILOG

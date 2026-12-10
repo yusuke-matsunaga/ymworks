@@ -222,4 +222,18 @@ Ph3_ModuleArray::link_port(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_ModuleArray::name()
+{
+  std::ostringstream buf;
+  buf << "Ph3_ModuleArray::run( "
+      << mModuleArray->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(mModuleArray) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

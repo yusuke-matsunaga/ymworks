@@ -204,4 +204,21 @@ Ph3_PrimArray::link_output_port(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_PrimArray::name()
+{
+  auto parent = mPrimArray->parent_scope();
+  std::ostringstream buf;
+  buf << "Ph3_PrimArray::run( "
+      << parent->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+      << "]"
+      << ", "
+      << mPrimArray->def_name()
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

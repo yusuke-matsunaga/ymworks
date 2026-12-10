@@ -29,13 +29,6 @@ ItemGen::phase2_taskfunc(
 }
 
 
-BEGIN_NONAMESPACE
-
-const int debug = 0;
-#define dout std::cerr
-
-END_NONAMESPACE
-
 //////////////////////////////////////////////////////////////////////
 // クラス Ph2_TaskFunc
 //////////////////////////////////////////////////////////////////////
@@ -44,16 +37,6 @@ END_NONAMESPACE
 void
 Ph2_TaskFunc::run()
 {
-  if ( debug ) {
-    dout << std::endl
-	 << "phase2_tf( "
-	 << mTaskFunc->full_name()
-	 << " ["
-	 << std::hex << reinterpret_cast<PtrIntType>(mTaskFunc) << std::dec
-	 << "] )" << std::endl
-	 << std::endl;
-  }
-
   // 宣言要素の生成
   instantiate_decl(mTaskFunc, mAstItem.declhead_list());
 
@@ -82,11 +65,20 @@ Ph2_TaskFunc::run()
 
     mTaskFunc->set_ovar(decl);
   }
+}
 
-  if ( debug ) {
-    dout << "phase2_tf end" << std::endl
-	 << std::endl;
-  }
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_TaskFunc::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_TaskFunc::run( "
+      << mTaskFunc->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(mTaskFunc) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

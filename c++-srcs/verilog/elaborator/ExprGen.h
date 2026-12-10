@@ -356,6 +356,13 @@ private:
     bool has_bit_select         ///< [in] ビット選択の有無
   );
 
+  /// @brief デバッグフラグを返す．
+  bool
+  debug()
+  {
+    return elaborator().debug_exprgen();
+  }
+
 };
 
 END_NAMESPACE_YM_VERILOG

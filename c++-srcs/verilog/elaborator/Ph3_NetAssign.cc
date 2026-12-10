@@ -56,4 +56,18 @@ Ph3_NetAssign::run()
   auto ca = elb_mgr().new_ContAssign(vl_module, loc, lhs, rhs);
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_NetAssign::name()
+{
+  std::ostringstream buf;
+  buf << "Ph3_NetAssign::run( "
+      << mNet->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(mNet) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

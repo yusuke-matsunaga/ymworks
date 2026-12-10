@@ -19,7 +19,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief generate 文の Phase1 用ファンクタ
 //////////////////////////////////////////////////////////////////////
 class Ph1_Generate :
-  public ElbFunc
+  public ElbFunc1
 {
 public:
 
@@ -28,8 +28,7 @@ public:
     Elaborator& elab,       ///< [in] 生成器
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_item ///< [in] 要素定義
-  ) : ElbFunc(elab),
-      mParent{parent},
+  ) : ElbFunc1(elab, parent),
       mAstItem{ast_item}
   {
   }
@@ -47,14 +46,15 @@ public:
   void
   run() override;
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////
   // データメンバ
   //////////////////////////////////////////////////////////////////////
-
-  // 親のスコープ
-  const VlScope* mParent{nullptr};
 
   // パース木の要素定義
   AstItem mAstItem;

@@ -50,4 +50,19 @@ Ph3_UdpDelay::run()
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_UdpDelay::name()
+{
+  auto parent = mPrimHead->parent_scope();
+  std::ostringstream buf;
+  buf << "Ph3_UdpDelay::run( "
+      << parent->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

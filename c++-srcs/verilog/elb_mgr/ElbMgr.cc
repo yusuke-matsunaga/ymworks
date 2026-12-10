@@ -43,18 +43,6 @@
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-#define DOUT std::cerr
-
-const int debug_none       = 0x00000000;
-const int debug_find_scope = 0x00000010;
-const int debug_all        = 0xFFFFFFFF;
-
-#if 1
-const int debug = debug_none;
-#else
-const int debug = debug_all;
-#endif
-
 // @brief コンストラクタ
 ElbMgr::ElbMgr()
 {
@@ -169,9 +157,9 @@ ElbMgr::find_obj_up(
     return nullptr;
   }
 
-  if ( debug & debug_find_scope ) {
-    DOUT << "find_obj_up( " << ast_obj.name() << " )@"
-	 << base_scope->full_name() << std::endl;
+  if ( debug_find() ) {
+    std::cerr << "find_obj_up( " << ast_obj.name() << " )@"
+	      << base_scope->full_name() << std::endl;
   }
 
   // base_scope を起点として name というオブジェクトを探す．
@@ -179,16 +167,16 @@ ElbMgr::find_obj_up(
     auto handle{find_obj(base_scope, ast_obj.name())};
     if ( handle ) {
       // 見つけた
-      if ( debug & debug_find_scope ) {
-	DOUT << "--> Found: " << handle->name() << " @ "
-	     << base_scope->name() << std::endl << std::endl;
+      if ( debug_find() ) {
+	std::cerr << "--> Found: " << handle->name() << " @ "
+		  << base_scope->name() << std::endl << std::endl;
       }
       return handle;
     }
     // base_scope が上限だったのでこれ以上 upward search できない．
     if ( base_scope == ulimit ) {
-      if ( debug & debug_find_scope ) {
-	DOUT << "--> Not found: reaches to ulimit" << std::endl << std::endl;
+      if ( debug_find() ) {
+	std::cerr << "--> Not found: reaches to ulimit" << std::endl << std::endl;
       }
       return nullptr;
     }
@@ -206,11 +194,11 @@ ElbMgr::find_scope_up(
   const VlScope* ulimit
 )
 {
-  if ( debug & debug_find_scope ) {
-    DOUT << "find_scope_up( "
-	 << ast_obj.decompile_name()
-	 << " ) @"
-	 << base_scope->full_name() << std::endl;
+  if ( debug_find() ) {
+    std::cerr << "find_scope_up( "
+	      << ast_obj.decompile_name()
+	      << " ) @"
+	      << base_scope->full_name() << std::endl;
   }
 
   auto ast_nb_list = ast_obj.namebranch_list();
@@ -241,30 +229,30 @@ ElbMgr::find_scope_up(
       // upward search できない．
       if ( cur_scope == ulimit || cur_scope->parent_scope() == nullptr ) {
 
-	if ( debug & debug_find_scope ) {
-	  DOUT << "--> Not Found" << std::endl << std::endl;
+	if ( debug_find() ) {
+	  std::cerr << "--> Not Found" << std::endl << std::endl;
 	}
 
 	return nullptr;
       }
 
       // upward search を行う．
-      if ( debug & debug_find_scope ) {
-	DOUT << " upward search" << std::endl;
+      if ( debug_find() ) {
+	std::cerr << " upward search" << std::endl;
       }
       cur_scope = cur_scope->parent_scope();
     }
     else {
       // downward search を行う．
-      if ( debug & debug_find_scope ) {
-	DOUT << " downward search" << std::endl;
+      if ( debug_find() ) {
+	std::cerr << " downward search" << std::endl;
       }
       cur_scope = top_scope;
     }
   }
 
-  if ( debug & debug_find_scope ) {
-    DOUT << "--> Found: " << cur_scope->full_name() << std::endl << std::endl;
+  if ( debug_find() ) {
+    std::cerr << "--> Found: " << cur_scope->full_name() << std::endl << std::endl;
   }
   return cur_scope;
 }

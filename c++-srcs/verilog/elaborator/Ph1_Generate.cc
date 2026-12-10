@@ -36,8 +36,19 @@ ItemGen::phase1_generate(
 void
 Ph1_Generate::run()
 {
-  phase1_items(mParent, mAstItem.item_list());
-  phase2_decl(mParent, mAstItem.declhead_list());
+  phase1_items(parent(), mAstItem.item_list());
+  phase2_decl(parent(), mAstItem.declhead_list());
+}
+
+// @brief デバッグ用の名前を返す．
+std::string
+Ph1_Generate::name()
+{
+  std::ostringstream buf;
+  buf << "Ph1_Generate::run( "
+      << parent_str()
+      << " )";
+  return buf.str();
 }
 
 END_NAMESPACE_YM_VERILOG

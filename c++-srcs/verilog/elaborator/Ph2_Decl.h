@@ -19,7 +19,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief generate ブロック内の宣言要素の Phase2用ファンクタ
 //////////////////////////////////////////////////////////////////////
 class Ph2_Decl :
-  public ElbFunc
+  public ElbFunc1
 {
 public:
 
@@ -28,8 +28,7 @@ public:
     Elaborator& elab,                    ///< [in] 生成器
     const VlScope* parent,               ///< [in] 親のスコープ
     const AstDeclHeadList& ast_decl_list ///< [in] パース木の宣言要素リスト
-  ) : ElbFunc(elab),
-      mParent{parent},
+  ) : ElbFunc1(elab, parent),
       mAstDeclList{ast_decl_list}
   {
   }
@@ -50,11 +49,18 @@ public:
 
 private:
   //////////////////////////////////////////////////////////////////////
-  // データメンバ
+  // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
 
-  // 親のスコープ
-  const VlScope* mParent{nullptr};
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // データメンバ
+  //////////////////////////////////////////////////////////////////////
 
   // パース木の宣言要素リスト
   AstDeclHeadList mAstDeclList;

@@ -39,18 +39,6 @@
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-#define DOUT cerr
-
-const int debug_none       = 0x00000000;
-const int debug_find_scope = 0x00000010;
-const int debug_all        = 0xFFFFFFFF;
-
-#if 1
-const int debug = debug_none;
-#else
-const int debug = debug_all;
-#endif
-
 BEGIN_NONAMESPACE
 
 // mFuncDict 用のキー生成関数
@@ -87,11 +75,24 @@ Elaborator::~Elaborator()
 // @brief エラボレーションを行う．
 bool
 Elaborator::operator()(
-  const AstMgr& ast_mgr
+  const AstMgr& ast_mgr,
+  std::uint32_t debug
 )
 {
   if ( mDone ) {
     throw std::logic_error{"mDone"};
+  }
+
+  mDebug = debug;
+  { // ElbMgr のデバッグフラグを作る．
+    std::uint32_t elb_debug = 0;
+    if ( debug & DEBUG_FIND_SCOPE ) {
+      elb_debug |= ElbMgr::DEBUG_FIND;
+    }
+    if ( debug & DEBUG_OBJDICT ) {
+      elb_debug |= ElbMgr::DEBUG_ADD;
+    }
+    mElbMgr.set_debug(elb_debug);
   }
 
   auto& ast_udp_list = ast_mgr.udp_list();
@@ -225,7 +226,19 @@ Elaborator::operator()(
     // 追加用のリストと評価用のリストを分離している．
     auto func_list = std::move(mPhase1FuncList);
     for ( auto& func: func_list ) {
+      if ( debug_phase1() ) {
+	std::cerr << std::endl
+		  << func->name()
+		  << std::endl;
+      }
+
       func->run();
+
+      if ( debug_phase1() ) {
+	std::cerr << func->name()
+		  << " end"
+		  << std::endl;
+      }
     }
   }
 
@@ -249,7 +262,19 @@ Elaborator::operator()(
 		  "Phase 2 starts.");
 
   for ( auto& func: mPhase2FuncList ) {
+    if ( debug_phase2() ) {
+      std::cerr << std::endl
+		<< func->name()
+		<< std::endl;
+    }
+
     func->run();
+
+    if ( debug_phase2() ) {
+      std::cerr << func->name()
+		<< " end"
+		<< std::endl;
+    }
   }
 
   // Phase 3
@@ -260,7 +285,19 @@ Elaborator::operator()(
 		  "Phase 3 starts.");
 
   for ( auto& func: mPhase3FuncList ) {
+    if ( debug_phase3() ) {
+      std::cerr << std::endl
+		<< func->name()
+		<< std::endl;
+    }
+
     func->run();
+
+    if ( debug_phase3() ) {
+      std::cerr << func->name()
+		<< " end"
+		<< std::endl;
+    }
   }
 
   // ブロッキング代入とノンブロッキング代入の混在がないかチェックする．
@@ -333,9 +370,8 @@ Elaborator::find_constant_function(
   const std::string& name
 ) const
 {
-  auto h = mCfDict.find(parent, name);
-  if ( h != nullptr ) {
-    return h->taskfunc();
+  if ( mCfDict.count(name) > 0 ) {
+    return mCfDict.at(name);
   }
 
   return nullptr;

@@ -22,7 +22,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief continuous assignment を生成するクラス
 //////////////////////////////////////////////////////////////////////
 class Ph3_ContAssign :
-  public ElbFunc
+  public ElbFunc1
 {
 public:
 
@@ -31,8 +31,7 @@ public:
     Elaborator& elab,       ///< [in] 生成器
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstItem& ast_head ///< [in] パース木の continuous assignment ヘッダ
-  ) : ElbFunc(elab),
-      mParent{parent},
+  ) : ElbFunc1(elab, parent),
       mHead{ast_head}
   {
   }
@@ -63,14 +62,15 @@ private:
     ElbCaHead* ca_head                   ///< [in] ヘッダ
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////
   // データメンバ
   //////////////////////////////////////////////////////////////////////
-
-  // 親のスコープ
-  const VlScope* mParent{nullptr};
 
   // パース木のヘッダ
   AstItem mHead;

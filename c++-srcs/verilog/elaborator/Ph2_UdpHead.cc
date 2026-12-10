@@ -67,4 +67,17 @@ Ph2_UdpHead::check_inst(
   }
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph2_UdpHead::name()
+{
+  std::ostringstream buf;
+  buf << "Ph2_UdpHead::run( "
+      << parent_str()
+      << ", "
+      << mUdpDefn->def_name()
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

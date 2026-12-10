@@ -41,4 +41,19 @@ Ph3_NetDelay::run()
   mHead->set_delay(delay);
 }
 
+// @brief デバッグ用の名前を返す．
+std::string
+Ph3_NetDelay::name()
+{
+  auto parent = mHead->parent_scope();
+  std::ostringstream buf;
+  buf << "Ph3_NetDelay::run( "
+      << parent->full_name()
+      << " ["
+      << std::hex << reinterpret_cast<PtrIntType>(parent) << std::dec
+      << "]"
+      << " )";
+  return buf.str();
+}
+
 END_NAMESPACE_YM_VERILOG

@@ -49,6 +49,68 @@ public:
   void
   run() = 0;
 
+  /// @brief デバッグ用の名前を返す．
+  virtual
+  std::string
+  name() = 0;
+
+};
+
+
+//////////////////////////////////////////////////////////////////////
+/// @class ElbFunc1 ElbFunc1.h "ElbFunc1.h"
+/// @brief 親のスコープを持つ ElbFunc の派生クラス
+///
+/// ネーミングセンス最低
+//////////////////////////////////////////////////////////////////////
+class ElbFunc1 :
+  public ElbFunc
+{
+public:
+
+  /// @brief コンストラクタ
+  ElbFunc1(
+    Elaborator& elab,     ///< [in] 生成器
+    const VlScope* parent ///< [in] 親のスコープ
+  ) : ElbFunc(elab),
+      mParent{parent}
+  {
+  }
+
+  /// @brief デストラクタ
+  ~ElbFunc1() = default;
+
+
+public:
+  //////////////////////////////////////////////////////////////////////
+  // 外部インターフェイス
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief 親のスコープを返す．
+  const VlScope*
+  parent() const
+  {
+    return mParent;
+  }
+
+  /// @brief 親のスコープを表す文字列を返す．
+  ///
+  /// name() 内で用いる．
+  std::string
+  parent_str() const
+  {
+    return obj_str(mParent);
+  }
+
+
+private:
+  //////////////////////////////////////////////////////////////////////
+  // データメンバ
+  //////////////////////////////////////////////////////////////////////
+
+  // 親のスコープ
+  const VlScope* mParent{nullptr};
+
 };
 
 END_NAMESPACE_YM_VERILOG

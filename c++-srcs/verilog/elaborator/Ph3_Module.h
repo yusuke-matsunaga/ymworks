@@ -62,6 +62,10 @@ private:
     bool conn_by_name        ///< [in] 名前による結合の場合 true にする．
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////

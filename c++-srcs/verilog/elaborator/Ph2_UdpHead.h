@@ -66,6 +66,10 @@ private:
     const AstItem& ast_head ///< [in] パース木のインスタンス定義ヘッダ
   );
 
+  /// @brief デバッグ用の名前を返す．
+  std::string
+  name() override;
+
 
 private:
   //////////////////////////////////////////////////////////////////////
