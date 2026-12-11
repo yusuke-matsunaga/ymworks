@@ -1,0 +1,3410 @@
+<MODULE type = "Module">
+  <DefName type = "string">module_inst1</DefName>
+  <FullName type = "string">.module_inst1</FullName>
+  <Array type = "bool">false</Array>
+  <TopModule type = "bool">true</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">a</Name>
+    <Size type = "SizeType">4</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">a</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">b</Name>
+    <Size type = "SizeType">4</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">b</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">c</Name>
+    <Size type = "SizeType">4</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">c</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">3</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">4</Size>
+    <HighConn type = "null-pointer"></HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">a</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">b</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">c</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.tmp1</FullName>
+    <decl_id type = "SizeType">0</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.a</FullName>
+    <decl_id type = "SizeType">1</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.b</FullName>
+    <decl_id type = "SizeType">2</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.c</FullName>
+    <decl_id type = "SizeType">3</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.o</FullName>
+    <decl_id type = "SizeType">4</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">29</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">30</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">31</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">32</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">33</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1.<anonymous></FullName>
+    <decl_id type = "SizeType">34</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">4</Size>
+    <Module type = "string">.module_inst1</Module>
+    <Scope type = "string">.module_inst1</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">a</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">b</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">tmp1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">c</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">tmp1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">true</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">4</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Rhs>
+  </ContAssign>
+  <ModuleArray type = "ModuleArray">
+    <FullName type = "string">.module_inst1._inst1</FullName>
+    <Size type = "SizeType">4</Size>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </ModuleArray>
+  <ModuleArray type = "ModuleArray">
+    <FullName type = "string">.module_inst1._inst2</FullName>
+    <Size type = "SizeType">4</Size>
+    <LeftRange type = "int">3</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </ModuleArray>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst1[0]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst1</ModuleArray>
+  <Index type = "int">0</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[0].i1</FullName>
+    <decl_id type = "SizeType">5</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <Scope type = "string">.module_inst1._inst1[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[0].i2</FullName>
+    <decl_id type = "SizeType">6</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <Scope type = "string">.module_inst1._inst1[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[0].o</FullName>
+    <decl_id type = "SizeType">7</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[0]</Module>
+    <Scope type = "string">.module_inst1._inst1[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst1[0]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst1[1]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst1</ModuleArray>
+  <Index type = "int">1</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[1].i1</FullName>
+    <decl_id type = "SizeType">8</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <Scope type = "string">.module_inst1._inst1[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[1].i2</FullName>
+    <decl_id type = "SizeType">9</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <Scope type = "string">.module_inst1._inst1[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[1].o</FullName>
+    <decl_id type = "SizeType">10</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[1]</Module>
+    <Scope type = "string">.module_inst1._inst1[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst1[1]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst1[2]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst1</ModuleArray>
+  <Index type = "int">2</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[2].i1</FullName>
+    <decl_id type = "SizeType">11</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <Scope type = "string">.module_inst1._inst1[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[2].i2</FullName>
+    <decl_id type = "SizeType">12</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <Scope type = "string">.module_inst1._inst1[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[2].o</FullName>
+    <decl_id type = "SizeType">13</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[2]</Module>
+    <Scope type = "string">.module_inst1._inst1[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst1[2]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst1[3]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst1</ModuleArray>
+  <Index type = "int">3</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[3].i1</FullName>
+    <decl_id type = "SizeType">14</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <Scope type = "string">.module_inst1._inst1[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[3].i2</FullName>
+    <decl_id type = "SizeType">15</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <Scope type = "string">.module_inst1._inst1[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst1[3].o</FullName>
+    <decl_id type = "SizeType">16</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst1[3]</Module>
+    <Scope type = "string">.module_inst1._inst1[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst1[3]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst2[0]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst2</ModuleArray>
+  <Index type = "int">0</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">0</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[0].i1</FullName>
+    <decl_id type = "SizeType">17</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <Scope type = "string">.module_inst1._inst2[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[0].i2</FullName>
+    <decl_id type = "SizeType">18</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <Scope type = "string">.module_inst1._inst2[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[0].o</FullName>
+    <decl_id type = "SizeType">19</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[0]</Module>
+    <Scope type = "string">.module_inst1._inst2[0]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst2[0]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst2[1]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst2</ModuleArray>
+  <Index type = "int">1</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">1</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[1].i1</FullName>
+    <decl_id type = "SizeType">20</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <Scope type = "string">.module_inst1._inst2[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[1].i2</FullName>
+    <decl_id type = "SizeType">21</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <Scope type = "string">.module_inst1._inst2[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[1].o</FullName>
+    <decl_id type = "SizeType">22</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[1]</Module>
+    <Scope type = "string">.module_inst1._inst2[1]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst2[1]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst2[2]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst2</ModuleArray>
+  <Index type = "int">2</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">2</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[2].i1</FullName>
+    <decl_id type = "SizeType">23</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <Scope type = "string">.module_inst1._inst2[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[2].i2</FullName>
+    <decl_id type = "SizeType">24</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <Scope type = "string">.module_inst1._inst2[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[2].o</FullName>
+    <decl_id type = "SizeType">25</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[2]</Module>
+    <Scope type = "string">.module_inst1._inst2[2]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst2[2]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>
+<MODULE type = "Module">
+  <DefName type = "string">and2</DefName>
+  <FullName type = "string">.module_inst1._inst2[3]</FullName>
+  <Array type = "bool">true</Array>
+  <ModuleArray type = "string">.module_inst1._inst2</ModuleArray>
+  <Index type = "int">3</Index>
+  <TopModule type = "bool">false</TopModule>
+  <CellInstance type = "bool">false</CellInstance>
+  <Protected type = "bool">false</Protected>
+  <DefNetType type = "net_type">wire</DefNetType>
+  <UnconnDrive type = "unconn_drive">high-Z</UnconnDrive>
+  <DefDelayMode type = "def_delay_mode">none</DefDelayMode>
+  <DefDecayTime type = "int">-1</DefDecayTime>
+  <Config type = "string"></Config>
+  <Library type = "string"></Library>
+  <Cell type = "string"></Cell>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">0</PortIndex>
+    <Name type = "string">i1</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i1</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Input</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">1</PortIndex>
+    <Name type = "string">i2</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">i2</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <Port type = "Port">
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <ConnByName type = "bool">false</ConnByName>
+    <Direction type = "vpiDirection">Output</Direction>
+    <ExplicitName type = "bool">true</ExplicitName>
+    <PortIndex type = "SizeType">2</PortIndex>
+    <Name type = "string">o</Name>
+    <Size type = "SizeType">1</Size>
+    <HighConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string"></Decl>
+      <SelectType type = "SelectType">CONST</SelectType>
+      <BitOffset type = "SizeType">3</BitOffset>
+    </HighConn>
+    <LowConn type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </LowConn>
+  </Port>
+  <IODecl type = "Input">
+    <Name type = "string">i1</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Input">
+    <Name type = "string">i2</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <IODecl type = "Output">
+    <Name type = "string">o</Name>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </IODecl>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[3].i1</FullName>
+    <decl_id type = "SizeType">26</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <Scope type = "string">.module_inst1._inst2[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[3].i2</FullName>
+    <decl_id type = "SizeType">27</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <Scope type = "string">.module_inst1._inst2[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <Net type = "Net">
+    <FullName type = "string">.module_inst1._inst2[3].o</FullName>
+    <decl_id type = "SizeType">28</decl_id>
+    <Signed type = "bool">false</Signed>
+    <Size type = "SizeType">1</Size>
+    <Module type = "string">.module_inst1._inst2[3]</Module>
+    <Scope type = "string">.module_inst1._inst2[3]</Scope>
+    <Delay type = "null-pointer"></Delay>
+    <LeftRange type = "int">0</LeftRange>
+    <RightRange type = "int">0</RightRange>
+  </Net>
+  <ContAssign type = "ContAssign">
+    <NetDeclAssign type = "bool">false</NetDeclAssign>
+    <vpiModule type = "string">.module_inst1._inst2[3]</vpiModule>
+    <Delay type = "null-pointer"></Delay>
+    <Lhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">PRIMARY</ExprType>
+      <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+      <Decl type = "string">o</Decl>
+      <SelectType type = "SelectType">NONE</SelectType>
+    </Lhs>
+    <Rhs type = "Expr">
+      <ValueType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ValueType>
+      <ReqType type = "VlValueType">
+        <is_no_type() type = "bool">false</is_no_type()>
+        <is_int_type() type = "bool">false</is_int_type()>
+        <is_time_type() type = "bool">false</is_time_type()>
+        <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+        <is_real_type() type = "bool">false</is_real_type()>
+        <is_signed() type = "bool">false</is_signed()>
+        <size type = "SizeType">1</size>
+      </ReqType>
+      <ExprType type = "ExprType">OPERATION</ExprType>
+      <OpType type = "vpiOpType">vpiBitAndOp</OpType>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i1</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+      <Operand type = "Expr">
+        <ValueType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ValueType>
+        <ReqType type = "VlValueType">
+          <is_no_type() type = "bool">false</is_no_type()>
+          <is_int_type() type = "bool">false</is_int_type()>
+          <is_time_type() type = "bool">false</is_time_type()>
+          <is_bitvector_type() type = "bool">true</is_bitvector_type()>
+          <is_real_type() type = "bool">false</is_real_type()>
+          <is_signed() type = "bool">false</is_signed()>
+          <size type = "SizeType">1</size>
+        </ReqType>
+        <ExprType type = "ExprType">PRIMARY</ExprType>
+        <PrimaryType type = "PrimaryType">DECL</PrimaryType>
+        <Decl type = "string">i2</Decl>
+        <SelectType type = "SelectType">NONE</SelectType>
+      </Operand>
+    </Rhs>
+  </ContAssign>
+</MODULE>

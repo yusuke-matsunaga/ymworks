@@ -10,6 +10,7 @@
 
 #include <gtest/gtest.h>
 #include "ym/vl/VlMgr.h"
+#include "ym/vl/VlDumper.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -40,43 +41,52 @@ public:
     const std::string& src_filename,         ///< [in] Verilog-HDL のファイル名
     const std::string& ref_filename,         ///< [in] VlDumper の結果の参照ファイル
     const ClibCellLibrary& cell_library = {} ///< [in] セルライブラリ
-  );
-
-  void
-  dump(
-    const std::string& src_filename, ///< [in] Verilog-HDL のファイル名
-    std::ostream& s                  ///< [in] 出力ストリーム
   )
   {
-    dump(src_filename, {}, s);
+    // 内容をダンプする．
+    std::ostringstream buf;
+    dump(src_filename, buf, cell_library);
+
+    // ダンプ結果が期待値と等しいか調べる．
+    auto data = buf.str();
+    std::ifstream ref_fs(ref_filename);
+    ASSERT_TRUE( ref_fs );
+    auto ref_data = std::string((std::istreambuf_iterator<char>(ref_fs)),
+				std::istreambuf_iterator<char>());
+    EXPECT_EQ( ref_data, data );
   }
 
   void
   dump(
-    const std::string& src_filename,     ///< [in] Verilog-HDL のファイル名
-    const ClibCellLibrary& cell_library, ///< [in] セルライブラリ
-    std::ostream& s                      ///< [in] 出力ストリーム
-  );
-
-  void
-  dump(
-    const std::string& src_filename, ///< [in] Verilog-HDL のファイル名
-    const std::string& dst_filename  ///< [in] VlDumper の結果の出力ファイル
+    const std::string& src_filename,         ///< [in] Verilog-HDL のファイル名
+    std::ostream& s,                         ///< [in] 出力ストリーム
+    const ClibCellLibrary& cell_library = {} ///< [in] セルライブラリ
   )
   {
-    dump(src_filename, {}, dst_filename);
+    // ファイルを読み込む．
+    auto r = vlmgr.read_file(src_filename);
+    ASSERT_TRUE( r );
+
+    // 実体化する．
+    auto nerr = vlmgr.elaborate(cell_library);
+    ASSERT_TRUE( nerr == 0 );
+
+    // 内容をダンプする．
+    VlDumper dumper(s);
+    dumper.disable_nullptr_suppress_mode();
+    dumper(vlmgr);
   }
 
   void
   dump(
-    const std::string& src_filename,     ///< [in] Verilog-HDL のファイル名
-    const ClibCellLibrary& cell_library, ///< [in] セルライブラリ
-    const std::string& dst_filename      ///< [in] VlDumper の結果の出力ファイル
+    const std::string& src_filename,         ///< [in] Verilog-HDL のファイル名
+    const std::string& dst_filename,         ///< [in] VlDumper の結果の出力ファイル
+    const ClibCellLibrary& cell_library = {} ///< [in] セルライブラリ
   )
   {
     std::ofstream ofs{dst_filename};
     ASSERT_TRUE( ofs );
-    dump(src_filename, cell_library, ofs);
+    dump(src_filename, ofs, cell_library);
   }
 
 

@@ -218,4 +218,22 @@ TEST_F(ElaboratorTest, elb_instarray1)
   check(src_filename, ref_filename, library);
 }
 
+TEST_F(ElaboratorTest, elb_module_inst1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "module_inst1.v";
+  auto ref_filename = data_dir / "module_inst1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
+TEST_F(ElaboratorTest, elb_modulearray_inst1)
+{
+  auto data_dir = std::filesystem::path{DATA_DIR} / "verilog";
+  auto src_filename = data_dir / "modulearray_inst1.v";
+  auto ref_filename = data_dir / "modulearray_inst1.vldump";
+
+  check(src_filename, ref_filename);
+}
+
 END_NAMESPACE_YM_VERILOG
