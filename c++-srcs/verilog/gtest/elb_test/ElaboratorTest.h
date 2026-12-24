@@ -43,6 +43,11 @@ public:
     const ClibCellLibrary& cell_library = {} ///< [in] セルライブラリ
   )
   {
+    if ( dump_mode ) {
+      dump(src_filename, ref_filename, cell_library);
+      return;
+    }
+
     // 内容をダンプする．
     std::ostringstream buf;
     dump(src_filename, buf, cell_library);
@@ -96,6 +101,8 @@ public:
   //////////////////////////////////////////////////////////////////////
 
   VlMgr vlmgr;
+
+  bool dump_mode{false};
 
 };
 

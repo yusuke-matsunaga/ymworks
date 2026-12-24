@@ -122,6 +122,40 @@ EiPrimaryExprBase::is_primary() const
   return true;
 }
 
+// @brief 左辺式の時に true を返す．
+bool
+EiPrimaryExprBase::is_lhs() const
+{
+  return true;
+}
+
+// @brief 要素数を返す．
+SizeType
+EiPrimaryExprBase::lhs_elem_num() const
+{
+  return 1;
+}
+
+// @brief 要素を返す．
+const VlExpr*
+EiPrimaryExprBase::lhs_elem(
+  SizeType index
+) const
+{
+  if ( index != 0 ) {
+    throw std::out_of_range{"EiPrimaryExprBase::lhs_elem(index): index is out of range"};
+  }
+  return this;
+}
+
+// @brief 要素のリストを返す．
+std::vector<const VlExpr*>
+EiPrimaryExprBase::lhs_elem_list() const
+{
+  std::vector<const VlExpr*> ans_list{this};
+  return ans_list;
+}
+
 // @brief 要求される式の型を計算してセットする．
 void
 EiPrimaryExprBase::_set_reqsize(

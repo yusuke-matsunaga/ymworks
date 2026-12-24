@@ -9,6 +9,7 @@
 /// All rights reserved.
 
 #include "ym/verilog.h"
+#include "ym/vl/VlPort.h"
 #include "ElbFunc.h"
 
 
@@ -21,15 +22,6 @@ BEGIN_NAMESPACE_YM_VERILOG
 class Ph2_Module :
   public ElbFunc
 {
-public:
-
-  /// @brief ポート参照式の生成結果
-  struct PortRefOut {
-    ElbPrimary primary; ///< プライマリ
-    VpiDir dir;         ///< 方向
-  };
-
-
 public:
 
   /// @brief コンストラクタ
@@ -69,7 +61,7 @@ private:
   );
 
   /// @brief ポート参照式の生成を行う．
-  PortRefOut
+  VlPort::Elem
   instantiate_portref(
     const AstExpr& ast_portref ///< [in] パース木の portref 定義
   );

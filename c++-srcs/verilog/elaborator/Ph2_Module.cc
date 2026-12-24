@@ -77,46 +77,20 @@ Ph2_Module::instantiate_ports(
   for ( auto ast_port: ast_port_list ) {
     // 内側の接続と向きを作る．
     auto n = ast_port.portref_list().size();
-    if ( n == 0 ) {
-      // 空のポートの場合
-      mModule->add_port(FileRegion{}, nullptr, nullptr, VpiDir::NoDirection);
+    std::vector<VlPort::Elem> elem_list;
+    elem_list.reserve(n);
+    for ( auto ast_expr: ast_port.portref_list() ) {
+      auto port_elem = instantiate_portref(ast_expr);
+      elem_list.push_back(port_elem);
     }
-    else if ( n == 1 ) {
-      // 単一の要素の場合
-      auto ast_expr = ast_port.portref_list().front();
-      auto portref = instantiate_portref(ast_expr);
-      auto low_conn = elb_mgr().new_Primary(portref.primary);
-      auto dir = portref.dir;
-      mModule->add_port(ast_port.file_region(),
-		       ast_port.ext_name(),
-		       low_conn, dir);
-    }
-    else if ( n > 1 ) {
-      // 複数要素の結合の場合
-      std::vector<const VlExpr*> expr_list;
-      expr_list.reserve(n);
-      VpiDir dir = VpiDir::NoDirection;
-      for ( auto ast_expr: ast_port.portref_list() ) {
-	auto portref = instantiate_portref(ast_expr);
-	auto primary = elb_mgr().new_Primary(portref.primary);
-	expr_list.push_back(primary);
-	if ( dir == VpiDir::NoDirection ) {
-	  dir = portref.dir;
-	}
-	else if ( dir != portref.dir ) {
-	  dir = VpiDir::MixedIO;
-	}
-      }
-      auto low_conn = elb_mgr().new_Lhs(expr_list);
-      mModule->add_port(ast_port.file_region(),
-		       ast_port.ext_name(),
-		       low_conn, dir);
-    }
+    mModule->add_port(ast_port.file_region(),
+		      ast_port.ext_name(),
+		      elem_list);
   }
 }
 
 // @brief ポート参照式の生成を行う．
-Ph2_Module::PortRefOut
+VlPort::Elem
 Ph2_Module::instantiate_portref(
   const AstExpr& ast_expr
 )
@@ -154,8 +128,9 @@ Ph2_Module::instantiate_portref(
   auto decl_ref = ElbDeclRef(decl);
   auto selecter = instantiate_selecter(ast_expr, decl);
   auto primary = ElbPrimary(ast_expr, decl_ref, selecter);
+  auto expr = elb_mgr().new_Primary(primary);
   auto dir = io_decl->direction();
-  return PortRefOut{primary, dir};
+  return VlPort::Elem{expr, dir};
 }
 
 // @brief ポート参照式のビット/部分選択子を作る．
@@ -248,8 +223,8 @@ Ph2_Module::instantiate_ports(
 
       auto loc = ast_ioitem.file_region();
       auto low_conn = elb_mgr().new_Primary(loc, decl);
-      mModule->add_port(loc, ast_ioitem.name(),
-			low_conn, dir);
+      auto elem = VlPort::Elem{low_conn, dir};
+      mModule->add_port(loc, ast_ioitem.name(), {elem});
     }
   }
 }

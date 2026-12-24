@@ -10,6 +10,7 @@
 
 #include "ym/verilog.h"
 #include "ym/vl/VlFwd.h"
+#include "ym/vl/VlPort.h"
 #include "ym/FileRegion.h"
 
 
@@ -150,6 +151,13 @@ public:
   put(
     const char* label, ///< [in] ラベル
     const VlPort* port ///< [in] オブジェクト
+  );
+
+  /// @brief port 要素の内容を出力する関数
+  void
+  put(
+    const char* label, ///< [in] ラベル
+    const VlPort::Elem& elem ///< [in] オブジェクト
   );
 
   /// @brief 宣言要素の内容を出力する関数

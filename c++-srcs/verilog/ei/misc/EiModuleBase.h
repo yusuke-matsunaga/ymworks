@@ -187,10 +187,9 @@ public:
   /// @brief 名前付きポートを追加する．
   void
   add_port(
-    const FileRegion& loc,  ///< [in] ファイル位置
-    const char* name,       ///< [in] 名前
-    const VlExpr* low_conn, ///< [in] 下位の接続
-    VpiDir dir              ///< [in] 向き
+    const FileRegion& loc,                     ///< [in] ファイル位置
+    const char* name,                          ///< [in] 名前
+    const std::vector<VlPort::Elem>& elem_list ///< [in] 下位の接続要素のリスト
   ) override;
 
   /// @brief ポートの high_conn を接続する．
@@ -222,17 +221,6 @@ private:
   //////////////////////////////////////////////////////////////////////
   // 内部で用いられる関数
   //////////////////////////////////////////////////////////////////////
-
-  /// @brief add_port() の共通処理
-  void
-  add_port_sub(
-    std::function<EiPort*(SizeType)> new_func
-  )
-  {
-    auto port_index = mPortList.size();
-    auto port = new_func(port_index);
-    mPortList.push_back(std::unique_ptr<EiPort>(port));
-  }
 
 
 private:

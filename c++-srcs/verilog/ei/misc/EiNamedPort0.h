@@ -1,42 +1,40 @@
-﻿#ifndef EINAMEDPORT_H
-#define EINAMEDPORT_H
+﻿#ifndef EINAMEDPORT0_H
+#define EINAMEDPORT0_H
 
-/// @file EiNamedPort.h
-/// @brief EiNamedPort のヘッダファイル
+/// @file EiNamedPort0.h
+/// @brief EiNamedPort0 のヘッダファイル
 /// @author Yusuke Matsunaga (松永 裕介)
 ///
 /// Copyright (C) 2025 Yusuke Matsunaga
 /// All rights reserved.
 
-#include "EiPort.h"
+#include "EiPort0.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
 
 //////////////////////////////////////////////////////////////////////
-/// @class EiNamedPort EiNamedPort.h "EiNamedPort.h"
-/// @brief 名前を持つ EiPort
+/// @class EiNamedPort0 EiNamedPort0.h "EiNamedPort0.h"
+/// @brief 名前を持つ EiPort0
 //////////////////////////////////////////////////////////////////////
-class EiNamedPort :
-  public EiPort
+class EiNamedPort0 :
+  public EiPort0
 {
 public:
 
   /// @brief コンストラクタ
-  EiNamedPort(
+  EiNamedPort0(
     const FileRegion& loc,  ///< [in] ファイル位置
     const VlModule* parent, ///< [in] 親のモジュール
     const char* name,       ///< [in] 名前
-    SizeType index,         ///< [in] ポート番号
-    const VlExpr* low_conn, ///< [in] 下位の接続
-    VpiDir dir              ///< [in] 向き
-  ) : EiPort(loc, parent, index, low_conn, dir),
+    SizeType index          ///< [in] ポート番号
+  ) : EiPort0(loc, parent, index),
       mName{name}
   {
   }
 
   /// @brief デストラクタ
-  ~EiNamedPort() {}
+  ~EiNamedPort0() {}
 
 
 public:
@@ -66,4 +64,4 @@ private:
 
 END_NAMESPACE_YM_VERILOG
 
-#endif // EINAMEDPORT_H
+#endif // EINAMEDPORT0_H

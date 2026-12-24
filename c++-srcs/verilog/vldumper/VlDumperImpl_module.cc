@@ -9,7 +9,6 @@
 #include "VlDumperImpl.h"
 #include "ym/vl/VlMgr.h"
 #include "ym/vl/VlModule.h"
-#include "ym/vl/VlPort.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -162,7 +161,25 @@ VlDumperImpl::put(
   put("Size", port->bit_size() );
 
   put("HighConn", port->high_conn());
-  put("LowConn",  port->low_conn() );
+  auto n = port->elem_num();
+  for ( SizeType i = 0; i < n; ++ i ) {
+    std::ostringstream buf;
+    buf << "Elem#" << i;
+    put(buf.str().c_str(), port->elem(i));
+  }
+}
+
+// @brief port 要素の内容を出力する関数
+void
+VlDumperImpl::put(
+  const char* label,
+  const VlPort::Elem& elem
+)
+{
+  VlDumpHeader x(this, label, "PortElem");
+
+  put("low_conn", elem.low_conn);
+  put("direction", elem.direction);
 }
 
 END_NAMESPACE_YM_VERILOG

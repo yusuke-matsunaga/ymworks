@@ -10,7 +10,6 @@
 #include "EiModule.h"
 #include "EiModuleArray.h"
 #include "EiPort.h"
-#include "EiNamedPort.h"
 #include "ym/vl/VlIODecl.h"
 
 
@@ -421,20 +420,13 @@ void
 EiModuleBase::add_port(
   const FileRegion& loc,
   const char* name,
-  const VlExpr* low_conn,
-  VpiDir dir
+  const std::vector<VlPort::Elem>& elem_list
 )
 {
-  add_port_sub([&](SizeType port_index) -> EiPort* {
-    if ( name == nullptr ) {
-      return new EiPort(loc, this, port_index,
-			low_conn, dir);
-    }
-    else {
-      return new EiNamedPort(loc, this, name, port_index,
-			     low_conn, dir);
-    }
-  });
+  auto port_index = mPortList.size();
+  auto port = EiPort::new_port(loc, this, name,
+			       port_index, elem_list);
+  mPortList.push_back(std::unique_ptr<EiPort>(port));
 }
 
 // @brief ポートの high_conn を接続する．

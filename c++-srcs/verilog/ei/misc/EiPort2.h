@@ -8,7 +8,7 @@
 /// Copyright (C) 2025 Yusuke Matsunaga
 /// All rights reserved.
 
-#include "EiPortBase.h"
+#include "EiPort.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -18,19 +18,18 @@ BEGIN_NAMESPACE_YM_VERILOG
 /// @brief low_conn が複数要素の連結の EiPort
 //////////////////////////////////////////////////////////////////////
 class EiPort2 :
-  public EiPortBase
+  public EiPort
 {
 public:
 
   /// @brief コンストラクタ
   EiPort2(
-    const FileRegion& loc,                      ///< [in] ファイル位置
-    const VlModule* parent,                     ///< [in] 親のモジュール
-    SizeType index,                             ///< [in] ポート番号
-    const std::vector<const VlExpr*>& low_conn, ///< [in] 下位の接続
-    VpiDir dir                                  ///< [in] 向き
-  ) : EiPortBase(loc, parent, index, dir),
-      mLowConn{low_conn}
+    const FileRegion& loc,             ///< [in] ファイル位置
+    const VlModule* parent,            ///< [in] 親のモジュール
+    SizeType index,                    ///< [in] ポート番号
+    const std::vector<Elem>& elem_list ///< [in] 下位の接続
+  ) : EiPort(loc, parent, index),
+      mElemList{elem_list}
   {
   }
 
@@ -43,18 +42,22 @@ public:
   // VlPort の仮想関数
   //////////////////////////////////////////////////////////////////////
 
+  /// @brief 入出力の区別を得る．
+  VpiDir
+  direction() const override;
+
   /// @brief ビット幅を返す．
   SizeType
   bit_size() const override;
 
-  /// @brief 下位の接続の要素数を返す．
+  /// @brief 要素数を返す．
   SizeType
-  low_conn_size() const override;
+  elem_num() const override;
 
-  /// @brief 下位の接続先を返す．
-  const VlExpr*
-  low_conn(
-    SizeType index ///< [in] インデックス ( 0 <= index < low_conn_size() )
+  /// @breif 要素を返す．
+  const Elem&
+  elem(
+    SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
   ) const override;
 
 
@@ -63,8 +66,8 @@ private:
   // データメンバ
   //////////////////////////////////////////////////////////////////////
 
-  // 下位の接続先
-  std::vector<const VlExpr*> mLowConn;
+  // 下位の接続を表す要素のリスト
+  std::vector<Elem> mElemList;
 
 };
 

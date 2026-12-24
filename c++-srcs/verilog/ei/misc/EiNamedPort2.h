@@ -24,13 +24,12 @@ public:
 
   /// @brief コンストラクタ
   EiNamedPort2(
-    const FileRegion& loc,                      ///< [in] ファイル位置
-    const VlModule* parent,                     ///< [in] 親のモジュール
-    const char* name,                           ///< [in] 名前
-    SizeType index,                             ///< [in] ポート番号
-    const std::vector<const VlExpr*>& low_conn, ///< [in] 下位の接続
-    VpiDir dir                                  ///< [in] 向き
-  ) : EiPort2(loc, parent, index, low_conn, dir),
+    const FileRegion& loc,             ///< [in] ファイル位置
+    const VlModule* parent,            ///< [in] 親のモジュール
+    const char* name,                  ///< [in] 名前
+    SizeType index,                    ///< [in] ポート番号
+    const std::vector<Elem>& elem_list ///< [in] 下位の接続
+  ) : EiPort2(loc, parent, index, elem_list),
       mName{name}
   {
   }

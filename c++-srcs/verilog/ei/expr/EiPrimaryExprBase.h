@@ -46,6 +46,24 @@ public:
   bool
   is_primary() const override;
 
+  /// @brief 左辺式の時に true を返す．
+  bool
+  is_lhs() const override;
+
+  /// @brief 要素数を返す．
+  SizeType
+  lhs_elem_num() const override;
+
+  /// @brief 要素を返す．
+  const VlExpr*
+  lhs_elem(
+    SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
+  ) const override;
+
+  /// @brief 要素のリストを返す．
+  std::vector<const VlExpr*>
+  lhs_elem_list() const override;
+
 
 public:
   //////////////////////////////////////////////////////////////////////

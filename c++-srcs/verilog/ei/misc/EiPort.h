@@ -23,17 +23,32 @@ class EiPort :
 {
 public:
 
+  /// @brief オブジェクトを作るクラス関数
+  ///
+  /// 実際には名前の有無と要素数で異なる派生クラスを作る．
+  static
+  EiPort*
+  new_port(
+    const FileRegion& loc,                     ///< [in] ファイル位置
+    const VlModule* parent,                    ///< [in] 親のモジュール
+    const char* name,                          ///< [in] 名前
+    SizeType index,                            ///< [in] ポート番号
+    const std::vector<VlPort::Elem>& elem_list ///< [in] 要素のリスト
+  );
+
   /// @brief コンストラクタ
   EiPort(
     const FileRegion& loc,  ///< [in] ファイル位置
     const VlModule* parent, ///< [in] 親のモジュール
-    SizeType index,         ///< [in] ポート番号
-    const VlExpr* low_conn, ///< [in] 下位の接続
-    VpiDir dir              ///< [in] 向き
-  );
+    SizeType index          ///< [in] ポート番号
+  ) : mFileRegion{loc},
+      mModule{parent},
+      mChunk{index << 1}
+  {
+  }
 
   /// @brief デストラクタ
-  ~EiPort() {}
+  ~EiPort() = default;
 
 
 public:
@@ -54,14 +69,6 @@ public:
   //////////////////////////////////////////////////////////////////////
   // VlPort の仮想関数
   //////////////////////////////////////////////////////////////////////
-
-  /// @brief 入出力の区別を得る．
-  VpiDir
-  direction() const override;
-
-  /// @brief ビット幅を返す．
-  SizeType
-  bit_size() const override;
 
   /// @brief 名前による接続を持つとき true を返す．
   bool
@@ -87,10 +94,6 @@ public:
   const VlExpr*
   high_conn() const override;
 
-  /// @brief 下位の接続先を返す．
-  const VlExpr*
-  low_conn() const override;
-
 
 public:
   //////////////////////////////////////////////////////////////////////
@@ -114,19 +117,15 @@ private:
   FileRegion mFileRegion;
 
   // 親のモジュール
-  const VlModule* mModule;
+  const VlModule* mModule{nullptr};
 
-  // ポート番号 + 向き + conn_by_name の情報をパックした変数
+  // ポート番号 + conn_by_name の情報をパックした変数
   //     0: conn_by_name フラグ
-  //  1- 2: 向き(NoDirectionは使わない)
-  //  3-63: インデックス
+  //  1-63: ポート番号
   std::uint64_t mChunk{0};
 
   // 上位の接続先
-  const VlExpr* mHighConn;
-
-  // 下位の接続先
-  const VlExpr* mLowConn;
+  const VlExpr* mHighConn{nullptr};
 
 };
 

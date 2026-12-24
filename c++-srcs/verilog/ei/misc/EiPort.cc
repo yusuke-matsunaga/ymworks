@@ -6,8 +6,12 @@
 /// Copyright (C) 2025 Yusuke Matsunaga
 /// All rights reserved.
 
-#include "EiPort.h"
-#include "EiNamedPort.h"
+#include "EiPort0.h"
+#include "EiPort1.h"
+#include "EiPort2.h"
+#include "EiNamedPort0.h"
+#include "EiNamedPort1.h"
+#include "EiNamedPort2.h"
 #include "ym/vl/AstPort.h"
 #include "ym/vl/VlExpr.h"
 
@@ -18,25 +22,36 @@ BEGIN_NAMESPACE_YM_VERILOG
 // クラス EiPort
 //////////////////////////////////////////////////////////////////////
 
-// @brief コンストラクタ
-EiPort::EiPort(
+// @brief オブジェクトを作るクラス関数
+EiPort*
+EiPort::new_port(
   const FileRegion& loc,
-  const VlModule* module,
+  const VlModule* parent,
+  const char* name,
   SizeType index,
-  const VlExpr* low_conn,
-  VpiDir dir
-) : mFileRegion{loc},
-    mModule{module},
-    mHighConn{nullptr},
-    mLowConn{low_conn}
+  const std::vector<VlPort::Elem>& elem_list
+)
 {
-  mChunk = (index << 3);
-  switch ( dir ) {
-  case VpiDir::Input:       mChunk |= 0; break;
-  case VpiDir::Output:      mChunk |= 2; break;
-  case VpiDir::Inout:       mChunk |= 4; break;
-  case VpiDir::MixedIO:     mChunk |= 6; break;
-  case VpiDir::NoDirection: mChunk |= 0; break;
+  auto n = elem_list.size();
+  if ( name == nullptr ) {
+    if ( n == 0 ) {
+      return new EiPort0(loc, parent, index);
+    }
+    if (n == 1 ) {
+      auto& elem = elem_list.front();
+      return new EiPort1(loc, parent, index, elem);
+    }
+    return new EiPort2(loc, parent, index, elem_list);
+  }
+  else {
+    if ( n == 0 ) {
+      return new EiNamedPort0(loc, parent, name, index);
+    }
+    if ( n == 1) {
+      auto& elem = elem_list.front();
+      return new EiNamedPort1(loc, parent, name, index, elem);
+    }
+    return new EiNamedPort2(loc, parent, name, index, elem_list);
   }
 }
 
@@ -52,28 +67,6 @@ FileRegion
 EiPort::file_region() const
 {
   return mFileRegion;
-}
-
-// @brief 入出力の区別を得る．
-VpiDir
-EiPort::direction() const
-{
-  auto val = (mChunk >> 1) & 3;
-  switch ( val ) {
-  case 0: return VpiDir::Input;
-  case 1: return VpiDir::Output;
-  case 2: return VpiDir::Inout;
-  case 3: return VpiDir::MixedIO;
-  }
-  // ダミー
-  return VpiDir::NoDirection;
-}
-
-// @brief ビット幅を返す．
-SizeType
-EiPort::bit_size() const
-{
-  return mLowConn->bit_size();
 }
 
 // @brief 名前による接続を持つとき true を返す．
@@ -108,7 +101,7 @@ EiPort::module() const
 SizeType
 EiPort::port_index() const
 {
-  return mChunk >> 3;
+  return mChunk >> 1;
 }
 
 // @brief 上位の接続先を返す(入力ポート用)．
@@ -116,13 +109,6 @@ const VlExpr*
 EiPort::high_conn() const
 {
   return mHighConn;
-}
-
-// @brief 下位の接続先を返す．
-const VlExpr*
-EiPort::low_conn() const
-{
-  return mLowConn;
 }
 
 // @brief high_conn を接続する．
@@ -140,19 +126,182 @@ EiPort::set_high_conn(
 
 
 //////////////////////////////////////////////////////////////////////
-// クラス EiNamedPort
+// クラス EiPort0
+//////////////////////////////////////////////////////////////////////
+
+// @brief 入出力の区別を得る．
+VpiDir
+EiPort0::direction() const
+{
+  return VpiDir::NoDirection;
+}
+
+// @brief ビット幅を返す．
+SizeType
+EiPort0::bit_size() const
+{
+  return 0;
+}
+
+// @brief 要素数を返す．
+SizeType
+EiPort0::elem_num() const
+{
+  return 0;
+}
+
+// @breif 要素を返す．
+const VlPort::Elem&
+EiPort0::elem(
+  SizeType index
+) const
+{
+  throw std::out_of_range{"EiPort0::elem(index): index is out of range"};
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// クラス EiPort1
+//////////////////////////////////////////////////////////////////////
+
+// @brief 入出力の区別を得る．
+VpiDir
+EiPort1::direction() const
+{
+  return mElem.direction;
+}
+
+// @brief ビット幅を返す．
+SizeType
+EiPort1::bit_size() const
+{
+  return mElem.low_conn->bit_size();
+}
+
+// @brief 要素数を返す．
+SizeType
+EiPort1::elem_num() const
+{
+  return 1;
+}
+
+// @breif 要素を返す．
+const VlPort::Elem&
+EiPort1::elem(
+  SizeType index
+) const
+{
+  if ( index != 0 ) {
+    throw std::out_of_range{"EiPort1::elem(index): index is out of range"};
+  }
+  return mElem;
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// クラス EiPort2
+//////////////////////////////////////////////////////////////////////
+
+// @brief 入出力の区別を得る．
+VpiDir
+EiPort2::direction() const
+{
+  VpiDir dir = VpiDir::NoDirection;
+  for ( auto& elem: mElemList ) {
+    auto dir1 = elem.direction;
+    if ( dir == VpiDir::NoDirection ) {
+      dir = dir1;
+    }
+    else if ( dir != dir1 ) {
+      dir = VpiDir::MixedIO;
+    }
+  }
+  return dir;
+}
+
+// @brief ビット幅を返す．
+SizeType
+EiPort2::bit_size() const
+{
+  SizeType size = 0;
+  for ( auto& elem: mElemList ) {
+    size += elem.low_conn->bit_size();
+  }
+  return size;
+}
+
+// @brief 要素数を返す．
+SizeType
+EiPort2::elem_num() const
+{
+  return mElemList.size();
+}
+
+// @breif 要素を返す．
+const VlPort::Elem&
+EiPort2::elem(
+  SizeType index
+) const
+{
+  if ( index >= elem_num() ) {
+    throw std::logic_error{"EiPort2::elem(index): index is out of range"};
+  }
+  return mElemList[index];
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// クラス EiNamedPort0
 //////////////////////////////////////////////////////////////////////
 
 // @brief 明示的に名前がついているとき true を返す．
 bool
-EiNamedPort::has_explicit_name() const
+EiNamedPort0::has_explicit_name() const
 {
   return true;
 }
 
 // @brief 名前を返す．
 std::string
-EiNamedPort::name() const
+EiNamedPort0::name() const
+{
+  return mName;
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// クラス EiNamedPort1
+//////////////////////////////////////////////////////////////////////
+
+// @brief 明示的に名前がついているとき true を返す．
+bool
+EiNamedPort1::has_explicit_name() const
+{
+  return true;
+}
+
+// @brief 名前を返す．
+std::string
+EiNamedPort1::name() const
+{
+  return mName;
+}
+
+
+//////////////////////////////////////////////////////////////////////
+// クラス EiNamedPort2
+//////////////////////////////////////////////////////////////////////
+
+// @brief 明示的に名前がついているとき true を返す．
+bool
+EiNamedPort2::has_explicit_name() const
+{
+  return true;
+}
+
+// @brief 名前を返す．
+std::string
+EiNamedPort2::name() const
 {
   return mName;
 }

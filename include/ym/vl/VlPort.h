@@ -30,6 +30,22 @@ class VlPort :
 {
 public:
   //////////////////////////////////////////////////////////////////////
+  // ポートの要素を表す構造体
+  //
+  // low_conn は VlExpr だが実際には固定されたプライマリ型のみ
+  //////////////////////////////////////////////////////////////////////
+  struct Elem
+  {
+
+    const VlExpr* low_conn; ///< 下位の接続先
+
+    VpiDir direction; ///< 入出力のタイプ
+
+  };
+
+
+public:
+  //////////////////////////////////////////////////////////////////////
   // VlPort に固有の仮想関数
   //////////////////////////////////////////////////////////////////////
 
@@ -78,10 +94,17 @@ public:
   const VlExpr*
   high_conn() const = 0;
 
-  /// @brief 下位の接続を返す．
+  /// @brief 要素数を返す．
   virtual
-  const VlExpr*
-  low_conn() const = 0;
+  SizeType
+  elem_num() const = 0;
+
+  /// @breif 要素を返す．
+  virtual
+  const Elem&
+  elem(
+    SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
+  ) const = 0;
 
 };
 

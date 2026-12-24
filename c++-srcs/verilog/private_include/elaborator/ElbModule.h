@@ -10,6 +10,7 @@
 
 #include "ym/vl/VlModule.h"
 #include "ym/vl/Ast.h"
+#include "ym/vl/VlPort.h"
 #include "ElbFwd.h"
 
 
@@ -40,10 +41,9 @@ public:
   virtual
   void
   add_port(
-    const FileRegion& loc,   ///< [in] ファイル位置
-    const char* name,        ///< [in] 名前
-    const VlExpr* low_conn,  ///< [in] 下位の接続
-    VpiDir dir               ///< [in] 向き
+    const FileRegion& loc,                     ///< [in] ファイル位置
+    const char* name,                          ///< [in] 名前
+    const std::vector<VlPort::Elem>& elem_list ///< [in] 下位の接続要素のリスト
   ) = 0;
 
   /// @brief ポートの high_conn を接続する．
