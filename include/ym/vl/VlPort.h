@@ -10,6 +10,7 @@
 
 #include "ym/vl/VlObj.h"
 #include "ym/vl/VlFwd.h"
+#include "ym/vl/VlNetLhs.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -21,7 +22,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 ///
 /// ポートには内部の接続を表す low_conn と外部の接続を表す high_conn
 /// がある．
-/// どちらも const VlExpr* だが，実際にはプライマリ型のみが用いられる．
+/// どちらも左辺式の型である VlNetLhs となる．
 /// もしも元の記述が連結演算などを用いていた場合にはその演算結果を
 /// 表す暗黙のネットを生成し，そのネットが接続していると見なす．
 //////////////////////////////////////////////////////////////////////
@@ -30,17 +31,13 @@ class VlPort :
 {
 public:
   //////////////////////////////////////////////////////////////////////
-  // ポートの要素を表す構造体
-  //
-  // low_conn は VlExpr だが実際には固定されたプライマリ型のみ
+  // ポートの接続要素を表す構造体
   //////////////////////////////////////////////////////////////////////
-  struct Elem
+  struct ConnElem
   {
-
-    const VlExpr* low_conn; ///< 下位の接続先
-
-    VpiDir direction; ///< 入出力のタイプ
-
+    VpiDir direction{VpiDir::NoDirection}; ///< 入出力のタイプ
+    VlNetLhs low_conn;                     ///< 下位の接続先
+    VlNetLhs high_conn;                    ///< 上位の接続先
   };
 
 
@@ -89,11 +86,6 @@ public:
   SizeType
   port_index() const = 0;
 
-  /// @brief 上位の接続先を返す．
-  virtual
-  const VlExpr*
-  high_conn() const = 0;
-
   /// @brief 要素数を返す．
   virtual
   SizeType
@@ -101,10 +93,15 @@ public:
 
   /// @breif 要素を返す．
   virtual
-  const Elem&
+  const ConnElem&
   elem(
     SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
   ) const = 0;
+
+  /// @breif 要素のリストを返す．
+  virtual
+  std::vector<ConnElem>
+  elem_list() const = 0;
 
 };
 

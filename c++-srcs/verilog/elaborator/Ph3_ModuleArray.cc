@@ -186,7 +186,7 @@ Ph3_ModuleArray::link_port(
       for ( SizeType i = 0; i < module_size; ++ i ) {
 	SizeType width = port_size;
 	SizeType base = i * port_size;
-	auto sel = ElbSelecter::new_CONST(width, base);
+	auto sel = ElbSelector::new_CONST(width, base);
 	auto high_conn = elb_mgr().new_Primary(ast_expr, net_ref, sel);
 	auto module = mModuleArray->elem(i);
 	module->set_port_high_conn(port->port_index(), high_conn, conn_by_name);
@@ -199,7 +199,7 @@ Ph3_ModuleArray::link_port(
   else {
     // それ以外の場合にはネット型の左辺式のみが接続できる．
     auto lhs = instantiate_net_lhs(parent, ast_expr);
-    SizeType expr_size = lhs->bit_size();
+    SizeType expr_size = lhs.bit_size();
     if ( expr_size != port_size * module_size ) {
       // サイズが合わない．
       log_mgr().error_port_size_mismatch(__FILE__, __LINE__, ast_expr);
@@ -211,12 +211,12 @@ Ph3_ModuleArray::link_port(
     // net を分割する．
     // 0番目のモジュールがLSB側になる．
     auto net_ref = ElbDeclRef(net);
+    auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref);
     for ( SizeType i = 0; i < module_size; ++ i ) {
       auto module = mModuleArray->elem(i);
       SizeType width = port_size;
       SizeType base = i * port_size;
-      auto sel = ElbSelecter::new_CONST(width, base);
-      auto high_conn = elb_mgr().new_Primary(ast_expr, net_ref, sel);
+      auto high_conn = VlNetLhs(net_expr, base, width);
       module->set_port_high_conn(port->port_index(), high_conn, conn_by_name);
     }
   }

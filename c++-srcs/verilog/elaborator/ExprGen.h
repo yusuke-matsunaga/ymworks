@@ -19,7 +19,7 @@ BEGIN_NAMESPACE_YM_VERILOG
 class ElbEnv;
 class ElbPrimary;
 class ElbDeclRef;
-class ElbSelecter;
+class ElbSelector;
 
 //////////////////////////////////////////////////////////////////////
 /// @class ExprGen ExprGen.h "ExprGen.h"
@@ -88,7 +88,7 @@ public:
   );
 
   /// @brief AstExpr から左辺式を生成する
-  /// @return 生成された ElbPrimary (のリスト)を返す．
+  /// @return 生成された ElbExpr* を返す
   ///
   /// - 不適切な式ならば ElbError 例外を送出する．
   const VlExpr*
@@ -99,11 +99,11 @@ public:
   );
 
   /// @brief AstExpr から継続的代入文の左辺式を生成する
-  /// @return 生成された ElbPrimary (のリスト)を返す．
+  /// @return 生成された VlNetLhs を返す．
   ///
   /// - 不適切な式ならばエラーメッセージを出力し nullptr を返す．
   /// - instantiate_lhs() との違いは可変インデックスを許さないこと．
-  const VlExpr*
+  VlNetLhs
   instantiate_net_lhs(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstExpr& ast_expr ///< [in] 式を表すパース木
@@ -190,7 +190,6 @@ private:
   );
 
   /// @brief 左辺のプライマリ式の生成を行う．
-  /// @return 生成された ElbPrimary を返す．
   ///
   /// 不適切な式ならば ElbError 例外を送出する．
   void
@@ -199,6 +198,35 @@ private:
     const ElbEnv& env,        	          ///< [in] 生成時の環境
     const AstExpr& ast_expr,              ///< [in] 式を表すパース木
     std::vector<const VlExpr*>& expr_list ///< [out] 結果を格納するリスト
+  );
+
+  /// @brief instantiate_net_lhs() の下請け関数
+  void
+  instantiate_net_lhs_sub(
+    const VlScope* parent,               ///< [in] 親のスコープ
+    const ElbEnv& env,	                 ///< [in] 生成時の環境
+    const AstExpr& ast_expr,             ///< [in] 式を表すパース木
+    std::vector<VlNetLhsElem>& elem_list ///< [out] 結果を格納するリスト
+  );
+
+  /// @brief 左辺のプライマリ式の生成を行う．
+  ///
+  /// 不適切な式ならば ElbError 例外を送出する．
+  void
+  instantiate_net_lhs_primary(
+    const VlScope* parent,               ///< [in] 親のスコープ
+    const ElbEnv& env,                   ///< [in] 生成時の環境
+    const AstExpr& ast_expr,             ///< [in] 式を表すパース木
+    std::vector<VlNetLhsElem>& elem_list ///< [out] 結果を格納するリスト
+  );
+
+  /// @brief 対象のプライマリを作る．
+  ElbDeclRef
+  instantiate_decl_ref(
+    const VlScope* parent,   ///< [in] 親のスコープ
+    const ElbEnv& env,	     ///< [in] 生成時の環境
+    const AstExpr& ast_expr, ///< [in] 式を表すパース木
+    ElbSelector& selector    ///< [out] ビット/部分指定子
   );
 
   /// @brief AstOpr から ElbExpr を生成する．
@@ -256,8 +284,8 @@ private:
   );
 
   /// @brief ビット選択/部分選択の情報を実体化する．
-  ElbSelecter
-  instantiate_selecter(
+  ElbSelector
+  instantiate_selector(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木
     const VlDeclBase* declbase, ///< [in] 対象の宣言要素
@@ -267,7 +295,7 @@ private:
   );
 
   /// @brief ビット選択式を作る．
-  ElbSelecter
+  ElbSelector
   instantiate_bitselect(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木
@@ -278,7 +306,7 @@ private:
   );
 
   /// @brief 範囲選択式を作る．
-  ElbSelecter
+  ElbSelector
   instantiate_partselect(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木
@@ -289,7 +317,7 @@ private:
   );
 
   /// @brief 固定型の範囲選択式を作る．
-  ElbSelecter
+  ElbSelector
   instantiate_const_partselect(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木
@@ -299,7 +327,7 @@ private:
   );
 
   /// @brief プラス型の範囲選択式を作る．
-  ElbSelecter
+  ElbSelector
   instantiate_plus_partselect(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木
@@ -311,7 +339,7 @@ private:
   );
 
   /// @brief マイナス型の範囲選択式を作る．
-  ElbSelecter
+  ElbSelector
   instantiate_minus_partselect(
     const VlScope* parent,      ///< [in] 親のスコープ
     const AstExpr& ast_expr,    ///< [in] 式を表すパース木

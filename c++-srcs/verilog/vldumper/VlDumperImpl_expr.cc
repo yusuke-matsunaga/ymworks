@@ -12,6 +12,7 @@
 #include "ym/vl/VlDeclArray.h"
 #include "ym/vl/VlDelay.h"
 #include "ym/vl/VlExpr.h"
+#include "ym/vl/VlNetLhs.h"
 #include "ym/vl/VlPrimitive.h"
 #include "ym/vl/VlRange.h"
 #include "ym/vl/VlScope.h"
@@ -108,6 +109,23 @@ VlDumperImpl::put(
 
   default:
     break;
+  }
+}
+
+// @brief 継続的代入文の左辺式の内容を出力する関数
+void
+VlDumperImpl::put(
+  const char* label,
+  const VlNetLhs& lhs
+)
+{
+  VlDumpHeader x(this, label, "NetLhs");
+  for ( auto& elem: lhs.elem_list() ) {
+    put("Primary", elem.primary);
+    if ( elem.width > 0 ) {
+      put("Offset", elem.offset);
+      put("Width", elem.width);
+    }
   }
 }
 

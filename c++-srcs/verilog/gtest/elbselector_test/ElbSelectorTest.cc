@@ -1,21 +1,21 @@
 
-/// @file ElbSelecterTest.cc
-/// @brief ElbSelecterTest の実装ファイル
+/// @file ElbSelectorTest.cc
+/// @brief ElbSelectorTest の実装ファイル
 /// @author Yusuke Matsunaga (松永 裕介)
 ///
 /// Copyright (C) 2026 Yusuke Matsunaga
 /// All rights reserved.
 
 #include "gtest/gtest.h"
-#include "elaborator/ElbSelecter.h"
+#include "elaborator/ElbSelector.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
 
-TEST(ElbSelecterTest, NONE)
+TEST(ElbSelectorTest, NONE)
 {
   SizeType width = 16;
-  auto sel = ElbSelecter::new_NONE(width);
+  auto sel = ElbSelector::new_NONE(width);
 
   EXPECT_EQ( VlSelectType::NONE, sel.type() );
   EXPECT_EQ( width, sel.select_width() );
@@ -33,11 +33,11 @@ TEST(ElbSelecterTest, NONE)
   EXPECT_EQ( offset2, sel2.bit_offset() );
 }
 
-TEST(ElbSelecterTest, CONST)
+TEST(ElbSelectorTest, CONST)
 {
   SizeType width = 16;
   SizeType offset = 4;
-  auto sel = ElbSelecter::new_CONST(width, offset);
+  auto sel = ElbSelector::new_CONST(width, offset);
 
   EXPECT_EQ( VlSelectType::CONST, sel.type() );
   EXPECT_EQ( width, sel.select_width() );

@@ -16,6 +16,7 @@
 #include "ym/vl/VlContAssign.h"
 #include "ym/vl/VlDeclArray.h"
 #include "ym/vl/VlExpr.h"
+#include "ym/vl/VlNetLhs.h"
 #include "ym/vl/VlModule.h"
 
 
@@ -300,7 +301,7 @@ LogMgr::info_contassign(
 {
   std::ostringstream buf;
   buf << "ContAssign("
-      << cont_assign->lhs()->decompile()
+      << cont_assign->lhs().decompile()
       << " = "
       << cont_assign->rhs()->decompile()
       << ")";

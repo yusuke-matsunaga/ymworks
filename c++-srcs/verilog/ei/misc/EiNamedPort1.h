@@ -24,11 +24,11 @@ public:
 
   /// @brief コンストラクタ
   EiNamedPort1(
-    const FileRegion& loc,   ///< [in] ファイル位置
-    const VlModule* parent,  ///< [in] 親のモジュール
-    const char* name,        ///< [in] 名前
-    SizeType index,          ///< [in] ポート番号
-    const VlPort::Elem& elem ///< [in] 下位の接続
+    const FileRegion& loc,  ///< [in] ファイル位置
+    const VlModule* parent, ///< [in] 親のモジュール
+    const char* name,       ///< [in] 名前
+    SizeType index,         ///< [in] ポート番号
+    const ConnElem& elem    ///< [in] 下位の接続
   ) : EiPort1(loc, parent, index, elem),
       mName{name}
   {

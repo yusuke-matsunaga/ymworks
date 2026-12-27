@@ -61,7 +61,7 @@ public:
 
   /// @brief 左辺式を返す．
   virtual
-  const VlExpr*
+  const VlNetLhs&
   lhs() const = 0;
 
   /// @brief 右辺を返す．

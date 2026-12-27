@@ -420,7 +420,7 @@ void
 EiModuleBase::add_port(
   const FileRegion& loc,
   const char* name,
-  const std::vector<VlPort::Elem>& elem_list
+  const std::vector<VlPort::ConnElem>& elem_list
 )
 {
   auto port_index = mPortList.size();
@@ -433,7 +433,7 @@ EiModuleBase::add_port(
 void
 EiModuleBase::set_port_high_conn(
   SizeType index,
-  const VlExpr* high_conn,
+  const VlNetLhs& high_conn,
   bool conn_by_name
 )
 {

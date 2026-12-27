@@ -113,8 +113,8 @@ public:
   /// @brief 接続する．
   void
   connect(
-    SizeType pos,      ///< [in] ポート番号 (0 から始まる)
-    const VlExpr* expr ///< [in] 接続する式
+    SizeType pos,        ///< [in] ポート番号 (0 から始まる)
+    const VlNetLhs& expr ///< [in] 接続する式
   ) override;
 
 

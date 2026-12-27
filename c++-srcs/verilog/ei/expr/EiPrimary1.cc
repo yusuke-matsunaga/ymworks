@@ -35,12 +35,12 @@ ElbMgr::new_Primary(
   const ElbPrimary& primary
 )
 {
-  // ElbDeclRef と ElbSelecter の2次元マトリックスになっている．
+  // ElbDeclRef と ElbSelector の2次元マトリックスになっている．
   auto& ast_expr = primary.ast_expr();
   auto& decl_ref = primary.decl_ref();
-  auto& selecter = primary.selecter();
+  auto& selector = primary.selector();
 
-  return new_Primary(ast_expr, decl_ref, selecter);
+  return new_Primary(ast_expr, decl_ref, selector);
 }
 
 // @brief プライマリ式を生成する．
@@ -52,7 +52,7 @@ ElbMgr::new_Primary(
 {
   auto width = decl_ref.declbase()->bit_size();
   return new_Primary(ast_expr, decl_ref,
-		     ElbSelecter::new_NONE(width));
+		     ElbSelector::new_NONE(width));
 }
 
 // @brief プライマリ式を生成する．
@@ -60,76 +60,76 @@ ElbExpr*
 ElbMgr::new_Primary(
   const AstExpr& ast_expr,
   const ElbDeclRef& decl_ref,
-  const ElbSelecter& selecter
+  const ElbSelector& selector
 )
 {
   return new_expr(
     [&]() -> ElbExpr* {
       if ( decl_ref.is_decl() ) {
 	auto decl = decl_ref.decl();
-	switch ( selecter.type() ) {
+	switch ( selector.type() ) {
 	case VlSelectType::NONE:
 	  return new EiDeclPrimary(ast_expr, decl);
 	case VlSelectType::CONST:
 	  return new EiDeclConstSelect(ast_expr, decl,
-				       selecter.bit_offset(),
-				       selecter.select_width());
+				       selector.bit_offset(),
+				       selector.select_width());
 	case VlSelectType::PLUS:
 	  return new EiDeclPlusSelect(ast_expr, decl,
-				      selecter.bit_index_expr(),
-				      selecter.select_width());
+				      selector.bit_index_expr(),
+				      selector.select_width());
 	case VlSelectType::MINUS:
 	  return new EiDeclMinusSelect(ast_expr, decl,
-				       selecter.bit_index_expr(),
-				       selecter.select_width());
+				       selector.bit_index_expr(),
+				       selector.select_width());
 	}
       }
       if ( decl_ref.is_declarray() ) {
 	auto declarray = decl_ref.declarray();
 	if ( decl_ref.is_const_elem() ) {
 	  auto array_offset = decl_ref.offset();
-	  switch ( selecter.type() ) {
+	  switch ( selector.type() ) {
 	  case VlSelectType::NONE:
 	    return new EiConstDeclElemPrimary(ast_expr, declarray,
 					      array_offset);
 	  case VlSelectType::CONST:
 	    return new EiConstDeclElemConstSelect(ast_expr, declarray,
 						  array_offset,
-						  selecter.bit_offset(),
-						  selecter.select_width());
+						  selector.bit_offset(),
+						  selector.select_width());
 	  case VlSelectType::PLUS:
 	    return new EiConstDeclElemPlusSelect(ast_expr, declarray,
 						 array_offset,
-						 selecter.bit_index_expr(),
-						 selecter.select_width());
+						 selector.bit_index_expr(),
+						 selector.select_width());
 	  case VlSelectType::MINUS:
 	    return new EiConstDeclElemMinusSelect(ast_expr, declarray,
 						  array_offset,
-						  selecter.bit_index_expr(),
-						  selecter.select_width());
+						  selector.bit_index_expr(),
+						  selector.select_width());
 	  }
 	}
 	else {
 	  auto index_list = decl_ref.index_list();
-	  switch ( selecter.type() ) {
+	  switch ( selector.type() ) {
 	  case VlSelectType::NONE:
 	    return new EiVarDeclElemPrimary(ast_expr, declarray,
 					    index_list);
 	  case VlSelectType::CONST:
 	    return new EiVarDeclElemConstSelect(ast_expr, declarray,
 						index_list,
-						selecter.bit_offset(),
-						selecter.select_width());
+						selector.bit_offset(),
+						selector.select_width());
 	  case VlSelectType::PLUS:
 	    return new EiVarDeclElemPlusSelect(ast_expr, declarray,
 					       index_list,
-					       selecter.bit_index_expr(),
-					       selecter.select_width());
+					       selector.bit_index_expr(),
+					       selector.select_width());
 	  case VlSelectType::MINUS:
 	    return new EiVarDeclElemMinusSelect(ast_expr, declarray,
 						index_list,
-						selecter.bit_index_expr(),
-						selecter.select_width());
+						selector.bit_index_expr(),
+						selector.select_width());
 	  }
 	}
       }

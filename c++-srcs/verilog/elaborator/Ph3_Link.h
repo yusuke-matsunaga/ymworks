@@ -54,7 +54,7 @@ protected:
   new_src_net(
     const VlScope* parent,   ///< [in] 親のスコープ
     const AstExpr& ast_expr, ///< [in] 元の構文木要素
-    const VlExpr* lhs        ///< [in] 左辺式
+    const VlNetLhs& lhs      ///< [in] 左辺式
   );
 
   /// @brief パース木のインスタンス定義を得る．

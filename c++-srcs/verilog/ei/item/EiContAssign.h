@@ -9,6 +9,7 @@
 /// All rights reserved.
 
 #include "ym/vl/VlContAssign.h"
+#include "ym/vl/VlNetLhs.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -25,7 +26,7 @@ protected:
   /// @brief コンストラクタ
   EiCaBase(
     const FileRegion& loc, ///< [in] ファイル位置
-    const VlExpr* lhs,     ///< [in] 左辺式
+    const VlNetLhs& lhs,   ///< [in] 左辺式
     const VlExpr* rhs      ///< [in] 右辺式
   ) : mFileRegion{loc},
       mLhs{lhs},
@@ -57,7 +58,7 @@ public:
   //////////////////////////////////////////////////////////////////////
 
   /// @brief 左辺式を返す．
-  const VlExpr*
+  const VlNetLhs&
   lhs() const override;
 
   /// @brief 右辺を返す．
@@ -74,7 +75,7 @@ private:
   FileRegion mFileRegion;
 
   // 左辺式
-  const VlExpr* mLhs;
+  VlNetLhs mLhs;
 
   // 右辺式
   const VlExpr* mRhs;
@@ -95,7 +96,7 @@ public:
   EiContAssign(
     ElbCaHead* head,       ///< [in] ヘッダ
     const FileRegion& loc, ///< [in] ファイル位置
-    const VlExpr* lhs,     ///< [in] 左辺式
+    const VlNetLhs& lhs,    ///< [in] 左辺式
     const VlExpr* rhs      ///< [in] 右辺式
   ) : EiCaBase(loc, lhs, rhs),
       mHead{head}
@@ -156,7 +157,7 @@ public:
   EiCa_Net(
     const VlModule* module, ///< [in] 親のモジュール
     const FileRegion& loc,  ///< [in] ファイル位置
-    const VlExpr* lhs,      ///< [in] 左辺式
+    const VlNetLhs& lhs,    ///< [in] 左辺式
     const VlExpr* rhs       ///< [in] 右辺式
   ) : EiCaBase(loc, lhs, rhs),
       mModule{module}

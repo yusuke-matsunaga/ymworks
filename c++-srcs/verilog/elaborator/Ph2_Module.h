@@ -61,14 +61,14 @@ private:
   );
 
   /// @brief ポート参照式の生成を行う．
-  VlPort::Elem
+  VlPort::ConnElem
   instantiate_portref(
     const AstExpr& ast_portref ///< [in] パース木の portref 定義
   );
 
-  /// @brief ポート参照式のビット/部分選択子を作る．
-  ElbSelecter
-  instantiate_selecter(
+  /// @brief ポート参照式の要素を作る．
+  VlNetLhs
+  instantiate_low_conn(
     const AstExpr& ast_expr, ///< [in] ポート参照式
     const VlDecl* decl       ///< [in] 対象の宣言要素
   );

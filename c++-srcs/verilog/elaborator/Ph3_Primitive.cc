@@ -147,7 +147,7 @@ Ph3_Primitive::link_output_port(
 
   // 出力に接続するのはネット型の左辺式
   auto lhs = instantiate_net_lhs(parent, ast_expr);
-  if ( lhs->bit_size() != 1 ) {
+  if ( lhs.bit_size() != 1 ) {
     // 1ビットでなければいけない．
     log_mgr().error_port_size_mismatch(__FILE__, __LINE__, ast_expr);
   }

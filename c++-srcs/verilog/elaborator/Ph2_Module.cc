@@ -77,7 +77,7 @@ Ph2_Module::instantiate_ports(
   for ( auto ast_port: ast_port_list ) {
     // 内側の接続と向きを作る．
     auto n = ast_port.portref_list().size();
-    std::vector<VlPort::Elem> elem_list;
+    std::vector<VlPort::ConnElem> elem_list;
     elem_list.reserve(n);
     for ( auto ast_expr: ast_port.portref_list() ) {
       auto port_elem = instantiate_portref(ast_expr);
@@ -90,7 +90,7 @@ Ph2_Module::instantiate_ports(
 }
 
 // @brief ポート参照式の生成を行う．
-VlPort::Elem
+VlPort::ConnElem
 Ph2_Module::instantiate_portref(
   const AstExpr& ast_expr
 )
@@ -125,28 +125,24 @@ Ph2_Module::instantiate_portref(
     log_mgr().error_illegal_port(__FILE__, __LINE__,
 				 ast_expr.file_region());
   }
-  auto decl_ref = ElbDeclRef(decl);
-  auto selecter = instantiate_selecter(ast_expr, decl);
-  auto primary = ElbPrimary(ast_expr, decl_ref, selecter);
-  auto expr = elb_mgr().new_Primary(primary);
   auto dir = io_decl->direction();
-  return VlPort::Elem{expr, dir};
+  auto low_conn = instantiate_low_conn(ast_expr, decl);
+  return VlPort::ConnElem{dir, low_conn};
 }
 
-// @brief ポート参照式のビット/部分選択子を作る．
-ElbSelecter
-Ph2_Module::instantiate_selecter(
+// @brief ポート参照式の要素を作る．
+VlNetLhs
+Ph2_Module::instantiate_low_conn(
   const AstExpr& ast_expr,
   const VlDecl* decl
 )
 {
+  auto decl_ref = ElbDeclRef(decl);
+  auto primary = elb_mgr().new_Primary(ast_expr, decl_ref);
+
   // ビット選択子
-  AstExpr ast_bit;
   if ( !ast_expr.index_list().empty() ) {
-    ast_bit = ast_expr.index_list().front();
-  }
-  if ( ast_bit.is_valid() ) {
-    // ビット選択
+    auto ast_bit = ast_expr.index_list().front();
     int index_val = evaluate_int(mModule, ast_bit);
     SizeType offset;
     bool stat = decl->calc_bit_offset(index_val, offset);
@@ -155,7 +151,7 @@ Ph2_Module::instantiate_selecter(
       log_mgr().warning_index_out_of_range(__FILE__, __LINE__,
 					   ast_bit.file_region());
     }
-    return ElbSelecter::new_CONST(1, offset);
+    return VlNetLhs(primary, offset, 1);
   }
 
   auto ast_part = ast_expr.part();
@@ -178,11 +174,11 @@ Ph2_Module::instantiate_selecter(
     }
     SizeType offset = std::min(left_offset, right_offset);
     SizeType width = std::max(left_offset, right_offset) - offset + 1;
-    return ElbSelecter::new_CONST(width, offset);
+    return VlNetLhs(primary, offset, width);
   }
 
   // 選択なし
-  return ElbSelecter::new_NONE(decl->bit_size());
+  return VlNetLhs(primary);
 }
 
 // port の生成を行う．
@@ -222,8 +218,9 @@ Ph2_Module::instantiate_ports(
       }
 
       auto loc = ast_ioitem.file_region();
-      auto low_conn = elb_mgr().new_Primary(loc, decl);
-      auto elem = VlPort::Elem{low_conn, dir};
+      auto primary = elb_mgr().new_Primary(loc, decl);
+      auto low_conn = VlNetLhs(primary);
+      auto elem = VlPort::ConnElem{dir, low_conn};
       mModule->add_port(loc, ast_ioitem.name(), {elem});
     }
   }

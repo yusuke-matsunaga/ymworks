@@ -1,8 +1,8 @@
-#ifndef ELBSELECTER_H
-#define ELBSELECTER_H
+#ifndef ELBSELECTOR_H
+#define ELBSELECTOR_H
 
-/// @file ElbSelecter.h
-/// @brief ElbSelecter のヘッダファイル
+/// @file ElbSelector.h
+/// @brief ElbSelector のヘッダファイル
 /// @author Yusuke Matsunaga (松永 裕介)
 ///
 /// Copyright (C) 2026 Yusuke Matsunaga
@@ -15,58 +15,61 @@
 BEGIN_NAMESPACE_YM_VERILOG
 
 //////////////////////////////////////////////////////////////////////
-/// @class ElbSelecter ElbSelecter.h "ElbSelecter.h"
+/// @class ElbSelector ElbSelector.h "ElbSelector.h"
 /// @brief ビット/部分選択の情報を表すクラス
 //////////////////////////////////////////////////////////////////////
-class ElbSelecter
+class ElbSelector
 {
 public:
 
   /// @brief 選択なしタイプのオブジェクトを作る．
   static
-  ElbSelecter
+  ElbSelector
   new_NONE(
     SizeType width ///< [in] ビット幅
   )
   {
-    return ElbSelecter(VlSelectType::NONE, width, 0, nullptr);
+    return ElbSelector(VlSelectType::NONE, width, 0, nullptr);
   }
 
   /// @brief 固定選択のオブジェクトを作る．
   static
-  ElbSelecter
+  ElbSelector
   new_CONST(
     SizeType width, ///< [in] ビット幅
     SizeType offset ///< [in] オフセット
   )
   {
-    return ElbSelecter(VlSelectType::CONST, width, offset, nullptr);
+    return ElbSelector(VlSelectType::CONST, width, offset, nullptr);
   }
 
   /// @brief 可変プラス選択のオブジェクトを作る．
   static
-  ElbSelecter
+  ElbSelector
   new_PLUS(
     SizeType width,     ///< [in] ビット幅
     const VlExpr* index ///< [in] インデックス式
   )
   {
-    return ElbSelecter(VlSelectType::PLUS, width, 0, index);
+    return ElbSelector(VlSelectType::PLUS, width, 0, index);
   }
 
   /// @brief 可変マイナス選択のオブジェクトを作る．
   static
-  ElbSelecter
+  ElbSelector
   new_MINUS(
     SizeType width,     ///< [in] ビット幅
     const VlExpr* index ///< [in] インデックス式
   )
   {
-    return ElbSelecter(VlSelectType::MINUS, width, 0, index);
+    return ElbSelector(VlSelectType::MINUS, width, 0, index);
   }
 
+  /// @brief 空のコンストラクタ
+  ElbSelector() = default;
+
   /// @brief デストラクタ
-  ~ElbSelecter() = default;
+  ~ElbSelector() = default;
 
 
 public:
@@ -105,7 +108,7 @@ public:
   /// @brief ビット/部分選択した結果を返す．
   ///
   /// もともとのタイプが NONE/CONST の時のみ有効
-  ElbSelecter
+  ElbSelector
   slice(
     SizeType width, ///< [in] 選択する幅
     SizeType offset ///< [in] 開始位置のオフセット
@@ -113,17 +116,17 @@ public:
   {
     switch ( mType ) {
     case VlSelectType::NONE:
-      return ElbSelecter::new_CONST(width, offset);
+      return ElbSelector::new_CONST(width, offset);
     case VlSelectType::CONST:
       if ( width < mWidth ) {
-	return ElbSelecter::new_CONST(width, mOffset + offset);
+	return ElbSelector::new_CONST(width, mOffset + offset);
       }
       if ( width == mWidth && offset == 0 ) {
 	return *this;
       }
-      throw std::logic_error{"ElbSelecter::slice(): range overflow"};
+      throw std::logic_error{"ElbSelector::slice(): range overflow"};
     default:
-      throw std::logic_error{"ElbSelecter::slice(): illegal select_type"};
+      throw std::logic_error{"ElbSelector::slice(): illegal select_type"};
     }
   }
 
@@ -134,7 +137,7 @@ private:
   //////////////////////////////////////////////////////////////////////
 
   /// @brief 内容を指定したコンストラクタ
-  ElbSelecter(
+  ElbSelector(
     VlSelectType type,
     SizeType width,
     SizeType offset,
@@ -168,4 +171,4 @@ private:
 
 END_NAMESPACE_YM_VERILOG
 
-#endif // ELBSELECTER_H
+#endif // ELBSELECTOR_H

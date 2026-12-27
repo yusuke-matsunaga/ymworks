@@ -160,11 +160,10 @@ VlDumperImpl::put(
   }
   put("Size", port->bit_size() );
 
-  put("HighConn", port->high_conn());
   auto n = port->elem_num();
   for ( SizeType i = 0; i < n; ++ i ) {
     std::ostringstream buf;
-    buf << "Elem#" << i;
+    buf << "ConnElem#" << i;
     put(buf.str().c_str(), port->elem(i));
   }
 }
@@ -173,13 +172,14 @@ VlDumperImpl::put(
 void
 VlDumperImpl::put(
   const char* label,
-  const VlPort::Elem& elem
+  const VlPort::ConnElem& elem
 )
 {
   VlDumpHeader x(this, label, "PortElem");
 
-  put("low_conn", elem.low_conn);
   put("direction", elem.direction);
+  put("low_conn", elem.low_conn);
+  put("high_conn", elem.high_conn);
 }
 
 END_NAMESPACE_YM_VERILOG

@@ -52,7 +52,8 @@ Ph3_NetAssign::run()
   // 対応する continuous assign 文を作る．
   auto vl_module = scope->parent_module();
   auto loc = mAstItem.file_region();
-  auto lhs = elb_mgr().new_Primary(loc, mNet);
+  auto primary = elb_mgr().new_Primary(loc, mNet);
+  auto lhs = VlNetLhs(primary);
   auto ca = elb_mgr().new_ContAssign(vl_module, loc, lhs, rhs);
 }
 

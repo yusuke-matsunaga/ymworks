@@ -184,20 +184,20 @@ public:
     const VlIODecl* io_decl ///< [in] 入出力宣言要素
   ) override;
 
-  /// @brief 名前付きポートを追加する．
+  /// @brief ポートを追加する．
   void
   add_port(
-    const FileRegion& loc,                     ///< [in] ファイル位置
-    const char* name,                          ///< [in] 名前
-    const std::vector<VlPort::Elem>& elem_list ///< [in] 下位の接続要素のリスト
+    const FileRegion& loc,                         ///< [in] ファイル位置
+    const char* name,                              ///< [in] 名前
+    const std::vector<VlPort::ConnElem>& elem_list ///< [in] 下位の接続要素のリスト
   ) override;
 
   /// @brief ポートの high_conn を接続する．
   void
   set_port_high_conn(
-    SizeType index,          ///< [in] ポート番号
-    const VlExpr* high_conn, ///< [in] 上位の接続の式
-    bool conn_by_name        ///< [in] 名前による割り当て時に true とするフラグ
+    SizeType index,            ///< [in] ポート番号
+    const VlNetLhs& high_conn, ///< [in] 上位の接続の式
+    bool conn_by_name          ///< [in] 名前による割り当て時に true とするフラグ
   ) override;
 
 

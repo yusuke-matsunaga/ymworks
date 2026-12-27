@@ -211,7 +211,7 @@ public:
 
   /// @brief 接続しているネットを表す式を返す．
   virtual
-  const VlExpr*
+  const VlNetLhs&
   expr() const = 0;
 
 };

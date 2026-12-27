@@ -29,7 +29,7 @@ EiPort::new_port(
   const VlModule* parent,
   const char* name,
   SizeType index,
-  const std::vector<VlPort::Elem>& elem_list
+  const std::vector<ConnElem>& elem_list
 )
 {
   auto n = elem_list.size();
@@ -104,26 +104,6 @@ EiPort::port_index() const
   return mChunk >> 1;
 }
 
-// @brief 上位の接続先を返す(入力ポート用)．
-const VlExpr*
-EiPort::high_conn() const
-{
-  return mHighConn;
-}
-
-// @brief high_conn を接続する．
-void
-EiPort::set_high_conn(
-  const VlExpr* high_conn,
-  bool conn_by_name
-)
-{
-  mHighConn = high_conn;
-  if ( conn_by_name ) {
-    mChunk |= 1ULL;
-  }
-}
-
 
 //////////////////////////////////////////////////////////////////////
 // クラス EiPort0
@@ -151,12 +131,29 @@ EiPort0::elem_num() const
 }
 
 // @breif 要素を返す．
-const VlPort::Elem&
+const VlPort::ConnElem&
 EiPort0::elem(
   SizeType index
 ) const
 {
   throw std::out_of_range{"EiPort0::elem(index): index is out of range"};
+}
+
+// @breif 要素のリストを返す．
+std::vector<VlPort::ConnElem>
+EiPort0::elem_list() const
+{
+  return std::vector<ConnElem>{};
+}
+
+// @brief high_conn を接続する．
+void
+EiPort0::set_high_conn(
+  const VlNetLhs& high_conn,
+  bool conn_by_name
+)
+{
+  // 無視
 }
 
 
@@ -175,7 +172,7 @@ EiPort1::direction() const
 SizeType
 EiPort1::bit_size() const
 {
-  return mElem.low_conn->bit_size();
+  return mElem.low_conn.bit_size();
 }
 
 // @brief 要素数を返す．
@@ -186,7 +183,7 @@ EiPort1::elem_num() const
 }
 
 // @breif 要素を返す．
-const VlPort::Elem&
+const VlPort::ConnElem&
 EiPort1::elem(
   SizeType index
 ) const
@@ -195,6 +192,24 @@ EiPort1::elem(
     throw std::out_of_range{"EiPort1::elem(index): index is out of range"};
   }
   return mElem;
+}
+
+// @breif 要素のリストを返す．
+std::vector<VlPort::ConnElem>
+EiPort1::elem_list() const
+{
+  return std::vector<ConnElem>{mElem};
+}
+
+// @brief high_conn を接続する．
+void
+EiPort1::set_high_conn(
+  const VlNetLhs& high_conn,
+  bool conn_by_name
+)
+{
+  mElem.high_conn = high_conn;
+  set_conn_by_name(conn_by_name);
 }
 
 
@@ -225,7 +240,7 @@ EiPort2::bit_size() const
 {
   SizeType size = 0;
   for ( auto& elem: mElemList ) {
-    size += elem.low_conn->bit_size();
+    size += elem.low_conn.bit_size();
   }
   return size;
 }
@@ -238,7 +253,7 @@ EiPort2::elem_num() const
 }
 
 // @breif 要素を返す．
-const VlPort::Elem&
+const VlPort::ConnElem&
 EiPort2::elem(
   SizeType index
 ) const
@@ -247,6 +262,52 @@ EiPort2::elem(
     throw std::logic_error{"EiPort2::elem(index): index is out of range"};
   }
   return mElemList[index];
+}
+
+// @breif 要素のリストを返す．
+std::vector<VlPort::ConnElem>
+EiPort2::elem_list() const
+{
+  return mElemList;
+}
+
+// @brief high_conn を接続する．
+void
+EiPort2::set_high_conn(
+  const VlNetLhs& high_conn,
+  bool conn_by_name
+)
+{
+  auto hi_list = high_conn.elem_list();
+  auto hi_ptr = hi_list.begin();
+  auto hi = *hi_ptr;
+  SizeType hi_offset = 0;
+  SizeType hi_width = hi.bit_size();
+  SizeType lo_offset = 0;
+  for ( auto& elem: elem_list() ) {
+    auto& lo = elem.low_conn;
+    auto width = lo.bit_size();
+    std::vector<VlNetLhsElem> dst_elem_list;
+    while ( width > 0 ) {
+      if ( width <= hi_width ) {
+	// hi の [ hi_offset: hi_offset + width ] を追加する．
+	hi_offset += width;
+	hi_width -= width;
+	break;
+      }
+      // hi の [ hi_offset: ] を追加する．
+      width -= hi_width;
+      ++ hi_ptr;
+      if ( hi_ptr == hi_list.end() ) {
+	throw std::logic_error{"EiPort2::set_high_conn(): high_conn mismatch"};
+      }
+      hi = *hi_ptr;
+      hi_offset = 0;
+      hi_width = hi.bit_size();
+    }
+    elem.high_conn = VlNetLhs(dst_elem_list);
+  }
+  set_conn_by_name(conn_by_name);
 }
 
 

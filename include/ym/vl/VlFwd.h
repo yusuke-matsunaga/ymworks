@@ -76,6 +76,10 @@ class VlControl;
 // in VlExpr.h
 class VlExpr;
 
+// in VlNetLhs.h
+class VlNetLhsElem;
+class VlNetLhs;
+
 // in VlDelay.h
 class VlDelay;
 
@@ -122,6 +126,8 @@ using nsVerilog::VlStmt;
 using nsVerilog::VlCaseItem;
 using nsVerilog::VlControl;
 using nsVerilog::VlExpr;
+using nsVerilog::VlNetLhs;
+using nsVerilog::VlNetLhsElem;
 using nsVerilog::VlDelay;
 using nsVerilog::VlRange;
 using nsVerilog::VlUdpDefn;

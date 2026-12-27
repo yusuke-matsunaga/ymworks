@@ -12,7 +12,7 @@
 #include "ym/vl/VlValueType.h"
 #include "ym/vl/AstExpr.h"
 #include "elaborator/ElbDeclRef.h"
-#include "elaborator/ElbSelecter.h"
+#include "elaborator/ElbSelector.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -33,7 +33,7 @@ public:
     const ElbDeclRef& decl_ref ///< [in] 宣言用への参照
   ) : mAstExpr{ast_expr},
       mDeclRef{decl_ref},
-      mSelecter{ElbSelecter::new_NONE(decl_ref.declbase()->bit_size())}
+      mSelector{ElbSelector::new_NONE(decl_ref.declbase()->bit_size())}
   {
   }
 
@@ -41,10 +41,10 @@ public:
   ElbPrimary(
     const AstExpr& ast_expr,    ///< [in] パース木の構文要素
     const ElbDeclRef& decl_ref, ///< [in] 宣言用への参照
-    const ElbSelecter& sel      ///< [in] ビット/部分選択の情報
+    const ElbSelector& sel      ///< [in] ビット/部分選択の情報
   ) : mAstExpr{ast_expr},
       mDeclRef{decl_ref},
-      mSelecter{sel}
+      mSelector{sel}
   {
   }
 
@@ -72,20 +72,20 @@ public:
   }
 
   /// @brief ビット/部分選択の情報を得る．
-  const ElbSelecter&
-  selecter() const
+  const ElbSelector&
+  selector() const
   {
-    return mSelecter;
+    return mSelector;
   }
 
   /// @brief ビット幅を返す．
   SizeType
   bit_width() const
   {
-    if ( mSelecter.type() == VlSelectType::NONE ) {
+    if ( mSelector.type() == VlSelectType::NONE ) {
       return mDeclRef.declbase()->value_type().size();
     }
-    return mSelecter.select_width();
+    return mSelector.select_width();
   }
 
   /// @brief ビット/部分選択した結果を返す．
@@ -95,8 +95,8 @@ public:
     SizeType offset ///< [in] 開始位置のオフセット
   ) const
   {
-    auto new_selecter = mSelecter.slice(width, offset);
-    return ElbPrimary(mAstExpr, mDeclRef, new_selecter);
+    auto new_selector = mSelector.slice(width, offset);
+    return ElbPrimary(mAstExpr, mDeclRef, new_selector);
   }
 
 
@@ -112,7 +112,7 @@ private:
   ElbDeclRef mDeclRef;
 
   // ビット/部分選択の情報
-  ElbSelecter mSelecter;
+  ElbSelector mSelector;
 
 };
 

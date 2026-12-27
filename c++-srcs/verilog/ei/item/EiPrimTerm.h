@@ -9,6 +9,7 @@
 /// All rights reserved.
 
 #include "ym/vl/VlPrimitive.h"
+#include "ym/vl/VlNetLhs.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -61,7 +62,7 @@ public:
   term_index() const override;
 
   /// @brief 接続しているネットを表す式を返す．
-  const VlExpr*
+  const VlNetLhs&
   expr() const override;
 
 
@@ -81,7 +82,7 @@ public:
   /// @brief 接続している式を設定する．
   void
   set_expr(
-    const VlExpr* expr
+    const VlNetLhs& expr
   );
 
 
@@ -97,7 +98,7 @@ private:
   int mIndexDir;
 
   // 接続している式
-  const VlExpr* mExpr;
+  VlNetLhs mExpr;
 
 };
 

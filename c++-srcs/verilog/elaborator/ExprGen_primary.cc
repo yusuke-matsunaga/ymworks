@@ -90,7 +90,7 @@ ExprGen::instantiate_primary(
   // 宣言要素のタイプをチェックする．
   check_decl(env, ast_expr, decl_ref, ast_bit.is_valid());
 
-  auto sel = instantiate_selecter(parent, ast_expr, decl_ref.declbase(),
+  auto sel = instantiate_selector(parent, ast_expr, decl_ref.declbase(),
 				  index_env, ast_bit, true);
   return elb_mgr().new_Primary(ast_expr, decl_ref, sel);
 }
@@ -303,8 +303,8 @@ ExprGen::instantiate_decl_ref(
 }
 
 // @brief ビット選択/部分選択の情報を実体化する．
-ElbSelecter
-ExprGen::instantiate_selecter(
+ElbSelector
+ExprGen::instantiate_selector(
   const VlScope* parent,
   const AstExpr& ast_expr,
   const VlDeclBase* declbase,
@@ -325,11 +325,11 @@ ExprGen::instantiate_selecter(
 				  index_env, ast_part, var_index);
   }
   // 単純なプライマリ式
-  return ElbSelecter::new_NONE(declbase->bit_size());
+  return ElbSelector::new_NONE(declbase->bit_size());
 }
 
 // @brief ビット選択式を作る．
-ElbSelecter
+ElbSelector
 ExprGen::instantiate_bitselect(
   const VlScope* parent,
   const AstExpr& ast_expr,
@@ -355,12 +355,12 @@ ExprGen::instantiate_bitselect(
       log_mgr().warning_index_out_of_range(__FILE__, __LINE__,
 					   ast_bit.file_region());
     }
-    return ElbSelecter::new_CONST(1, bit_offset);
+    return ElbSelector::new_CONST(1, bit_offset);
   }
   if ( var_index ) {
     // 可変インデックスだった．
     auto index = instantiate_expr(parent, index_env, ast_bit);
-    return ElbSelecter::new_PLUS(1, index);
+    return ElbSelector::new_PLUS(1, index);
   }
   // 固定インデックス以外はエラー
 #warning "TODO: エラーメッセージ"
@@ -368,7 +368,7 @@ ExprGen::instantiate_bitselect(
 }
 
 // @brief 範囲選択式を作る．
-ElbSelecter
+ElbSelector
 ExprGen::instantiate_partselect(
   const VlScope* parent,
   const AstExpr& ast_expr,
@@ -400,7 +400,7 @@ ExprGen::instantiate_partselect(
 }
 
 // @brief 固定型の範囲選択式を作る．
-ElbSelecter
+ElbSelector
 ExprGen::instantiate_const_partselect(
   const VlScope* parent,
   const AstExpr& ast_expr,
@@ -445,11 +445,11 @@ ExprGen::instantiate_const_partselect(
     offset = offset2;
     width = offset1 - offset2 + 1;
   }
-  return ElbSelecter::new_CONST(width, offset);
+  return ElbSelector::new_CONST(width, offset);
 }
 
 // @brief プラス型の範囲選択式を作る．
-ElbSelecter
+ElbSelector
 ExprGen::instantiate_plus_partselect(
   const VlScope* parent,
   const AstExpr& ast_expr,
@@ -481,12 +481,12 @@ ExprGen::instantiate_plus_partselect(
       log_mgr().warning_index_out_of_range(__FILE__, __LINE__,
 					   ast_expr.file_region());
     }
-    return ElbSelecter::new_CONST(range_val, offset);
+    return ElbSelector::new_CONST(range_val, offset);
   }
   if ( var_index ) {
     // 可変インデックスだった
     auto base = instantiate_expr(parent, index_env, ast_left);
-    return ElbSelecter::new_PLUS(range_val, base);
+    return ElbSelector::new_PLUS(range_val, base);
   }
   // 可変インデックスはエラー
 #warning "TODO: エラーメッセージ"
@@ -494,7 +494,7 @@ ExprGen::instantiate_plus_partselect(
 }
 
 // @brief マイナス型の範囲選択式を作る．
-ElbSelecter
+ElbSelector
 ExprGen::instantiate_minus_partselect(
   const VlScope* parent,
   const AstExpr& ast_expr,
@@ -526,12 +526,12 @@ ExprGen::instantiate_minus_partselect(
       log_mgr().warning_index_out_of_range(__FILE__, __LINE__,
 					   ast_expr.file_region());
     }
-    return ElbSelecter::new_CONST(range_val, offset);
+    return ElbSelector::new_CONST(range_val, offset);
   }
   if ( var_index ) {
     // 可変インデックスだった
     auto base = instantiate_expr(parent, index_env, ast_left);
-    return ElbSelecter::new_MINUS(range_val, base);
+    return ElbSelector::new_MINUS(range_val, base);
   }
   // 可変インデックスはエラー
 #warning "TODO: エラーメッセージ"

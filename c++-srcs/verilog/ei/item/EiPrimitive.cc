@@ -410,7 +410,7 @@ EiPrimBase::init_port(
 void
 EiPrimBase::connect(
   SizeType pos,
-  const VlExpr* expr
+  const VlNetLhs& expr
 )
 {
   mPortArray[pos].set_expr(expr);
@@ -529,7 +529,7 @@ EiPrimTerm::term_index() const
 }
 
 // @brief 接続しているネットを表す式を返す．
-const VlExpr*
+const VlNetLhs&
 EiPrimTerm::expr() const
 {
   return mExpr;
@@ -550,7 +550,7 @@ EiPrimTerm::set(
 // @brief 接続している式を設定する．
 void
 EiPrimTerm::set_expr(
-  const VlExpr* expr
+  const VlNetLhs& expr
 )
 {
   mExpr = expr;

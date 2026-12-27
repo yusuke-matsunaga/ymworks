@@ -209,7 +209,7 @@ ElbProxy::instantiate_lhs(
 }
 
 // @brief AstExpr から継続的代入文の左辺式を生成する
-const VlExpr*
+VlNetLhs
 ElbProxy::instantiate_net_lhs(
   const VlScope* parent,
   const AstExpr& ast_expr

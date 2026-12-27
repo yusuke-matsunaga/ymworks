@@ -154,7 +154,7 @@ Ph3_PrimArray::link_input_port(
     auto net_ref = ElbDeclRef(net);
     for ( SizeType i = 0; i < arraysize; ++ i ) {
       auto prim = mPrimArray->_primitive_by_offset(i);
-      auto sel = ElbSelecter::new_CONST(1, i);
+      auto sel = ElbSelector::new_CONST(1, i);
       auto rhs = elb_mgr().new_Primary(ast_expr, net_ref, sel);
       prim->connect(index, rhs);
     }
@@ -179,12 +179,12 @@ Ph3_PrimArray::link_output_port(
 
   // 入力以外はネット型の左辺式でなければならない．
   auto lhs = instantiate_net_lhs(parent, ast_expr);
-  if ( lhs == nullptr ) {
+  if ( lhs.elem_num() == 0 ) {
     // 空の式はエラーではなくスキップする．
     return;
   }
 
-  SizeType expr_size = lhs->bit_size();
+  SizeType expr_size = lhs.bit_size();
   if ( expr_size != arraysize ) {
     // サイズが合わない．
     auto def_name = mPrimArray->head()->def_name();
@@ -192,15 +192,27 @@ Ph3_PrimArray::link_output_port(
 				       ast_expr);
   }
 
-  // lhs に接続するネットを作る．
-  auto net = new_src_net(parent, ast_expr, lhs);
-  auto net_ref = ElbDeclRef(net);
-  // net を 1 ビットずつに分割して接続する．
+  // lhs を 1 ビットずつに分割して接続する．
+  auto& lhs_elem_list = lhs.elem_list();
+  auto lhs_ptr = lhs_elem_list.begin();
+  auto lhs_elem = *lhs_ptr;
+  auto lhs_width = lhs_elem.bit_size();
+  SizeType lhs_offset = 0;
   for ( SizeType i = 0; i < arraysize; ++ i ) {
     auto prim = mPrimArray->_primitive_by_offset(i);
-    auto sel = ElbSelecter::new_CONST(1, i);
-    auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref, sel);
-    prim->connect(index, net_expr);
+    if ( lhs_width == 1 ) {
+      prim->connect(index, VlNetLhs(lhs));
+    }
+    else {
+      auto lhs_primary = lhs_elem.primary;
+      prim->connect(index, VlNetLhs(lhs_primary, lhs_offset, 1));
+      ++ lhs_offset;
+      if ( lhs_elem.width == lhs_offset ) {
+	lhs_offset = 0;
+	++ lhs_ptr;
+	lhs_elem = *lhs_ptr;
+      }
+    }
   }
 }
 

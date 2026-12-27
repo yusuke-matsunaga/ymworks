@@ -72,7 +72,7 @@ Ph3_ContAssign::instantiate_cont_assign(
 
   // 右辺式の生成
   auto ast_rhs = ast_contassign.rhs();
-  auto value_type = lhs->value_type();
+  auto value_type = lhs.value_type();
   auto rhs = instantiate_rhs(parent(), env, ast_rhs, value_type);
 
   auto loc = ast_contassign.file_region();

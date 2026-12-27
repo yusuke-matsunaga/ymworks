@@ -24,7 +24,7 @@ const VlContAssign*
 ElbMgr::new_ContAssign(
   ElbCaHead* head,
   const FileRegion& loc,
-  const VlExpr* lhs,
+  const VlNetLhs& lhs,
   const VlExpr* rhs
 )
 {
@@ -39,7 +39,7 @@ const VlContAssign*
 ElbMgr::new_ContAssign(
   const VlModule* module,
   const FileRegion& loc,
-  const VlExpr* lhs,
+  const VlNetLhs& lhs,
   const VlExpr* rhs
 )
 {
@@ -69,7 +69,7 @@ EiCaBase::file_region() const
 }
 
 // @brief 左辺式を返す．
-const VlExpr*
+const VlNetLhs&
 EiCaBase::lhs() const
 {
   return mLhs;

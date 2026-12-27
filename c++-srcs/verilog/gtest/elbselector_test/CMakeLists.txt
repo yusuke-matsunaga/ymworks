@@ -1,5 +1,5 @@
 # ===================================================================
-# ElbSelecterTest のための CMakeLists.txt
+# ElbSelectorTest のための CMakeLists.txt
 # ===================================================================
 
 
@@ -22,8 +22,8 @@
 #  ターゲットの設定
 # ===================================================================
 
-ym_add_gtest ( verilog_ElbSelecterTest
-  ElbSelecterTest.cc
+ym_add_gtest ( verilog_ElbSelectorTest
+  ElbSelectorTest.cc
   $<TARGET_OBJECTS:ym_misc_obj_d>
   $<TARGET_OBJECTS:ym_logic_obj_d>
   $<TARGET_OBJECTS:ym_clib_obj_d>

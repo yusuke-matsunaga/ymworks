@@ -11,6 +11,7 @@
 #include "ym/verilog.h"
 #include "ym/FileRegion.h"
 #include "ym/MsgType.h"
+#include "ym/vl/VlFwd.h"
 
 
 BEGIN_NAMESPACE_YM_VERILOG
@@ -37,13 +38,6 @@ class ElbPrimArray;
 class ElbTaskFunc;
 class ObjHandle;
 class RangeVal;
-class VlContAssign;
-class VlDecl;
-class VlDeclArray;
-class VlExpr;
-class VlModule;
-class VlObj;
-class VlScope;
 
 //////////////////////////////////////////////////////////////////////
 /// @class LogMgr LogMgr.h "common/LogMgr.h"
@@ -1056,6 +1050,12 @@ public:
     const char* file,
     int line,
     const VlContAssign* cont_assign
+  );
+
+  /// @brief continuous assign の左辺式を表す文字列を作る．
+  std::string
+  decompile(
+    const VlNetLhs& lhs
   );
 
   /// @brief プリミティブ配列インスタンスの生成

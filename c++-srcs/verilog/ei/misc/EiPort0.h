@@ -53,10 +53,27 @@ public:
   elem_num() const override;
 
   /// @breif 要素を返す．
-  const Elem&
+  const ConnElem&
   elem(
     SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
   ) const override;
+
+  /// @breif 要素のリストを返す．
+  std::vector<ConnElem>
+  elem_list() const override;
+
+
+public:
+  //////////////////////////////////////////////////////////////////////
+  // 設定用の関数
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief high_conn を接続する．
+  void
+  set_high_conn(
+    const VlNetLhs& high_conn,
+    bool conn_by_name
+  ) override;
 
 };
 

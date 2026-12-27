@@ -610,7 +610,7 @@ public:
   new_ContAssign(
     ElbCaHead* head,       ///< [in] ヘッダ
     const FileRegion& loc, ///< [in] ファイル位置
-    const VlExpr* lhs,     ///< [in] 左辺式
+    const VlNetLhs& lhs,   ///< [in] 左辺式
     const VlExpr* rhs      ///< [in] 右辺式
   );
 
@@ -621,7 +621,7 @@ public:
   new_ContAssign(
     const VlModule* module, ///< [in] 親のモジュール
     const FileRegion& loc,  ///< [in] ファイル位置
-    const VlExpr* lhs,      ///< [in] 左辺式
+    const VlNetLhs& lhs,    ///< [in] 左辺式
     const VlExpr* rhs       ///< [in] 右辺式
   );
 
@@ -1048,7 +1048,7 @@ public:
   new_Primary(
     const AstExpr& ast_expr,    ///< [in] パース木の定義要素
     const ElbDeclRef& decl_ref, ///< [in] 宣言要素への参照
-    const ElbSelecter& selecter ///< [in] ビット/部分選択子
+    const ElbSelector& selector ///< [in] ビット/部分選択子
   );
 
   /// @brief 宣言要素に対応するプライマリ式を生成する．

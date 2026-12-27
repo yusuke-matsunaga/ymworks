@@ -24,10 +24,10 @@ public:
 
   /// @brief コンストラクタ
   EiPort1(
-    const FileRegion& loc,   ///< [in] ファイル位置
-    const VlModule* parent,  ///< [in] 親のモジュール
-    SizeType index,          ///< [in] ポート番号
-    const VlPort::Elem& elem ///< [in] 下位の接続
+    const FileRegion& loc,  ///< [in] ファイル位置
+    const VlModule* parent, ///< [in] 親のモジュール
+    SizeType index,         ///< [in] ポート番号
+    const ConnElem& elem    ///< [in] 下位の接続
   ) : EiPort(loc, parent, index),
       mElem{elem}
   {
@@ -55,10 +55,27 @@ public:
   elem_num() const override;
 
   /// @breif 要素を返す．
-  const Elem&
+  const ConnElem&
   elem(
     SizeType index ///< [in] インデックス ( 0 <= index < elem_num() )
   ) const override;
+
+  /// @breif 要素のリストを返す．
+  std::vector<ConnElem>
+  elem_list() const override;
+
+
+public:
+  //////////////////////////////////////////////////////////////////////
+  // 設定用の関数
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief high_conn を接続する．
+  void
+  set_high_conn(
+    const VlNetLhs& high_conn,
+    bool conn_by_name
+  ) override;
 
 
 private:
@@ -67,7 +84,7 @@ private:
   //////////////////////////////////////////////////////////////////////
 
   // 要素の情報
-  Elem mElem;
+  ConnElem mElem;
 
 };
 

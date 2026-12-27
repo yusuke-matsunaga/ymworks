@@ -10,6 +10,7 @@
 
 #include "ym/verilog.h"
 #include "ym/vl/VlValue.h"
+#include "ym/vl/VlNetLhs.h"
 #include "ym/vl/Ast.h"
 #include "ym/ClibCellLibrary.h"
 #include "ym/ClibCell.h"
@@ -369,10 +370,10 @@ protected:
   );
 
   /// @brief AstExpr から継続的代入文の左辺式を生成する
-  /// @return 生成された ElbPrimary のリストを返す．
+  /// @return 生成された左辺式を返す．
   ///
-  /// 不適切な式ならばエラーメッセージを出力し nullptr を返す．
-  const VlExpr*
+  /// 不適切な式ならばエラーメッセージを出力する．
+  VlNetLhs
   instantiate_net_lhs(
     const VlScope* parent,  ///< [in] 親のスコープ
     const AstExpr& ast_expr ///< [in] 式を表すパース木

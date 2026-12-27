@@ -17,7 +17,7 @@
 #include "elaborator/ElbModule.h"
 #include "elaborator/ElbDecl.h"
 #include "elaborator/ElbDeclRef.h"
-#include "elaborator/ElbSelecter.h"
+#include "elaborator/ElbSelector.h"
 #include "elaborator/ElbParameter.h"
 #include "elaborator/ElbExpr.h"
 #include "elaborator/RangeVal.h"

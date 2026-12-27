@@ -29,11 +29,11 @@ public:
   static
   EiPort*
   new_port(
-    const FileRegion& loc,                     ///< [in] ファイル位置
-    const VlModule* parent,                    ///< [in] 親のモジュール
-    const char* name,                          ///< [in] 名前
-    SizeType index,                            ///< [in] ポート番号
-    const std::vector<VlPort::Elem>& elem_list ///< [in] 要素のリスト
+    const FileRegion& loc,                 ///< [in] ファイル位置
+    const VlModule* parent,                ///< [in] 親のモジュール
+    const char* name,                      ///< [in] 名前
+    SizeType index,                        ///< [in] ポート番号
+    const std::vector<ConnElem>& elem_list ///< [in] 要素のリスト
   );
 
   /// @brief コンストラクタ
@@ -90,10 +90,6 @@ public:
   SizeType
   port_index() const override;
 
-  /// @brief 上位の接続先を返す(入力ポート用)．
-  const VlExpr*
-  high_conn() const override;
-
 
 public:
   //////////////////////////////////////////////////////////////////////
@@ -101,11 +97,29 @@ public:
   //////////////////////////////////////////////////////////////////////
 
   /// @brief high_conn を接続する．
+  virtual
   void
   set_high_conn(
-    const VlExpr* high_conn,
+    const VlNetLhs& high_conn,
     bool conn_by_name
-  );
+  ) = 0;
+
+
+protected:
+  //////////////////////////////////////////////////////////////////////
+  // 継承クラスから用いられる関数
+  //////////////////////////////////////////////////////////////////////
+
+  /// @brief conn_by_name フラグをセットする．
+  void
+  set_conn_by_name(
+    bool flag
+  )
+  {
+    if ( flag ) {
+      mChunk |= 1ULL;
+    }
+  }
 
 
 private:
@@ -123,9 +137,6 @@ private:
   //     0: conn_by_name フラグ
   //  1-63: ポート番号
   std::uint64_t mChunk{0};
-
-  // 上位の接続先
-  const VlExpr* mHighConn{nullptr};
 
 };
 
