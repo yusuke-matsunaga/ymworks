@@ -131,7 +131,7 @@ Ph2_Module::instantiate_portref(
 }
 
 // @brief ポート参照式の要素を作る．
-VlNetLhs
+VlNetLhsElem
 Ph2_Module::instantiate_low_conn(
   const AstExpr& ast_expr,
   const VlDecl* decl
@@ -151,7 +151,7 @@ Ph2_Module::instantiate_low_conn(
       log_mgr().warning_index_out_of_range(__FILE__, __LINE__,
 					   ast_bit.file_region());
     }
-    return VlNetLhs(primary, offset, 1);
+    return VlNetLhsElem{primary, offset, 1};
   }
 
   auto ast_part = ast_expr.part();
@@ -174,11 +174,11 @@ Ph2_Module::instantiate_low_conn(
     }
     SizeType offset = std::min(left_offset, right_offset);
     SizeType width = std::max(left_offset, right_offset) - offset + 1;
-    return VlNetLhs(primary, offset, width);
+    return VlNetLhsElem{primary, offset, width};
   }
 
   // 選択なし
-  return VlNetLhs(primary);
+  return VlNetLhsElem{primary};
 }
 
 // port の生成を行う．
@@ -219,7 +219,7 @@ Ph2_Module::instantiate_ports(
 
       auto loc = ast_ioitem.file_region();
       auto primary = elb_mgr().new_Primary(loc, decl);
-      auto low_conn = VlNetLhs(primary);
+      auto low_conn = VlNetLhsElem{primary};
       auto elem = VlPort::ConnElem{dir, low_conn};
       mModule->add_port(loc, ast_ioitem.name(), {elem});
     }

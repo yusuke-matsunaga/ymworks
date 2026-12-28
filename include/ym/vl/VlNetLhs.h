@@ -47,6 +47,7 @@ public:
   VlNetLhs() = default;
 
   /// @brief 単一要素のコンストラクタ
+  explicit
   VlNetLhs(
     const VlExpr* primary
   ) : mElemList{VlNetLhsElem{primary}}
@@ -54,6 +55,7 @@ public:
   }
 
   /// @brief 単一要素のコンストラクタ
+  explicit
   VlNetLhs(
     const VlExpr* primary,
     SizeType offset,
@@ -63,6 +65,7 @@ public:
   }
 
   /// @brief 単一要素のコンストラクタ
+  explicit
   VlNetLhs(
     const VlNetLhsElem& elem
   ) : mElemList{elem}

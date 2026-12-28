@@ -67,7 +67,7 @@ private:
   );
 
   /// @brief ポート参照式の要素を作る．
-  VlNetLhs
+  VlNetLhsElem
   instantiate_low_conn(
     const AstExpr& ast_expr, ///< [in] ポート参照式
     const VlDecl* decl       ///< [in] 対象の宣言要素

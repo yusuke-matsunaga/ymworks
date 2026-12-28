@@ -36,7 +36,7 @@ public:
   struct ConnElem
   {
     VpiDir direction{VpiDir::NoDirection}; ///< 入出力のタイプ
-    VlNetLhs low_conn;                     ///< 下位の接続先
+    VlNetLhsElem low_conn;                 ///< 下位の接続先
     VlNetLhs high_conn;                    ///< 上位の接続先
   };
 

@@ -112,14 +112,14 @@ public:
   ElbPrimitive*
   _primitive_by_index(
     int index ///< [in] インデックス
-  ) = 0;;
+  ) = 0;
 
   /// @brief 接続する．
   virtual
   void
   connect(
-    SizeType pos,        ///< [in] ポート番号 (0 から始まる)
-    const VlNetLhs& expr ///< [in] 接続する式
+    SizeType pos,            ///< [in] ポート番号 (0 から始まる)
+    const VlNetLhsElem& expr ///< [in] 接続する式
   ) = 0;
 
   /// @brief ヘッダを得る．
@@ -154,9 +154,9 @@ public:
   /// @brief 接続する．
   virtual
   void
-  connect(
-    SizeType pos,      ///< [in] ポート番号 (0 から始まる)
-    const VlExpr* expr ///< [in] 接続する式
+    connect(
+    SizeType pos,            ///< [in] ポート番号 (0 から始まる)
+    const VlNetLhsElem* expr ///< [in] 接続する式
   ) = 0;
 
   /// @brief ヘッダを得る．

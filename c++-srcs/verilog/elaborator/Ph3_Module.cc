@@ -165,7 +165,8 @@ Ph3_Module::link_port(
     // expr を表す暗黙のネットを作る．
     auto net = new_dst_net(parent, ast_expr, expr);
     auto net_ref = ElbDeclRef(net);
-    auto high_conn = elb_mgr().new_Primary(ast_expr, net_ref);
+    auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref);
+    auto high_conn = VlNetLhs(net_expr);
     mModule->set_port_high_conn(port->port_index(), high_conn, conn_by_name);
   }
   else {

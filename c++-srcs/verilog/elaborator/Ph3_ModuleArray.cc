@@ -169,10 +169,11 @@ Ph3_ModuleArray::link_port(
 
     // 配列型インスタンスの場合 expr_size に制限がある．
     if ( port_size == expr_size ) {
-      // サイズが等しい場合はそのまま接続する．
+      // サイズが等しい場合はそのまま複製して接続する．
       for ( SizeType i = 0; i < module_size; ++ i ) {
 	auto module = mModuleArray->elem(i);
-	module->set_port_high_conn(port->port_index(), expr, conn_by_name);
+	auto hi_conn = VlNetLhs(expr);
+	module->set_port_high_conn(port->port_index(), hi_conn, conn_by_name);
       }
     }
     else if ( port_size * module_size == expr_size ) {
@@ -182,12 +183,12 @@ Ph3_ModuleArray::link_port(
       // expr を表す暗黙のネットを作る．
       auto net = new_dst_net(parent, ast_expr, expr);
       auto net_ref = ElbDeclRef(net);
-      // net を 分割する．
+      auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref);
+      // net_expr を 分割する．
       for ( SizeType i = 0; i < module_size; ++ i ) {
 	SizeType width = port_size;
 	SizeType base = i * port_size;
-	auto sel = ElbSelector::new_CONST(width, base);
-	auto high_conn = elb_mgr().new_Primary(ast_expr, net_ref, sel);
+	auto high_conn = VlNetLhs(net_expr, base, width);
 	auto module = mModuleArray->elem(i);
 	module->set_port_high_conn(port->port_index(), high_conn, conn_by_name);
       }

@@ -62,7 +62,7 @@ public:
   term_index() const override;
 
   /// @brief 接続しているネットを表す式を返す．
-  const VlNetLhs&
+  const VlNetLhsElem&
   expr() const override;
 
 
@@ -82,7 +82,7 @@ public:
   /// @brief 接続している式を設定する．
   void
   set_expr(
-    const VlNetLhs& expr
+    const VlNetLhsElem& expr
   );
 
 
@@ -98,7 +98,7 @@ private:
   int mIndexDir;
 
   // 接続している式
-  VlNetLhs mExpr;
+  VlNetLhsElem mExpr;
 
 };
 

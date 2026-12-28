@@ -133,7 +133,7 @@ Ph3_Primitive::link_input_port(
     auto def_name = mPrimitive->head()->def_name();
     log_mgr().error_port_size_mismatch(__FILE__, __LINE__, ast_expr);
   }
-  mPrimitive->connect(index, tmp);
+  mPrimitive->connect(index, VlNetLhsElem{tmp});
 }
 
 // @brief プリミティブの出力ポートの結合を行う．
@@ -151,7 +151,9 @@ Ph3_Primitive::link_output_port(
     // 1ビットでなければいけない．
     log_mgr().error_port_size_mismatch(__FILE__, __LINE__, ast_expr);
   }
-  mPrimitive->connect(index, lhs);
+  // 1ビットということは要素数も1
+  auto lhs_elem = lhs.elem(0);
+  mPrimitive->connect(index, lhs_elem);
 }
 
 // @brief デバッグ用の名前を返す．

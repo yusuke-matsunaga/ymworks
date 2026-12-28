@@ -143,19 +143,20 @@ Ph3_PrimArray::link_input_port(
   }
   if ( expr_size == 1 ) {
     // 全ての要素に同じ式を結合する．
+    auto rhs = VlNetLhsElem{expr};
     for ( SizeType i = 0; i < arraysize; ++ i ) {
       auto prim = mPrimArray->_primitive_by_offset(i);
-      prim->connect(index, expr);
+      prim->connect(index, rhs);
     }
   }
   else if ( expr_size == arraysize ) {
     // expr を 1 ビットずつに分割して接続する．
     auto net = new_dst_net(parent, ast_expr, expr);
     auto net_ref = ElbDeclRef(net);
+    auto net_expr = elb_mgr().new_Primary(ast_expr, net_ref);
     for ( SizeType i = 0; i < arraysize; ++ i ) {
       auto prim = mPrimArray->_primitive_by_offset(i);
-      auto sel = ElbSelector::new_CONST(1, i);
-      auto rhs = elb_mgr().new_Primary(ast_expr, net_ref, sel);
+      auto rhs = VlNetLhsElem{net_expr, i, 1};
       prim->connect(index, rhs);
     }
   }
@@ -201,11 +202,11 @@ Ph3_PrimArray::link_output_port(
   for ( SizeType i = 0; i < arraysize; ++ i ) {
     auto prim = mPrimArray->_primitive_by_offset(i);
     if ( lhs_width == 1 ) {
-      prim->connect(index, VlNetLhs(lhs));
+      prim->connect(index, lhs_elem);
     }
     else {
       auto lhs_primary = lhs_elem.primary;
-      prim->connect(index, VlNetLhs(lhs_primary, lhs_offset, 1));
+      prim->connect(index, VlNetLhsElem{lhs_primary, lhs_offset, 1});
       ++ lhs_offset;
       if ( lhs_elem.width == lhs_offset ) {
 	lhs_offset = 0;

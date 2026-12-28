@@ -120,12 +120,28 @@ VlDumperImpl::put(
 )
 {
   VlDumpHeader x(this, label, "NetLhs");
+  SizeType i = 0;
   for ( auto& elem: lhs.elem_list() ) {
-    put("Primary", elem.primary);
-    if ( elem.width > 0 ) {
-      put("Offset", elem.offset);
-      put("Width", elem.width);
-    }
+    std::ostringstream buf;
+    buf << "Elem#"
+	<< i;
+    ++ i;
+    put(buf.str().c_str(), elem);
+  }
+}
+
+// @brief 継続的代入文の左辺式の内容を出力する関数
+void
+VlDumperImpl::put(
+  const char* label,
+  const VlNetLhsElem& lhs_elem
+)
+{
+  VlDumpHeader x(this, label, "NetLhsElem");
+  put("Primary", lhs_elem.primary);
+  if ( lhs_elem.width > 0 ) {
+    put("Offset", lhs_elem.offset);
+    put("Width", lhs_elem.width);
   }
 }
 

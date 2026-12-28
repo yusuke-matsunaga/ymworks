@@ -403,6 +403,13 @@ public:
     const VlNetLhs& lhs ///< [in] オブジェクト
   );
 
+  /// @brief 継続的代入文の左辺式の内容を出力する関数
+  void
+  put(
+    const char* label,      ///< [in] ラベル
+    const VlNetLhsElem& lhs ///< [in] オブジェクト
+  );
+
   /// @brief 遅延値を出力する関数
   void
   put(
